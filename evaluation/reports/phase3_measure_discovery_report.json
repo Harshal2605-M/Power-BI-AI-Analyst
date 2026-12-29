@@ -1,0 +1,143 @@
+{
+  "phase": "Phase 3 - Step 2: Generic Dynamic Measure Discovery and Grounding",
+  "timestamp": "2026-12-27T13:48:41.274Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "apiSchemaComparison": {
+    "beforeMeasuresCount": 0,
+    "afterMeasuresCount": 73,
+    "infoMeasuresCount": 73,
+    "missingInSchema": [],
+    "sampleDiscoveredMeasures": [
+      {
+        "name": "Total Compute Usage",
+        "tableName": "Gold_final",
+        "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+        "formatString": "0",
+        "description": "",
+        "isHidden": false
+      },
+      {
+        "name": "Total Compute Peak Usage",
+        "tableName": "Gold_final",
+        "expression": "CALCULATE(\n    SUM(Gold_final[peak_usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+        "formatString": "0",
+        "description": "",
+        "isHidden": false
+      },
+      {
+        "name": "Total Compute VM",
+        "tableName": "Gold_final",
+        "expression": "CALCULATE(\n    SUM(Gold_final[vm_count]),\n    Gold_final[service] = \"Compute\"\n)",
+        "formatString": "0",
+        "description": "",
+        "isHidden": false
+      },
+      {
+        "name": "Compute Demand Actual",
+        "tableName": "Gold_final",
+        "expression": "CALCULATE(\n    SUM(Gold_final[demand_actual]),\n    Gold_final[service] = \"Compute\"\n)",
+        "formatString": "0",
+        "description": "",
+        "isHidden": false
+      },
+      {
+        "name": "Total Storage TB",
+        "tableName": "Gold_final",
+        "expression": "CALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)",
+        "formatString": "0",
+        "description": "",
+        "isHidden": false
+      }
+    ]
+  },
+  "liveMeasureReferenceResults": [
+    {
+      "id": "M_01",
+      "measure": "[Total Compute Usage]",
+      "dax": "EVALUATE ROW(\"TotalComputeUsage\", [Total Compute Usage])",
+      "groundingValid": true,
+      "rowCount": 1,
+      "rows": [
+        {
+          "TotalComputeUsage": 629100022
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M_02",
+      "measure": "[Total Storage TB]",
+      "dax": "EVALUATE ROW(\"TotalStorageTB\", [Total Storage TB])",
+      "groundingValid": true,
+      "rowCount": 1,
+      "rows": [
+        {
+          "TotalStorageTB": 4120965
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M_03",
+      "measure": "[Compute Demand Actual]",
+      "dax": "EVALUATE ROW(\"ComputeDemandActual\", [Compute Demand Actual])",
+      "groundingValid": true,
+      "rowCount": 1,
+      "rows": [
+        {
+          "ComputeDemandActual": 629100022
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M_04",
+      "measure": "[Total Compute Usage] & [Total Storage TB]",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"ComputeUsage\", [Total Compute Usage], \"StorageTB\", [Total Storage TB])",
+      "groundingValid": true,
+      "rowCount": 3,
+      "rows": [
+        {
+          "region": "East US",
+          "ComputeUsage": 209847261,
+          "StorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "ComputeUsage": 209783526,
+          "StorageTB": 1375834
+        },
+        {
+          "region": "Central India",
+          "ComputeUsage": 209469235,
+          "StorageTB": 1371579
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "unknownMeasureRejectionResults": [
+    {
+      "id": "UM_01",
+      "dax": "EVALUATE ROW(\"X\", [NonExistentMeasureOne])",
+      "valid": false,
+      "missingMeasures": [
+        "[NonExistentMeasureOne]"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "UM_02",
+      "dax": "EVALUATE ROW(\"Y\", [Fake Revenue Measure])",
+      "valid": false,
+      "missingMeasures": [
+        "[Fake Revenue Measure]"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

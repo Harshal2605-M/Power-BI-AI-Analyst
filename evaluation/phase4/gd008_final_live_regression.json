@@ -1,0 +1,57 @@
+{
+  "caseId": "GD008",
+  "phase4Category": "basic_dax_and_aggregation",
+  "timestamp": "2026-12-27T18:04:44.613Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v3",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 7,
+    "after": 8,
+    "dispatchedInRun": 1,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false
+  },
+  "cacheHitBefore": false,
+  "fromCache": false,
+  "tokenUsage": {
+    "promptTokens": 9592,
+    "completionTokens": 139,
+    "totalTokens": 9731
+  },
+  "question": "What is the total downtime in minutes?",
+  "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+  "objectValidity": {
+    "valid": true,
+    "status": "supported"
+  },
+  "intentToSchemaGrounding": {
+    "valid": false,
+    "status": "invalid",
+    "uncertain": false,
+    "issues": [
+      {
+        "type": "inherited_unrequested_measure_filter",
+        "column": "service",
+        "filterValue": "Storage",
+        "inheritedFromMeasure": "Total Storage TB",
+        "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      }
+    ]
+  },
+  "executionStatus": "SUCCESS",
+  "actualRows": [
+    {
+      "Total Downtime Minutes": 5505
+    }
+  ],
+  "expectedResult": {
+    "TotalDowntime": 10975
+  },
+  "semanticMatch": false,
+  "outcome": "FAIL"
+}

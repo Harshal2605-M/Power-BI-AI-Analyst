@@ -1,0 +1,59 @@
+{
+  "timestampUtc": "2026-12-28T17:38:26.929Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "targetRpm": 6,
+  "mcpExecutionCount": 0,
+  "budget": {
+    "before": 74,
+    "after": 75,
+    "halted": false,
+    "haltedReason": null
+  },
+  "caseResult": {
+    "id": "GD057",
+    "category": "multi_dimensional_grouping",
+    "question": "Show total downtime and max peak usage by service and season.",
+    "httpStatus": 200,
+    "status": "GENERATED_AND_VALIDATED",
+    "fromCache": false,
+    "geminiCalled": true,
+    "mcpExecuted": false,
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 165,
+      "totalTokens": 9415
+    },
+    "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    'Gold_final'[season],\n    \"TotalDowntime\", SUM('Gold_final'[downtime_min]),\n    \"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units])\n)",
+    "clarificationMessage": null,
+    "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], 'Gold_final'[season], \"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units]))",
+    "daxGenerationSuccess": true,
+    "objectValidity": true,
+    "intentToSchemaGrounding": "valid",
+    "intentIssues": [],
+    "preExecutionGate": {
+      "allowed": true,
+      "blockStatus": "allowed",
+      "failureCategory": null,
+      "reason": null
+    },
+    "referenceDaxComparison": {
+      "equivalentOrCompatible": true,
+      "matchType": "structural_column_aligned",
+      "genRefs": [
+        "gold_final[service]",
+        "gold_final[season]",
+        "gold_final[downtime_min]",
+        "gold_final[peak_usage_units]"
+      ],
+      "refRefs": [
+        "gold_final[service]",
+        "gold_final[season]",
+        "gold_final[downtime_min]",
+        "gold_final[peak_usage_units]"
+      ]
+    },
+    "failureCategory": null,
+    "blockingReason": null
+  }
+}

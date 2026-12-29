@@ -1,0 +1,2680 @@
+{
+  "phase": "Phase 3 - Step 1: Power BI Model Discovery and Capability Assessment",
+  "timestamp": "2026-12-22T17:34:29.438Z",
+  "connectionInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-51365",
+    "connectedDataSource": "localhost:51365",
+    "readinessStatus": "ready",
+    "executionMode": "live",
+    "serverExecutable": "C:\\Users\\harsh\\Desktop\\powerbi-mcp-analyst\\mcp-server\\powerbi-modeling-mcp.exe",
+    "mcpToolsUsedByBackend": [
+      "connection_operations",
+      "table_operations",
+      "column_operations",
+      "measure_operations",
+      "relationship_operations",
+      "dax_query_operations"
+    ]
+  },
+  "modelMetadata": {
+    "ID": 1,
+    "Name": "Model",
+    "Description": null,
+    "StorageLocation": null,
+    "DefaultMode": 0,
+    "DefaultDataView": 0,
+    "Culture": "en-IN",
+    "Collation": null,
+    "ModifiedTime": "2025-11-22T06:55:08.403333",
+    "StructureModifiedTime": "2025-11-23T09:49:30.403333",
+    "Version": 2,
+    "DataAccessOptions": "{\n  \"legacyRedirects\": true,\n  \"returnErrorValuesAsNull\": true\n}",
+    "DefaultMeasureID": null,
+    "DefaultPowerBIDataSourceVersion": 2,
+    "ForceUniqueNames": false,
+    "DiscourageImplicitMeasures": false,
+    "DataSourceVariablesOverrideBehavior": 0,
+    "DataSourceDefaultMaxConnections": 10,
+    "SourceQueryCulture": "en-IN",
+    "MAttributes": null,
+    "DiscourageCompositeModels": false,
+    "AutomaticAggregationOptions": null,
+    "DisableAutoExists": -1,
+    "MaxParallelismPerRefresh": -1,
+    "MaxParallelismPerQuery": 0,
+    "DirectLakeBehavior": 0,
+    "ValueFilterBehavior": 0,
+    "VersionMarker": null
+  },
+  "summary": {
+    "totalTables": 23,
+    "userTables": 14,
+    "internalAutoDateTables": 9,
+    "explicitMeasuresCount": 73,
+    "appSchemaMeasuresReturned": 0,
+    "totalRelationships": 12,
+    "userRelationships": 4,
+    "internalDateRelationships": 8,
+    "disconnectedUserTablesCount": 8
+  },
+  "tablesInventory": [
+    {
+      "id": 13,
+      "name": "Gold_final",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 22,
+      "columns": [
+        {
+          "name": "date",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "peak_usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "vm_count",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "storage_tb",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "season",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "econ_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "downtime_min",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_1",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_7",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "week_over_week_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "seasonality_factor",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "demand_actual",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "cloud_demand_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "gdp_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "inflation",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "competitor_price_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYear",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYearSort",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "YearMonth",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "DateTableTemplate_4ef39fed-cc38-43ac-b196-be93ad3abdcf",
+      "isHidden": true,
+      "isPrivate": true,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 10709,
+      "name": "storage_model_comparison",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 4,
+      "columns": [
+        {
+          "name": "Source.Name",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "2",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "Model",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "MAPE",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 10712,
+      "name": "storage_12m_forecast",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 5,
+      "columns": [
+        {
+          "name": "Source.Name",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "forecast_month",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "forecast_storage_tb",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 10715,
+      "name": "LocalDateTable_3745bbf0-4d0a-4308-ab77-f2045623ec7f",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 10718,
+      "name": "compute_forecast_single",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Source.Name",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "date",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "forecast_demand_actual",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "WeekNumber",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "WeekStart",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 10721,
+      "name": "LocalDateTable_17c23e19-1616-4dad-a2ad-d6d7e4e76422",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 10724,
+      "name": "model_comparison_all_models",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Source.Name",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "2",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "ARIMA",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "SARIMAX",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "Holt_Winters",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "Random_Forest",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "XGBoost",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 10727,
+      "name": "model_comparison_rf_xgb",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 10,
+      "columns": [
+        {
+          "name": "Source.Name",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "2",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "RF_MAPE",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "RF_RMSE",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "RF_R2",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "RF_Accuracy",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "XGB_MAPE",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "XGB_RMSE",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "XGB_R2",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        },
+        {
+          "name": "XGB_Accuracy",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 13576,
+      "name": "ModelList",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 1,
+      "columns": [
+        {
+          "name": "Model",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "DataColumn",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 15946,
+      "name": "DateTable",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 1,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 16003,
+      "name": "LocalDateTable_32b958be-1fb3-4e5a-9f4d-9684b29deeb0",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 16352,
+      "name": "Storage_Gold",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 22,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "1",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "peak_usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "vm_count",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "storage_tb",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "season",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "econ_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "downtime_min",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_1",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_7",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "week_over_week_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "seasonality_factor",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "demand_actual",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "cloud_demand_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "gdp_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "inflation",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "competitor_price_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYear",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYearSort",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "YearMonth",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 17410,
+      "name": "YearMonth",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 1,
+      "columns": [
+        {
+          "name": "Column",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 17564,
+      "name": "RegionTable",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 1,
+      "columns": [
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 17680,
+      "name": "LocalDateTable_fd32b58e-0db3-48eb-bf53-b57b03b7a2ae",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 17988,
+      "name": "Storage_Actual_2024",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 22,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "1",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "peak_usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "vm_count",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "storage_tb",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "season",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "econ_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "downtime_min",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_1",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "usage_lag_7",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "week_over_week_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "seasonality_factor",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "demand_actual",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "cloud_demand_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "gdp_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "inflation",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "competitor_price_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYear",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "MonthYearSort",
+          "dataType": "Int64",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "YearMonth",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 18192,
+      "name": "LocalDateTable_cd648270-5c2a-4135-bd0c-b83e0a786c57",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 19032,
+      "name": "Storage_Combined",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 4,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "1",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "value",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "status",
+          "dataType": "String",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 19518,
+      "name": "LocalDateTable_0b32971d-3162-449f-87e4-5275b723c47e",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 24369,
+      "name": "Storage_Forecast_Raw",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 3,
+      "columns": [
+        {
+          "name": "region",
+          "dataType": "1",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "Month",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        },
+        {
+          "name": "ForecastValue",
+          "dataType": "Double",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    {
+      "id": 24440,
+      "name": "LocalDateTable_b000982e-5ba0-4998-83b8-cfcf67080d08",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    },
+    {
+      "id": 24946,
+      "name": "LocalDateTable_540c1bb6-f9e9-466a-b13c-a12421e7fd20",
+      "isHidden": true,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": true,
+      "columnCount": 7,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": "PaddedDateTableDates"
+        },
+        {
+          "name": "Year",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Years"
+        },
+        {
+          "name": "MonthNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "MonthOfYear"
+        },
+        {
+          "name": "Month",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Months"
+        },
+        {
+          "name": "QuarterNo",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "QuarterOfYear"
+        },
+        {
+          "name": "Quarter",
+          "dataType": "String",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "Quarters"
+        },
+        {
+          "name": "Day",
+          "dataType": "Int64",
+          "isHidden": true,
+          "isKey": false,
+          "columnType": "CalculatedColumn",
+          "dataCategory": "DayOfMonth"
+        }
+      ]
+    }
+  ],
+  "measuresInventory": [
+    {
+      "id": 1409,
+      "name": "Total Compute Usage",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1411,
+      "name": "Total Compute Peak Usage",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[peak_usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1413,
+      "name": "Total Compute VM",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[vm_count]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1415,
+      "name": "Compute Demand Actual",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[demand_actual]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1417,
+      "name": "Total Storage TB",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1419,
+      "name": "Total Storage Downtime",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[downtime_min]),\n    Gold_final[service] = \"Storage\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1421,
+      "name": "Avg Cloud Demand Index",
+      "tableName": "Gold_final",
+      "expression": "AVERAGE(Gold_final[cloud_demand_index])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1424,
+      "name": "Region Demand Growth %",
+      "tableName": "Gold_final",
+      "expression": "AVERAGE(Gold_final[week_over_week_growth])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1427,
+      "name": "Latest Demand",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[demand_actual]),\n    Gold_final[date] = MAX(Gold_final[date])\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1429,
+      "name": "Growth Label",
+      "tableName": "Gold_final",
+      "expression": "VAR Growth = [Region Demand Growth %]   -- your existing measure\nRETURN\nIF (\n    Growth >= 0,\n    \"▲ \" & FORMAT(Growth, \"0.0\") & \"%\",\n    \"▼ \" & FORMAT(ABS(Growth), \"0.0\") & \"%\"\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1431,
+      "name": "Economic Impact Score",
+      "tableName": "Gold_final",
+      "expression": "VAR Econ = AVERAGE(Gold_final[econ_index])\nVAR GDP = AVERAGE(Gold_final[gdp_growth]) * 10\nVAR Inflation = (100 - AVERAGE(Gold_final[inflation])) * 2\nVAR Competitor = AVERAGE(Gold_final[competitor_price_index])\nRETURN\nROUND( (Econ + GDP + Inflation + Competitor) / 4, 1)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1434,
+      "name": "Economic Impact Target",
+      "tableName": "Gold_final",
+      "expression": "100",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1436,
+      "name": "Top Compute Region",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[service] = \"Compute\")\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalUsage], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1438,
+      "name": "Regional Peak Usage",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[peak_usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1440,
+      "name": "Top Storage Region",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalStorageTB\",\n            CALCULATE(\n                SUM(Gold_final[storage_tb]),\n                Gold_final[service] = \"Storage\"\n            )\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalStorageTB], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1442,
+      "name": "Top Demand Region",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalDemand\", SUM(Gold_final[demand_actual])\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalDemand], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1444,
+      "name": "Top Peak Usage Region",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalPeakUsage\",\n            CALCULATE(\n                SUM(Gold_final[peak_usage_units]),\n                Gold_final[service] = \"Compute\"\n            )\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalPeakUsage], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1446,
+      "name": "Top Cloud Demand Region",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"AvgCloudDemand\", AVERAGE(Gold_final[cloud_demand_index])\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [AvgCloudDemand], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1448,
+      "name": "Top Cloud Demand Value",
+      "tableName": "Gold_final",
+      "expression": "VAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"AvgCloudDemand\", AVERAGE(Gold_final[cloud_demand_index])\n    )\nVAR TopRow = TOPN(1, SummaryTable, [AvgCloudDemand], DESC)\nRETURN\nMAXX(TopRow, [AvgCloudDemand])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1451,
+      "name": "Usage Storage Combined Value",
+      "tableName": "Gold_final",
+      "expression": "IF (\n    SELECTEDVALUE(Gold_final[service]) = \"Compute\",\n    SUM(Gold_final[usage_units]),\n    SUM(Gold_final[storage_tb])\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1453,
+      "name": "Compute Usage",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1455,
+      "name": "Storage Capacity (TB)",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1457,
+      "name": "Compute Usage 2",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1461,
+      "name": "Storage TB",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1463,
+      "name": "Total Compute Storage",
+      "tableName": "Gold_final",
+      "expression": "[Compute Usage 2] + [Storage TB]",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1465,
+      "name": "Storage %",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE([Storage TB], [Total Compute Storage])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1470,
+      "name": "Compute Scaled",
+      "tableName": "Gold_final",
+      "expression": "VAR MaxCompute = CALCULATE(MAX(Gold_final[usage_units]), ALL(Gold_final))\nRETURN DIVIDE(SUM(Gold_final[usage_units]), MaxCompute)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1473,
+      "name": "Storage Scaled",
+      "tableName": "Gold_final",
+      "expression": "VAR MaxStorage = CALCULATE(MAX(Gold_final[storage_tb]), ALL(Gold_final))\nRETURN DIVIDE(SUM(Gold_final[storage_tb]), MaxStorage)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1476,
+      "name": "Combined Normalized Total",
+      "tableName": "Gold_final",
+      "expression": "[Compute Scaled] + [Storage Scaled]",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1481,
+      "name": "Compute1 %",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE([Compute Scaled], [Combined Normalized Total])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1484,
+      "name": "Storage1 %",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE([Storage Scaled], [Combined Normalized Total])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1487,
+      "name": "Compute Usage by Region",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1491,
+      "name": "Storage TB by Region",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1493,
+      "name": "Regional Growth %",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    AVERAGE(Gold_final[week_over_week_growth])\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1496,
+      "name": "Region Performance Score",
+      "tableName": "Gold_final",
+      "expression": "([Compute Usage by Region] * 0.5) +\n([Storage TB by Region] * 0.3) +\n([Regional Growth %] * 0.2)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1499,
+      "name": "Region Performance Target",
+      "tableName": "Gold_final",
+      "expression": "100",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1503,
+      "name": "Compute Score",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE([Compute Usage by Region], CALCULATE(MAX(Gold_final[usage_units]), ALL(Gold_final))) * 100",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1506,
+      "name": "Storage Score",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE([Storage TB by Region], CALCULATE(MAX(Gold_final[storage_tb]), ALL(Gold_final))) * 100",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1511,
+      "name": "Growth Score",
+      "tableName": "Gold_final",
+      "expression": "AVERAGE(Gold_final[week_over_week_growth])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1514,
+      "name": "Measure",
+      "tableName": "Gold_final",
+      "expression": "",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1518,
+      "name": "Region Performance Score2",
+      "tableName": "Gold_final",
+      "expression": "[Compute Score] * 0.5 +\n[Storage Score] * 0.3 +\n[Growth Score] * 0.2",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1523,
+      "name": "Total Demand",
+      "tableName": "Gold_final",
+      "expression": "SUM(Gold_final[demand_actual])",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1525,
+      "name": "Avg Cloud Index",
+      "tableName": "Gold_final",
+      "expression": "AVERAGE(Gold_final[cloud_demand_index])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 1528,
+      "name": "Demand Score",
+      "tableName": "Gold_final",
+      "expression": "DIVIDE(\n    [Total Demand],\n    CALCULATE(\n        MAXX(ALL(Gold_final[region]), [Total Demand])\n    )\n) * 100",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 14935,
+      "name": "Actual Last Month Usage",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    FILTER(\n        Gold_final,\n        Gold_final[service] = \"Compute\" &&\n        Gold_final[date] = [Last Actual Month (Per Region)]\n    )\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 14939,
+      "name": "Last Actual Month (Per Region)",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    MAX(Gold_final[date]),\n    Gold_final[service] = \"Compute\",\n    ALLEXCEPT(Gold_final, Gold_final[region])\n)",
+      "formatString": "General Date",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 14941,
+      "name": "Actual_Compute_Month",
+      "tableName": "Gold_final",
+      "expression": "CALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)",
+      "formatString": "0",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 19909,
+      "name": "MoM_Change",
+      "tableName": "storage_12m_forecast",
+      "expression": "VAR PrevMonth =\n    CALCULATE(\n        SUM(storage_12m_forecast[forecast_storage_tb]),\n        DATEADD(storage_12m_forecast[forecast_month], -1, MONTH)\n    )\nRETURN\n    SUM(storage_12m_forecast[forecast_storage_tb]) - PrevMonth",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24351,
+      "name": "Total Forecast 2025",
+      "tableName": "storage_12m_forecast",
+      "expression": "CALCULATE(\n    SUM(storage_12m_forecast[forecast_storage_tb])*12,\n    YEAR(storage_12m_forecast[forecast_month]) = 2025\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24354,
+      "name": "AVG Forecast Jan 2025",
+      "tableName": "storage_12m_forecast",
+      "expression": "CALCULATE(\n    SUM(storage_12m_forecast[forecast_storage_tb]),\n    storage_12m_forecast[forecast_month] = DATE(2025,1,1)\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24357,
+      "name": "Avg Peak Month Forecast",
+      "tableName": "storage_12m_forecast",
+      "expression": "MAXX(\n    storage_12m_forecast,\n    storage_12m_forecast[forecast_storage_tb]\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24362,
+      "name": "Peak_Month",
+      "tableName": "storage_12m_forecast",
+      "expression": "CALCULATE(\n    SELECTEDVALUE(storage_12m_forecast[forecast_month]),\n    FILTER(\n        storage_12m_forecast,\n        storage_12m_forecast[forecast_storage_tb] = [Avg Peak Month Forecast]\n    )\n)",
+      "formatString": "General Date",
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24364,
+      "name": "Cumulative_Forecast",
+      "tableName": "storage_12m_forecast",
+      "expression": "CALCULATE(\n    SUM(storage_12m_forecast[forecast_storage_tb]),\n    FILTER(\n        ALLSELECTED(storage_12m_forecast),\n        storage_12m_forecast[forecast_month] <= MAX(storage_12m_forecast[forecast_month])\n    )\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24367,
+      "name": "forecast_storage_tb_raw",
+      "tableName": "storage_12m_forecast",
+      "expression": "storage_12m_forecast[forecast_storage_tb]",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13301,
+      "name": "Next Month Compute Forecast",
+      "tableName": "compute_forecast_single",
+      "expression": "VAR MaxDate =\n    CALCULATE(MAX('compute_forecast_single'[date]))\nRETURN\nCALCULATE(\n    SUM('compute_forecast_single'[forecast_demand_actual]),\n    'compute_forecast_single'[date] = MaxDate\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 14943,
+      "name": "Forecast_Compute_Month",
+      "tableName": "compute_forecast_single",
+      "expression": "SUM( compute_forecast_single[forecast_demand_actual] )",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 14946,
+      "name": "Compute_MAPE_Month",
+      "tableName": "compute_forecast_single",
+      "expression": "DIVIDE(\n    ABS([Actual_Compute_Month] - [Forecast_Compute_Month]),\n    [Actual_Compute_Month]\n) * 100",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24818,
+      "name": "Total Compute Forecast Jan 2025",
+      "tableName": "compute_forecast_single",
+      "expression": "SUM(compute_forecast_single[forecast_demand_actual])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24820,
+      "name": "Avg_Daily_Compute_Forecast",
+      "tableName": "compute_forecast_single",
+      "expression": "AVERAGE(compute_forecast_single[forecast_demand_actual])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 24829,
+      "name": "Peak Compute Forecast in Jan 2025",
+      "tableName": "compute_forecast_single",
+      "expression": "MAX(compute_forecast_single[forecast_demand_actual])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 25275,
+      "name": "Weekly_Compute_Forecast",
+      "tableName": "compute_forecast_single",
+      "expression": "CALCULATE(\n    SUM(compute_forecast_single[forecast_demand_actual]),\n    ALLEXCEPT(compute_forecast_single, compute_forecast_single[WeekStart])\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 25278,
+      "name": "WoW_Change",
+      "tableName": "compute_forecast_single",
+      "expression": "VAR PrevWeek =\n    CALCULATE(\n        [Weekly_Compute_Forecast],\n        DATEADD(compute_forecast_single[date], -7, DAY)\n    )\nRETURN\n    [Weekly_Compute_Forecast] - PrevWeek",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 25281,
+      "name": "WoW_Change_Percent",
+      "tableName": "compute_forecast_single",
+      "expression": "DIVIDE([WoW_Change], CALCULATE([Weekly_Compute_Forecast], DATEADD(compute_forecast_single[date], -7, DAY)))",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 25291,
+      "name": "Total_Compute_Forecast_All",
+      "tableName": "compute_forecast_single",
+      "expression": "SUM(compute_forecast_single[forecast_demand_actual])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13304,
+      "name": "ARIMA MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "AVERAGE('model_comparison_all_models'[ARIMA])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13307,
+      "name": "SARIMAX MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "AVERAGE('model_comparison_all_models'[SARIMAX])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13310,
+      "name": "Holt MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "AVERAGE('model_comparison_all_models'[Holt_Winters])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13313,
+      "name": "RF MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "AVERAGE('model_comparison_all_models'[Random_Forest])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13316,
+      "name": "XGB MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "AVERAGE('model_comparison_all_models'[XGBoost])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13319,
+      "name": "Best Compute Model",
+      "tableName": "model_comparison_all_models",
+      "expression": "VAR M1 = [ARIMA MAPE]\nVAR M2 = [SARIMAX MAPE]\nVAR M3 = [Holt MAPE]\nVAR M4 = [RF MAPE]\nVAR M5 = [XGB MAPE]\n\nVAR ModelTable =\n    UNION(\n        ROW(\"Model\",\"ARIMA\",\"MAPE\",M1),\n        ROW(\"Model\",\"SARIMAX\",\"MAPE\",M2),\n        ROW(\"Model\",\"Holt_Winters\",\"MAPE\",M3),\n        ROW(\"Model\",\"Random Forest\",\"MAPE\",M4),\n        ROW(\"Model\",\"XGBoost\",\"MAPE\",M5)\n    )\n\nVAR BestRow =\n    TOPN(\n        1,\n        ModelTable,\n        [MAPE],\n        ASC\n    )\n\nRETURN\nMAXX(BestRow, [Model])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13325,
+      "name": "Selected Model MAPE",
+      "tableName": "model_comparison_all_models",
+      "expression": "SWITCH(\n    SELECTEDVALUE(ModelList[Model]),\n    \"ARIMA\", [ARIMA MAPE],\n    \"SARIMAX\", [SARIMAX MAPE],\n    \"Holt-Winters\", [Holt MAPE],\n    \"Random Forest\", [RF MAPE],\n    \"XGBoost\", [XGB MAPE]\n)",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 13323,
+      "name": "Best ML Model",
+      "tableName": "model_comparison_rf_xgb",
+      "expression": "VAR RF =\n    CALCULATE(\n        AVERAGE('model_comparison_rf_xgb'[RF_MAPE])\n    )\nVAR XGB =\n    CALCULATE(\n        AVERAGE('model_comparison_rf_xgb'[XGB_MAPE])\n    )\nRETURN\nIF(RF < XGB, \"Random Forest\", \"XGBoost\")",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    },
+    {
+      "id": 25284,
+      "name": "Total_Compute_Forecast",
+      "tableName": "DateTable",
+      "expression": "SUM(compute_forecast_single[forecast_demand_actual])",
+      "formatString": null,
+      "description": null,
+      "isHidden": false
+    }
+  ],
+  "relationshipsInventory": [
+    {
+      "name": "120b1091-000b-46df-adb3-40e0bc5bb073",
+      "fromTable": "storage_12m_forecast",
+      "fromColumn": "forecast_month",
+      "toTable": "LocalDateTable_3745bbf0-4d0a-4308-ab77-f2045623ec7f",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "8e7e7c52-d16a-4bce-8f01-bbf53c3ce29f",
+      "fromTable": "compute_forecast_single",
+      "fromColumn": "date",
+      "toTable": "LocalDateTable_17c23e19-1616-4dad-a2ad-d6d7e4e76422",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "dd053c5f-8ba2-439b-99bf-818e7101294e",
+      "fromTable": "DateTable",
+      "fromColumn": "Date",
+      "toTable": "LocalDateTable_32b958be-1fb3-4e5a-9f4d-9684b29deeb0",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "6a6b936e-7a34-4813-7a4f-2a4265340837",
+      "fromTable": "Storage_Gold",
+      "fromColumn": "Date",
+      "toTable": "DateTable",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "ae956d7c-f3d0-32fb-2d0c-2bf288b07cb2",
+      "fromTable": "Storage_Gold",
+      "fromColumn": "region",
+      "toTable": "RegionTable",
+      "toColumn": "region",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "512930f9-e1db-ff97-9ae0-377059dd6221",
+      "fromTable": "storage_12m_forecast",
+      "fromColumn": "region",
+      "toTable": "RegionTable",
+      "toColumn": "region",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "cfc7ccf0-1497-43cc-b2b2-35bffb935fdd",
+      "fromTable": "Gold_final",
+      "fromColumn": "date",
+      "toTable": "LocalDateTable_fd32b58e-0db3-48eb-bf53-b57b03b7a2ae",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "e8357a33-ddf9-5227-0b39-a211cc717d9a",
+      "fromTable": "Gold_final",
+      "fromColumn": "region",
+      "toTable": "compute_forecast_single",
+      "toColumn": "region",
+      "cardinality": "Many-to-Many",
+      "isActive": true,
+      "crossFilterDirection": "Both",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "fbb13cc3-5f28-4d9c-9573-b7d97fc5df90",
+      "fromTable": "Storage_Actual_2024",
+      "fromColumn": "Date",
+      "toTable": "LocalDateTable_cd648270-5c2a-4135-bd0c-b83e0a786c57",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "2479beab-dc90-4f86-a5fb-60c593a6c39c",
+      "fromTable": "Storage_Combined",
+      "fromColumn": "Date",
+      "toTable": "LocalDateTable_0b32971d-3162-449f-87e4-5275b723c47e",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "77769125-27e5-4bd9-b6bf-5be0488a69a3",
+      "fromTable": "Storage_Forecast_Raw",
+      "fromColumn": "Month",
+      "toTable": "LocalDateTable_b000982e-5ba0-4998-83b8-cfcf67080d08",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    },
+    {
+      "name": "db45328c-ee53-4e94-96c1-19b59634ddd7",
+      "fromTable": "compute_forecast_single",
+      "fromColumn": "WeekStart",
+      "toTable": "LocalDateTable_540c1bb6-f9e9-466a-b13c-a12421e7fd20",
+      "toColumn": "Date",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": true
+    }
+  ],
+  "dateIntelligenceReadiness": {
+    "dedicatedDateTable": {
+      "id": 15946,
+      "name": "DateTable",
+      "isHidden": false,
+      "isPrivate": false,
+      "isDateTable": false,
+      "dataCategory": null,
+      "isInternalAutoDate": false,
+      "columnCount": 1,
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "isKey": false,
+          "columnType": "Type_4",
+          "dataCategory": null
+        }
+      ]
+    },
+    "markedAsDateTable": false,
+    "dateChecks": {
+      "Gold_final.date": {
+        "MinDate": "2020-01-01T00:00:00",
+        "MaxDate": "2024-12-31T00:00:00",
+        "DistinctDates": 1827,
+        "RowCount": 10962,
+        "calendarDaysSpan": 1827,
+        "gapCount": 0
+      },
+      "DateTable.Date": {
+        "MinDate": "2019-01-01T00:00:00",
+        "MaxDate": "2025-12-31T00:00:00",
+        "DistinctDates": 2557,
+        "RowCount": 2557,
+        "calendarDaysSpan": 2557,
+        "gapCount": 0
+      },
+      "Storage_Gold.date": {
+        "MinDate": "2020-01-01T00:00:00",
+        "MaxDate": "2024-12-31T00:00:00",
+        "DistinctDates": 1827,
+        "RowCount": 5481,
+        "calendarDaysSpan": 1827,
+        "gapCount": 0
+      },
+      "Storage_Actual_2024.date": {
+        "MinDate": "2024-01-01T00:00:00",
+        "MaxDate": "2024-12-31T00:00:00",
+        "DistinctDates": 366,
+        "RowCount": 1098,
+        "calendarDaysSpan": 366,
+        "gapCount": 0
+      }
+    }
+  },
+  "filterPropagationAnalysis": {
+    "userRelationships": [
+      {
+        "name": "6a6b936e-7a34-4813-7a4f-2a4265340837",
+        "fromTable": "Storage_Gold",
+        "fromColumn": "Date",
+        "toTable": "DateTable",
+        "toColumn": "Date",
+        "cardinality": "Many-to-One",
+        "isActive": true,
+        "crossFilterDirection": "Single",
+        "securityFilteringBehavior": "OneDirection",
+        "isInternalDateRel": false
+      },
+      {
+        "name": "ae956d7c-f3d0-32fb-2d0c-2bf288b07cb2",
+        "fromTable": "Storage_Gold",
+        "fromColumn": "region",
+        "toTable": "RegionTable",
+        "toColumn": "region",
+        "cardinality": "Many-to-One",
+        "isActive": true,
+        "crossFilterDirection": "Single",
+        "securityFilteringBehavior": "OneDirection",
+        "isInternalDateRel": false
+      },
+      {
+        "name": "512930f9-e1db-ff97-9ae0-377059dd6221",
+        "fromTable": "storage_12m_forecast",
+        "fromColumn": "region",
+        "toTable": "RegionTable",
+        "toColumn": "region",
+        "cardinality": "Many-to-One",
+        "isActive": true,
+        "crossFilterDirection": "Single",
+        "securityFilteringBehavior": "OneDirection",
+        "isInternalDateRel": false
+      },
+      {
+        "name": "e8357a33-ddf9-5227-0b39-a211cc717d9a",
+        "fromTable": "Gold_final",
+        "fromColumn": "region",
+        "toTable": "compute_forecast_single",
+        "toColumn": "region",
+        "cardinality": "Many-to-Many",
+        "isActive": true,
+        "crossFilterDirection": "Both",
+        "securityFilteringBehavior": "OneDirection",
+        "isInternalDateRel": false
+      }
+    ],
+    "disconnectedUserTables": [
+      "storage_model_comparison",
+      "model_comparison_all_models",
+      "model_comparison_rf_xgb",
+      "ModelList",
+      "YearMonth",
+      "Storage_Actual_2024",
+      "Storage_Combined",
+      "Storage_Forecast_Raw"
+    ]
+  },
+  "applicationCapabilityAssessment": {
+    "retrievesExplicitMeasuresViaMcp": false,
+    "appSchemaMeasuresCount": 0,
+    "actualLiveMeasuresCount": 73,
+    "measureRetrievalGap": "server.cjs fetchFullSchema() calls measure_operations with tableName=\"All Measures\" then without tableName, returning 0 measures even though INFO.MEASURES() exposes 73 explicit measures.",
+    "includesMeasuresInGeminiPromptWhenPopulated": true,
+    "retrievesRelationships": true,
+    "includesRelationshipsInGeminiPrompt": true,
+    "daxValidatorRecognizesMeasuresWhenPopulated": true,
+    "understandsRelatedTables": "Partial (fromTable/fromColumn/toTable/toColumn/isActive included in prompt, but cardinality and cross-filter direction are omitted).",
+    "supportsTimeIntelligenceRequirements": "Partial (no date-table marking metadata retrieved; 0 measures currently reach schemaGrounding/Gemini due to measure_operations gap)."
+  },
+  "phase3TestabilityMatrix": [
+    {
+      "capability": "Explicit Measures (DAX execution via reference DAX)",
+      "status": "READY",
+      "evidence": "73 explicit measures verified via INFO.MEASURES() across model tables."
+    },
+    {
+      "capability": "Explicit Measures (via /api/schema & /api/ask)",
+      "status": "NOT EXPOSED",
+      "evidence": "server.cjs fetchFullSchema() currently returns 0 measures from measure_operations; must be fixed before testing /api/ask with explicit measures."
+    },
+    {
+      "capability": "Relationships & Cross-Table Filtering",
+      "status": "LIMITED",
+      "evidence": "4 user relationships exist (e.g. Storage_Gold -> DateTable, Storage_Gold -> RegionTable, Storage_Gold -> YearMonth), while 8 user tables (including Gold_final) are disconnected."
+    },
+    {
+      "capability": "Date Intelligence & Time-Intelligence Functions",
+      "status": "LIMITED",
+      "evidence": "DateTable exists and connects to Storage_Gold[date], but DateTable is not marked as a Date Table (DataCategory=null) and Gold_final is not connected to DateTable."
+    }
+  ]
+}

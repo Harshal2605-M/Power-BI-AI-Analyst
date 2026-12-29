@@ -87,9 +87,23 @@ function decodeBuffer(uint8Array: Uint8Array): string {
  * Extracts and parses all metadata, schema, measures, and visual pages from a .pbix / .pbit file
  */
 export async function parsePbixFile(file: File | ArrayBuffer, fileName: string = 'model.pbix'): Promise<PbixParsedData> {
-  const zip = new JSZip();
+  const MAX_PBIX_BYTES = 150 * 1024 * 1024;
   const fileSizeBytes = file instanceof File ? file.size : file.byteLength;
-  const content = await zip.loadAsync(file);
+  if (fileSizeBytes < 100) {
+    throw new Error('File is empty or too small to be a valid .pbix / .pbit archive.');
+  }
+  if (fileSizeBytes > MAX_PBIX_BYTES) {
+    throw new Error(`File exceeds maximum supported size of 150 MB (${(fileSizeBytes / (1024 * 1024)).toFixed(1)} MB).`);
+  }
+
+  const zip = new JSZip();
+  let content: JSZip;
+  try {
+    content = await zip.loadAsync(file);
+  } catch (zipErr: unknown) {
+    const msg = zipErr instanceof Error ? zipErr.message : 'Invalid ZIP archive';
+    throw new Error(`Invalid .pbix / .pbit archive: ${msg}`, { cause: zipErr });
+  }
 
   const result: PbixParsedData = {
     fileName,
@@ -302,6 +316,10 @@ export async function parsePbixFile(file: File | ArrayBuffer, fileName: string =
     } catch (err: any) {
       result.warnings.push(`Report/Layout parsing error: ${err.message}`);
     }
+  }
+
+  if (!result.rawSchemaFound && !result.hasVisuals && !content.file('DataModel') && !content.file('SecurityBindings')) {
+    throw new Error('Archive does not contain Power BI DataModelSchema, DataModel, or Report/Layout.');
   }
 
   // Filter out internal system tables from main summary

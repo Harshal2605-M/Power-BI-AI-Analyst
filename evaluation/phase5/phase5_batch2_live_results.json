@@ -1,0 +1,2133 @@
+{
+  "timestampUtc": "2026-12-29T10:52:13.343Z",
+  "mode": "phase5_batch2_30_case_live_execution",
+  "preflight": {
+    "connectedModel": "PBIDesktop-demandforecastingazure-56334",
+    "connectedDataSource": "localhost:56334",
+    "identityStatus": "verified",
+    "tableOverlapRatio": 1,
+    "windowTitleMatch": true,
+    "tableCount": 14,
+    "measureCount": 73,
+    "relationshipCount": 12
+  },
+  "summary": {
+    "selectedCases": 30,
+    "queriesAttempted": 30,
+    "queriesCompleted": 30,
+    "pass": 25,
+    "fail": 0,
+    "inconclusive": 0,
+    "needsReview": 5,
+    "semanticExecutionAccuracyPct": 83.3,
+    "mcpErrors": 0,
+    "geminiApiCalls": 0,
+    "automaticRetries": 0,
+    "avgExecutionDurationMs": 2091.8,
+    "unavailableTimingCount": 0,
+    "extraUnverifiedFieldsCount": 5
+  },
+  "baselineIntegrity": {
+    "allHashesUnchanged": true,
+    "hashesBefore": {
+      "schemaPrompt.cjs": "bfb397fa603dfa3ad6c51b31f72e52232d5fc186a63e6d805cb2f9af4f170acb",
+      "evaluation/golden_dataset/golden_dataset_v2.jsonl": "f0ae829f47ca7e8d2a42fa569e263ed3e633f880c8f0de49024ef1489d095d08",
+      "evaluation/phase4/phase4_budget.json": "c4fbf723ab6f8b8df7b9868dcecc0bb1ffe9221c05dae52b158b618979e4ad56",
+      "evaluation/phase4/phase4_cache.json": "5c06f6f21935a0ced4b2315d4d589f0c5654cfa6546c158199699e5f9d0c1ce8",
+      "evaluation/phase5/phase5_live_pilot_report.md": "2499e3d133e92c82f4c87cfd45af116437ad9fb0b5c2d376a81c8e5c30546712",
+      "evaluation/phase5/phase5_live_pilot_results.json": "911c5dcfa4351dcdc04c0b7f89d40d5b211f401c300d66c49d31f6fb80e6559b"
+    },
+    "hashesAfter": {
+      "schemaPrompt.cjs": "bfb397fa603dfa3ad6c51b31f72e52232d5fc186a63e6d805cb2f9af4f170acb",
+      "evaluation/golden_dataset/golden_dataset_v2.jsonl": "f0ae829f47ca7e8d2a42fa569e263ed3e633f880c8f0de49024ef1489d095d08",
+      "evaluation/phase4/phase4_budget.json": "c4fbf723ab6f8b8df7b9868dcecc0bb1ffe9221c05dae52b158b618979e4ad56",
+      "evaluation/phase4/phase4_cache.json": "5c06f6f21935a0ced4b2315d4d589f0c5654cfa6546c158199699e5f9d0c1ce8",
+      "evaluation/phase5/phase5_live_pilot_report.md": "2499e3d133e92c82f4c87cfd45af116437ad9fb0b5c2d376a81c8e5c30546712",
+      "evaluation/phase5/phase5_live_pilot_results.json": "911c5dcfa4351dcdc04c0b7f89d40d5b211f401c300d66c49d31f6fb80e6559b"
+    }
+  },
+  "cases": [
+    {
+      "id": "GD002",
+      "category": "basic_analytics",
+      "question": "How many different regions are in the data?",
+      "frozenDax": "EVALUATE\nROW(\n    \"DistinctRegionsCount\",\n    DISTINCTCOUNT('Gold_final'[region])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "DistinctRegionsCount": 3
+        }
+      ],
+      "actualColumns": [
+        "DistinctRegionsCount"
+      ],
+      "expectedResult": {
+        "RegionCount": 3
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "RegionCount",
+            "actual": "DistinctRegionsCount",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:10.444Z",
+      "completionUtc": "2026-12-29T10:51:12.447Z",
+      "wallClockMs": 2003,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2003,
+      "error": null
+    },
+    {
+      "id": "GD003",
+      "category": "basic_analytics",
+      "question": "How many services are represented?",
+      "frozenDax": "EVALUATE\nROW(\n    \"DistinctServicesCount\",\n    DISTINCTCOUNT('Gold_final'[service])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "DistinctServicesCount": 2
+        }
+      ],
+      "actualColumns": [
+        "DistinctServicesCount"
+      ],
+      "expectedResult": {
+        "ServiceCount": 2
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "ServiceCount",
+            "actual": "DistinctServicesCount",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:12.454Z",
+      "completionUtc": "2026-12-29T10:51:14.550Z",
+      "wallClockMs": 2096,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2096,
+      "error": null
+    },
+    {
+      "id": "GD005",
+      "category": "basic_analytics",
+      "question": "What is the total actual demand?",
+      "frozenDax": "EVALUATE\nROW(\n    \"TotalActualDemand\",\n    SUM('Gold_final'[demand_actual])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "TotalActualDemand": 629100022
+        }
+      ],
+      "actualColumns": [
+        "TotalActualDemand"
+      ],
+      "expectedResult": {
+        "TotalDemand": 629100022
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "TotalDemand",
+            "actual": "TotalActualDemand",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:14.556Z",
+      "completionUtc": "2026-12-29T10:51:16.647Z",
+      "wallClockMs": 2091,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2091,
+      "error": null
+    },
+    {
+      "id": "GD006",
+      "category": "basic_analytics",
+      "question": "What is the average usage per record?",
+      "frozenDax": "EVALUATE\nROW(\n    \"AverageUsagePerRecord\", \n    AVERAGE('Gold_final'[usage_units])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "AverageUsagePerRecord": 57389.1645685094
+        }
+      ],
+      "actualColumns": [
+        "AverageUsagePerRecord"
+      ],
+      "expectedResult": {
+        "AverageUsage": 57389.164569
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "AverageUsage",
+            "actual": "AverageUsagePerRecord",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:16.651Z",
+      "completionUtc": "2026-12-29T10:51:18.764Z",
+      "wallClockMs": 2113,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2113,
+      "error": null
+    },
+    {
+      "id": "GD007",
+      "category": "basic_analytics",
+      "question": "What is the highest peak usage recorded?",
+      "frozenDax": "EVALUATE\nROW(\n    \"HighestPeakUsage\", MAX('Gold_final'[peak_usage_units])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "HighestPeakUsage": 222219
+        }
+      ],
+      "actualColumns": [
+        "HighestPeakUsage"
+      ],
+      "expectedResult": {
+        "MaxPeakUsage": 222219
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "MaxPeakUsage",
+            "actual": "HighestPeakUsage",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:18.768Z",
+      "completionUtc": "2026-12-29T10:51:20.775Z",
+      "wallClockMs": 2007,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2007,
+      "error": null
+    },
+    {
+      "id": "GD010",
+      "category": "basic_analytics",
+      "question": "What date range does this dataset cover?",
+      "frozenDax": "EVALUATE ROW(\"Start Date\", MIN('Gold_final'[date]), \"End Date\", MAX('Gold_final'[date]))",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Start Date": "2020-01-01T00:00:00",
+          "End Date": "2024-12-31T00:00:00"
+        }
+      ],
+      "actualColumns": [
+        "Start Date",
+        "End Date"
+      ],
+      "expectedResult": {
+        "FirstDate": "2020-01-01",
+        "LastDate": "2024-12-31"
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "NEEDS_REVIEW",
+      "comparisonDetails": {
+        "status": "NEEDS_REVIEW",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 0,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Extra actual column(s) ignored for value comparison: [Start Date, End Date]"
+        ],
+        "reason": "Ambiguous or unmapped expected column(s): [FirstDate, LastDate] against remaining actual column(s): [Start Date, End Date]"
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [
+        "Start Date",
+        "End Date"
+      ],
+      "independentlyUnverifiedFields": [
+        "Start Date",
+        "End Date"
+      ],
+      "dispatchStartUtc": "2026-12-29T10:51:20.779Z",
+      "completionUtc": "2026-12-29T10:51:22.875Z",
+      "wallClockMs": 2096,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2096,
+      "error": null
+    },
+    {
+      "id": "GD011",
+      "category": "grouping_filtering",
+      "question": "Show total usage for each region.",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        },
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        }
+      ],
+      "actualColumns": [
+        "region",
+        "TotalUsage"
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        },
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 3,
+        "actualRowCount": 3,
+        "matchedRows": 3,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "region",
+            "actual": "region",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsage",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 3 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:22.880Z",
+      "completionUtc": "2026-12-29T10:51:24.977Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD012",
+      "category": "grouping_filtering",
+      "question": "Show total usage for each service.",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0
+        }
+      ],
+      "actualColumns": [
+        "service",
+        "TotalUsage"
+      ],
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 2,
+        "actualRowCount": 2,
+        "matchedRows": 2,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "service",
+            "actual": "service",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsage",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 2 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:24.982Z",
+      "completionUtc": "2026-12-29T10:51:27.079Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD013",
+      "category": "grouping_filtering",
+      "question": "Break down total usage and demand by region and service.",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"TotalUsageUnits\", SUM('Gold_final'[usage_units]),\n    \"TotalDemandActual\", SUM('Gold_final'[demand_actual])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "region": "East US",
+          "service": "Compute",
+          "TotalUsageUnits": 209847261,
+          "TotalDemandActual": 209847261
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "TotalUsageUnits": 209783526,
+          "TotalDemandActual": 209783526
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "TotalUsageUnits": 209469235,
+          "TotalDemandActual": 209469235
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "TotalUsageUnits": 0,
+          "TotalDemandActual": 0
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "TotalUsageUnits": 0,
+          "TotalDemandActual": 0
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "TotalUsageUnits": 0,
+          "TotalDemandActual": 0
+        }
+      ],
+      "actualColumns": [
+        "region",
+        "service",
+        "TotalUsageUnits",
+        "TotalDemandActual"
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "TotalUsage": 209469235,
+          "TotalDemand": 209469235
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "TotalUsage": 209847261,
+          "TotalDemand": 209847261
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "TotalUsage": 209783526,
+          "TotalDemand": 209783526
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "NEEDS_REVIEW",
+      "comparisonDetails": {
+        "status": "NEEDS_REVIEW",
+        "comparisonType": "grouped",
+        "expectedRowCount": 6,
+        "actualRowCount": 6,
+        "matchedRows": 0,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "region",
+            "actual": "region",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "service",
+            "actual": "service",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Extra actual column(s) ignored for value comparison: [TotalUsageUnits, TotalDemandActual]"
+        ],
+        "reason": "Ambiguous or unmapped expected column(s): [TotalUsage, TotalDemand] against remaining actual column(s): [TotalUsageUnits, TotalDemandActual]"
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [
+        "TotalUsageUnits",
+        "TotalDemandActual"
+      ],
+      "independentlyUnverifiedFields": [
+        "TotalUsageUnits",
+        "TotalDemandActual"
+      ],
+      "dispatchStartUtc": "2026-12-29T10:51:27.083Z",
+      "completionUtc": "2026-12-29T10:51:29.184Z",
+      "wallClockMs": 2101,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2101,
+      "error": null
+    },
+    {
+      "id": "GD014",
+      "category": "grouping_filtering",
+      "question": "How many records belong to each season?",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "season": "Autumn",
+          "RecordCount": 2730
+        },
+        {
+          "season": "Winter",
+          "RecordCount": 2712
+        },
+        {
+          "season": "Spring",
+          "RecordCount": 2760
+        },
+        {
+          "season": "Summer",
+          "RecordCount": 2760
+        }
+      ],
+      "actualColumns": [
+        "season",
+        "RecordCount"
+      ],
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "RowCount": 2730
+        },
+        {
+          "season": "Spring",
+          "RowCount": 2760
+        },
+        {
+          "season": "Summer",
+          "RowCount": 2760
+        },
+        {
+          "season": "Winter",
+          "RowCount": 2712
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 4,
+        "actualRowCount": 4,
+        "matchedRows": 4,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "season",
+            "actual": "season",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "RowCount",
+            "actual": "RecordCount",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "All 4 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:29.188Z",
+      "completionUtc": "2026-12-29T10:51:31.293Z",
+      "wallClockMs": 2105,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2105,
+      "error": null
+    },
+    {
+      "id": "GD015",
+      "category": "grouping_filtering",
+      "question": "What is the average usage in each season?",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"AverageUsage\", CALCULATE(AVERAGE('Gold_final'[usage_units]))\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "season": "Autumn",
+          "AverageUsage": 56452.03296703297
+        },
+        {
+          "season": "Winter",
+          "AverageUsage": 57884.133480825956
+        },
+        {
+          "season": "Spring",
+          "AverageUsage": 57400.6365942029
+        },
+        {
+          "season": "Summer",
+          "AverageUsage": 57818.27717391304
+        }
+      ],
+      "actualColumns": [
+        "season",
+        "AverageUsage"
+      ],
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "AverageUsage": 56452.032967
+        },
+        {
+          "season": "Spring",
+          "AverageUsage": 57400.636594
+        },
+        {
+          "season": "Summer",
+          "AverageUsage": 57818.277174
+        },
+        {
+          "season": "Winter",
+          "AverageUsage": 57884.133481
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 4,
+        "actualRowCount": 4,
+        "matchedRows": 4,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "season",
+            "actual": "season",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "AverageUsage",
+            "actual": "AverageUsage",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 4 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:31.297Z",
+      "completionUtc": "2026-12-29T10:51:33.417Z",
+      "wallClockMs": 2120,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2120,
+      "error": null
+    },
+    {
+      "id": "GD017",
+      "category": "grouping_filtering",
+      "question": "How many Compute records are there?",
+      "frozenDax": "EVALUATE\nROW(\n    \"ComputeRecordCount\",\n    CALCULATE(\n        COUNTROWS('Gold_final'),\n        'Gold_final'[service] = \"Compute\"\n    )\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "ComputeRecordCount": 5481
+        }
+      ],
+      "actualColumns": [
+        "ComputeRecordCount"
+      ],
+      "expectedResult": {
+        "ComputeRows": 5481
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "ComputeRows",
+            "actual": "ComputeRecordCount",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:33.421Z",
+      "completionUtc": "2026-12-29T10:51:35.518Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD018",
+      "category": "grouping_filtering",
+      "question": "What is the total storage_tb for Storage service?",
+      "frozenDax": "EVALUATE\nROW(\n    \"TotalStorageTB\",\n    CALCULATE(\n        SUM('Gold_final'[storage_tb]),\n        'Gold_final'[service] = \"Storage\"\n    )\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "TotalStorageTB": 4120965
+        }
+      ],
+      "actualColumns": [
+        "TotalStorageTB"
+      ],
+      "expectedResult": {
+        "StorageTB": 4120965
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "StorageTB",
+            "actual": "TotalStorageTB",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:35.522Z",
+      "completionUtc": "2026-12-29T10:51:37.633Z",
+      "wallClockMs": 2111,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2111,
+      "error": null
+    },
+    {
+      "id": "GD019",
+      "category": "grouping_filtering",
+      "question": "What was total usage during 2024?",
+      "frozenDax": "EVALUATE\nROW(\n    \"TotalUsage2024\",\n    CALCULATE(\n        SUM('Gold_final'[usage_units]),\n        YEAR('Gold_final'[date]) = 2024\n    )\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "TotalUsage2024": 126109982
+        }
+      ],
+      "actualColumns": [
+        "TotalUsage2024"
+      ],
+      "expectedResult": {
+        "Usage2024": 126109982
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "Usage2024",
+            "actual": "TotalUsage2024",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:37.637Z",
+      "completionUtc": "2026-12-29T10:51:39.746Z",
+      "wallClockMs": 2109,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2109,
+      "error": null
+    },
+    {
+      "id": "GD020",
+      "category": "grouping_filtering",
+      "question": "How many Winter records are there?",
+      "frozenDax": "EVALUATE\nROW(\n    \"WinterRecords\",\n    CALCULATE(\n        COUNTROWS('Gold_final'),\n        'Gold_final'[season] = \"Winter\"\n    )\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "WinterRecords": 2712
+        }
+      ],
+      "actualColumns": [
+        "WinterRecords"
+      ],
+      "expectedResult": {
+        "WinterRows": 2712
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "WinterRows",
+            "actual": "WinterRecords",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:39.750Z",
+      "completionUtc": "2026-12-29T10:51:41.770Z",
+      "wallClockMs": 2019,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2019,
+      "error": null
+    },
+    {
+      "id": "GD021",
+      "category": "advanced_analytics",
+      "question": "Which region has the highest total usage?",
+      "frozenDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        }
+      ],
+      "actualColumns": [
+        "region",
+        "TotalUsage"
+      ],
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "region",
+            "actual": "region",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsage",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 1 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:41.775Z",
+      "completionUtc": "2026-12-29T10:51:43.867Z",
+      "wallClockMs": 2092,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2092,
+      "error": null
+    },
+    {
+      "id": "GD023",
+      "category": "advanced_analytics",
+      "question": "Which service has the highest total usage?",
+      "frozenDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[service],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        }
+      ],
+      "actualColumns": [
+        "service",
+        "TotalUsage"
+      ],
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "service",
+            "actual": "service",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsage",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 1 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:43.872Z",
+      "completionUtc": "2026-12-29T10:51:46.072Z",
+      "wallClockMs": 2200,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2200,
+      "error": null
+    },
+    {
+      "id": "GD024",
+      "category": "advanced_analytics",
+      "question": "Show the top two regions by total demand.",
+      "frozenDax": "EVALUATE\nTOPN(\n    2,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalDemand\", SUM('Gold_final'[demand_actual])\n    ),\n    [TotalDemand],\n    DESC\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "region": "West Europe",
+          "TotalDemand": 209783526
+        },
+        {
+          "region": "East US",
+          "TotalDemand": 209847261
+        }
+      ],
+      "actualColumns": [
+        "region",
+        "TotalDemand"
+      ],
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalDemand": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalDemand": 209783526
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 2,
+        "actualRowCount": 2,
+        "matchedRows": 2,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "region",
+            "actual": "region",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalDemand",
+            "actual": "TotalDemand",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 2 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:46.077Z",
+      "completionUtc": "2026-12-29T10:51:48.174Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD025",
+      "category": "advanced_analytics",
+      "question": "Compare total usage and demand by service.",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsage\", SUM('Gold_final'[usage_units]),\n    \"TotalDemand\", SUM('Gold_final'[demand_actual])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022,
+          "TotalDemand": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        }
+      ],
+      "actualColumns": [
+        "service",
+        "TotalUsage",
+        "TotalDemand"
+      ],
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022,
+          "TotalDemand": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 2,
+        "actualRowCount": 2,
+        "matchedRows": 2,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "service",
+            "actual": "service",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsage",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalDemand",
+            "actual": "TotalDemand",
+            "strategy": "exact_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [],
+        "reason": "All 2 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:48.189Z",
+      "completionUtc": "2026-12-29T10:51:50.181Z",
+      "wallClockMs": 1992,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 1992,
+      "error": null
+    },
+    {
+      "id": "GD026",
+      "category": "advanced_analytics",
+      "question": "What is the average GDP growth by region?",
+      "frozenDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"AvgGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "region": "East US",
+          "AvgGDPGrowth": 4.030310250231277
+        },
+        {
+          "region": "West Europe",
+          "AvgGDPGrowth": 4.030310250231275
+        },
+        {
+          "region": "Central India",
+          "AvgGDPGrowth": 4.0303102502312775
+        }
+      ],
+      "actualColumns": [
+        "region",
+        "AvgGDPGrowth"
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "AverageGDPGrowth": 4.03031
+        },
+        {
+          "region": "East US",
+          "AverageGDPGrowth": 4.03031
+        },
+        {
+          "region": "West Europe",
+          "AverageGDPGrowth": 4.03031
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 3,
+        "actualRowCount": 3,
+        "matchedRows": 3,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "region",
+            "actual": "region",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "AverageGDPGrowth",
+            "actual": "AvgGDPGrowth",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "All 3 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:50.185Z",
+      "completionUtc": "2026-12-29T10:51:52.277Z",
+      "wallClockMs": 2092,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2092,
+      "error": null
+    },
+    {
+      "id": "GD027",
+      "category": "advanced_analytics",
+      "question": "Which season has the highest average seasonality factor?",
+      "frozenDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[season],\n        \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])\n    ),\n    [AvgSeasonalityFactor],\n    DESC\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "season": "Summer",
+          "AvgSeasonalityFactor": 1.1256418848618244
+        }
+      ],
+      "actualColumns": [
+        "season",
+        "AvgSeasonalityFactor"
+      ],
+      "expectedResult": [
+        {
+          "season": "Summer",
+          "AvgSeasonality": 1.125642
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "season",
+            "actual": "season",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "AvgSeasonality",
+            "actual": "AvgSeasonalityFactor",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "All 1 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:52.281Z",
+      "completionUtc": "2026-12-29T10:51:54.382Z",
+      "wallClockMs": 2101,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2101,
+      "error": null
+    },
+    {
+      "id": "GD028",
+      "category": "advanced_analytics",
+      "question": "What are the minimum and maximum competitor price index values?",
+      "frozenDax": "EVALUATE\nROW(\n    \"Min Competitor Price Index\", MIN('Gold_final'[competitor_price_index]),\n    \"Max Competitor Price Index\", MAX('Gold_final'[competitor_price_index])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Min Competitor Price Index": 90,
+          "Max Competitor Price Index": 129
+        }
+      ],
+      "actualColumns": [
+        "Min Competitor Price Index",
+        "Max Competitor Price Index"
+      ],
+      "expectedResult": {
+        "MinIndex": 90,
+        "MaxIndex": 129
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "NEEDS_REVIEW",
+      "comparisonDetails": {
+        "status": "NEEDS_REVIEW",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 0,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Extra actual column(s) ignored for value comparison: [Min Competitor Price Index, Max Competitor Price Index]"
+        ],
+        "reason": "Ambiguous or unmapped expected column(s): [MinIndex, MaxIndex] against remaining actual column(s): [Min Competitor Price Index, Max Competitor Price Index]"
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [
+        "Min Competitor Price Index",
+        "Max Competitor Price Index"
+      ],
+      "independentlyUnverifiedFields": [
+        "Min Competitor Price Index",
+        "Max Competitor Price Index"
+      ],
+      "dispatchStartUtc": "2026-12-29T10:51:54.387Z",
+      "completionUtc": "2026-12-29T10:51:56.478Z",
+      "wallClockMs": 2091,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2091,
+      "error": null
+    },
+    {
+      "id": "GD029",
+      "category": "advanced_analytics",
+      "question": "How many distinct months are represented?",
+      "frozenDax": "EVALUATE\nROW(\n    \"DistinctMonthsCount\",\n    DISTINCTCOUNT('Gold_final'[MonthYear])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "DistinctMonthsCount": 60
+        }
+      ],
+      "actualColumns": [
+        "DistinctMonthsCount"
+      ],
+      "expectedResult": {
+        "DistinctMonths": 60
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "DistinctMonths",
+            "actual": "DistinctMonthsCount",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:56.484Z",
+      "completionUtc": "2026-12-29T10:51:58.581Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD030",
+      "category": "advanced_analytics",
+      "question": "What is the average downtime when downtime is greater than zero?",
+      "frozenDax": "EVALUATE\nROW(\n    \"AverageDowntime\",\n    CALCULATE(\n        AVERAGE('Gold_final'[downtime_min]),\n        'Gold_final'[downtime_min] > 0\n    )\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "AverageDowntime": 2.01007326007326
+        }
+      ],
+      "actualColumns": [
+        "AverageDowntime"
+      ],
+      "expectedResult": {
+        "AveragePositiveDowntime": 2.010073
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "AveragePositiveDowntime",
+            "actual": "AverageDowntime",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:51:58.584Z",
+      "completionUtc": "2026-12-29T10:52:00.703Z",
+      "wallClockMs": 2119,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2119,
+      "error": null
+    },
+    {
+      "id": "GD031",
+      "category": "language_robustness",
+      "question": "How many rows does Gold_final contain?",
+      "frozenDax": "EVALUATE\nROW(\n    \"Row Count\", COUNTROWS('Gold_final')\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Row Count": 10962
+        }
+      ],
+      "actualColumns": [
+        "Row Count"
+      ],
+      "expectedResult": {
+        "TotalRows": 10962
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "TotalRows",
+            "actual": "Row Count",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:52:00.706Z",
+      "completionUtc": "2026-12-29T10:52:02.825Z",
+      "wallClockMs": 2119,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2119,
+      "error": null
+    },
+    {
+      "id": "GD035",
+      "category": "language_robustness",
+      "question": "Show the usage split for Compute versus Storage.",
+      "frozenDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsageUnits\", SUM('Gold_final'[usage_units])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "service": "Compute",
+          "TotalUsageUnits": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsageUnits": 0
+        }
+      ],
+      "actualColumns": [
+        "service",
+        "TotalUsageUnits"
+      ],
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0
+        }
+      ],
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "grouped",
+        "expectedRowCount": 2,
+        "actualRowCount": 2,
+        "matchedRows": 2,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "service",
+            "actual": "service",
+            "strategy": "exact_name"
+          },
+          {
+            "expected": "TotalUsage",
+            "actual": "TotalUsageUnits",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "All 2 grouped row(s) matched semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:52:02.829Z",
+      "completionUtc": "2026-12-29T10:52:04.936Z",
+      "wallClockMs": 2107,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2107,
+      "error": null
+    },
+    {
+      "id": "GD046",
+      "category": "aggregation_statistical",
+      "question": "What is the total virtual machine count across all records?",
+      "frozenDax": "EVALUATE\nROW(\n    \"Total VM Count\",\n    SUM(Gold_final[vm_count])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Total VM Count": 49562531
+        }
+      ],
+      "actualColumns": [
+        "Total VM Count"
+      ],
+      "expectedResult": {
+        "TotalVMCount": 49562531
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "TotalVMCount",
+            "actual": "Total VM Count",
+            "strategy": "normalized_name"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:52:04.940Z",
+      "completionUtc": "2026-12-29T10:52:07.032Z",
+      "wallClockMs": 2092,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2092,
+      "error": null
+    },
+    {
+      "id": "GD047",
+      "category": "aggregation_statistical",
+      "question": "What is the average storage capacity in TB per record?",
+      "frozenDax": "EVALUATE\nROW(\n    \"AvgStorageCapacityTBPerRecord\", \n    DIVIDE(CALCULATE(SUM(Gold_final[storage_tb]), Gold_final[service] = \"Storage\"), COUNTROWS(Gold_final), 0)\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "AvgStorageCapacityTBPerRecord": 375.93185550082103
+        }
+      ],
+      "actualColumns": [
+        "AvgStorageCapacityTBPerRecord"
+      ],
+      "expectedResult": {
+        "AvgStorageTB": 375.931856
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "PASS",
+      "comparisonDetails": {
+        "status": "PASS",
+        "comparisonType": "scalar",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 1,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [
+          {
+            "expected": "AvgStorageTB",
+            "actual": "AvgStorageCapacityTBPerRecord",
+            "strategy": "single_column_type_compatible"
+          }
+        ],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Output column aliases differ from expected-result keys (mapped semantically)."
+        ],
+        "reason": "Matched 1/1 scalar row(s) semantically."
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [],
+      "independentlyUnverifiedFields": [],
+      "dispatchStartUtc": "2026-12-29T10:52:07.036Z",
+      "completionUtc": "2026-12-29T10:52:09.138Z",
+      "wallClockMs": 2102,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2102,
+      "error": null
+    },
+    {
+      "id": "GD048",
+      "category": "aggregation_statistical",
+      "question": "What are the minimum and maximum economic index values?",
+      "frozenDax": "EVALUATE\nROW(\n    \"Min Economic Index\", MIN(Gold_final[econ_index]),\n    \"Max Economic Index\", MAX(Gold_final[econ_index])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Min Economic Index": 80,
+          "Max Economic Index": 109
+        }
+      ],
+      "actualColumns": [
+        "Min Economic Index",
+        "Max Economic Index"
+      ],
+      "expectedResult": {
+        "MinEconIndex": 80,
+        "MaxEconIndex": 109
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "NEEDS_REVIEW",
+      "comparisonDetails": {
+        "status": "NEEDS_REVIEW",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 0,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Extra actual column(s) ignored for value comparison: [Min Economic Index, Max Economic Index]"
+        ],
+        "reason": "Ambiguous or unmapped expected column(s): [MinEconIndex, MaxEconIndex] against remaining actual column(s): [Min Economic Index, Max Economic Index]"
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [
+        "Min Economic Index",
+        "Max Economic Index"
+      ],
+      "independentlyUnverifiedFields": [
+        "Min Economic Index",
+        "Max Economic Index"
+      ],
+      "dispatchStartUtc": "2026-12-29T10:52:09.143Z",
+      "completionUtc": "2026-12-29T10:52:11.240Z",
+      "wallClockMs": 2097,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2097,
+      "error": null
+    },
+    {
+      "id": "GD049",
+      "category": "aggregation_statistical",
+      "question": "How many distinct seasons and distinct regions exist in the dataset?",
+      "frozenDax": "EVALUATE\nROW(\n    \"Distinct Seasons\", DISTINCTCOUNT(Gold_final[season]),\n    \"Distinct Regions\", DISTINCTCOUNT(Gold_final[region])\n)",
+      "executionStatus": "SUCCESS",
+      "actualResult": [
+        {
+          "Distinct Seasons": 4,
+          "Distinct Regions": 3
+        }
+      ],
+      "actualColumns": [
+        "Distinct Seasons",
+        "Distinct Regions"
+      ],
+      "expectedResult": {
+        "SeasonCount": 4,
+        "RegionCount": 3
+      },
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "comparatorStatus": "NEEDS_REVIEW",
+      "comparisonDetails": {
+        "status": "NEEDS_REVIEW",
+        "comparisonType": "single_row",
+        "expectedRowCount": 1,
+        "actualRowCount": 1,
+        "matchedRows": 0,
+        "missingGroups": [],
+        "unexpectedGroups": [],
+        "duplicateGroupKeys": [],
+        "columnMappings": [],
+        "valueMismatches": [],
+        "numericTolerance": {
+          "absolute": 0.000001,
+          "relative": 0.000001
+        },
+        "blankZeroMismatches": [],
+        "warnings": [
+          "Extra actual column(s) ignored for value comparison: [Distinct Seasons, Distinct Regions]"
+        ],
+        "reason": "Ambiguous or unmapped expected column(s): [SeasonCount, RegionCount] against remaining actual column(s): [Distinct Seasons, Distinct Regions]"
+      },
+      "valueMismatches": [],
+      "missingGroups": [],
+      "unexpectedGroups": [],
+      "ignoredExtraColumns": [
+        "Distinct Seasons",
+        "Distinct Regions"
+      ],
+      "independentlyUnverifiedFields": [
+        "Distinct Seasons",
+        "Distinct Regions"
+      ],
+      "dispatchStartUtc": "2026-12-29T10:52:11.245Z",
+      "completionUtc": "2026-12-29T10:52:13.338Z",
+      "wallClockMs": 2093,
+      "mcpReportedMs": null,
+      "timingSource": "wall_clock",
+      "executionDurationMs": 2093,
+      "error": null
+    }
+  ]
+}

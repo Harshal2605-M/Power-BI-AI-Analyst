@@ -1,0 +1,464 @@
+{
+  "batch": "Batch 3 Resume (GD058-GD065)",
+  "evaluationMode": "generation_only",
+  "timestampUtc": "2026-12-28T17:43:50.200Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "targetRpm": 6,
+  "throttleWaits": 0,
+  "totalThrottleWaitMs": 0,
+  "mcpExecutionCount": 0,
+  "halted": false,
+  "haltedReason": null,
+  "budget": {
+    "before": 75,
+    "afterGroup1": 79,
+    "after": 83,
+    "freshCallsDispatched": 8,
+    "cacheHits": 0,
+    "maxGeminiCalls": null
+  },
+  "tokenUsageFreshCalls": {
+    "promptTokens": 74045,
+    "completionTokens": 1479,
+    "totalTokens": 75524
+  },
+  "group1Summary": {
+    "totalCases": 4,
+    "casesAttempted": 4,
+    "casesNotAttempted": 0,
+    "daxGenerationSuccess": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "objectValidity": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "gateAllowed": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "blockedByGate": 1,
+    "referenceDaxCompatible": {
+      "numerator": 4,
+      "denominator": 4
+    }
+  },
+  "group2Summary": {
+    "totalCases": 4,
+    "casesAttempted": 4,
+    "casesNotAttempted": 0,
+    "daxGenerationSuccess": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "objectValidity": {
+      "numerator": 4,
+      "denominator": 4
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "gateAllowed": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "blockedByGate": 1,
+    "referenceDaxCompatible": {
+      "numerator": 4,
+      "denominator": 4
+    }
+  },
+  "summary": {
+    "totalCases": 8,
+    "casesAttempted": 8,
+    "casesNotAttempted": 0,
+    "daxGenerationSuccess": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "objectValidity": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 6,
+      "denominator": 8
+    },
+    "gateAllowed": {
+      "numerator": 6,
+      "denominator": 8
+    },
+    "blockedByGate": 2,
+    "referenceDaxCompatible": {
+      "numerator": 8,
+      "denominator": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "GD058",
+      "group": "Group 1",
+      "category": "multi_dimensional_grouping",
+      "question": "Show average economic index and average competitor price index by region and service.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 170,
+        "totalTokens": 9422
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"Average Economic Index\", AVERAGE('Gold_final'[econ_index]),\n    \"Average Competitor Price Index\", AVERAGE('Gold_final'[competitor_price_index])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"AvgEconIndex\", AVERAGE('Gold_final'[econ_index]), \"AvgCompPriceIndex\", AVERAGE('Gold_final'[competitor_price_index]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[econ_index]",
+          "gold_final[competitor_price_index]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[econ_index]",
+          "gold_final[competitor_price_index]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD059",
+      "group": "Group 1",
+      "category": "complex_filtering",
+      "question": "What is the total usage for Compute in West Europe?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 154,
+        "totalTokens": 9403
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Compute Usage West Europe\",\n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[service] = \"Compute\",\n        Gold_final[region] = \"West Europe\"\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"West Europe\", 'Gold_final'[service] = \"Compute\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[service]",
+          "gold_final[region]"
+        ],
+        "refRefs": [
+          "gold_final[usage_units]",
+          "gold_final[region]",
+          "gold_final[service]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD060",
+      "group": "Group 1",
+      "category": "complex_filtering",
+      "question": "What is the total storage TB for Storage service in Summer?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 162,
+        "totalTokens": 9412
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"TotalStorageTB\", \n    CALCULATE(\n        SUM(Gold_final[storage_tb]),\n        Gold_final[service] = \"Storage\",\n        Gold_final[season] = \"Summer\"\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalStorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\", 'Gold_final'[season] = \"Summer\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[storage_tb]",
+          "gold_final[service]",
+          "gold_final[season]"
+        ],
+        "refRefs": [
+          "gold_final[storage_tb]",
+          "gold_final[service]",
+          "gold_final[season]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD061",
+      "group": "Group 1",
+      "category": "complex_filtering",
+      "question": "What is the average actual demand in Central India during Autumn?",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9256,
+        "completionTokens": 166,
+        "totalTokens": 9422
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"AvgActualDemand\", \n    CALCULATE(\n        AVERAGE(Gold_final[demand_actual]),\n        Gold_final[region] = \"Central India\",\n        Gold_final[season] = \"Fall\"\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"AvgDemand\", CALCULATE(AVERAGE('Gold_final'[demand_actual]), 'Gold_final'[region] = \"Central India\", 'Gold_final'[season] = \"Autumn\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "invalid",
+      "intentIssues": [
+        {
+          "type": "unrequested_inline_filter",
+          "column": "season",
+          "filterValue": "Fall",
+          "message": "Inline filter [season] = \"Fall\" was not requested in the question."
+        }
+      ],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [season] = \"Fall\" was not requested in the question."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[demand_actual]",
+          "gold_final[region]",
+          "gold_final[season]"
+        ],
+        "refRefs": [
+          "gold_final[demand_actual]",
+          "gold_final[region]",
+          "gold_final[season]"
+        ]
+      },
+      "failureCategory": "intent_grounding_failure",
+      "blockingReason": "Inline filter [season] = \"Fall\" was not requested in the question."
+    },
+    {
+      "id": "GD062",
+      "group": "Group 2",
+      "category": "complex_filtering",
+      "question": "How many records and how much total usage are in East US for Compute during Winter?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 241,
+        "totalTokens": 9496
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    ),\n    \"TotalUsage\", CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", 'Gold_final'[season] = \"Winter\"), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", 'Gold_final'[season] = \"Winter\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[season]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[season]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD063",
+      "group": "Group 2",
+      "category": "complex_filtering",
+      "question": "What was total usage and record count between 2022-01-01 and 2022-12-31?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9270,
+        "completionTokens": 246,
+        "totalTokens": 9516
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Usage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] >= DATE(2022, 1, 1) && 'Gold_final'[date] <= DATE(2022, 12, 31)),\n    \"Record Count\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2022, 1, 1) && 'Gold_final'[date] <= DATE(2022, 12, 31))\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2022, 1, 1), 'Gold_final'[date] <= DATE(2022, 12, 31)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] >= DATE(2022, 1, 1), 'Gold_final'[date] <= DATE(2022, 12, 31)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[date]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD064",
+      "group": "Group 2",
+      "category": "complex_filtering",
+      "question": "How many records had downtime of at least 5 minutes?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 144,
+        "totalTokens": 9394
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\",\n    CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[downtime_min] >= 5\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"HighDowntimeRows\", COALESCE(CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[downtime_min] >= 5), 0))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[downtime_min]"
+        ],
+        "refRefs": [
+          "gold_final[downtime_min]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD065",
+      "group": "Group 2",
+      "category": "complex_filtering",
+      "question": "How many records had peak usage above 200,000 and what was the max peak usage among them?",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 196,
+        "totalTokens": 9459
+      },
+      "generatedDax": "EVALUATE\nVAR FilteredTable = FILTER('Gold_final', 'Gold_final'[peak_usage_units] > 200000)\nRETURN\nROW(\n    \"RecordCount\", COUNTROWS(FilteredTable),\n    \"MaxPeakUsage\", MAXX(FilteredTable, 'Gold_final'[peak_usage_units])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[peak_usage_units] > 200000), \"MaxPeakUsage\", CALCULATE(MAX('Gold_final'[peak_usage_units]), 'Gold_final'[peak_usage_units] > 200000))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "uncertain",
+      "intentIssues": [
+        {
+          "type": "uncertain_inline_filter",
+          "message": "Complex FILTER() predicate could not be reliably verified against the question."
+        }
+      ],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "clarification_needed",
+        "failureCategory": "execution_blocked_by_validation",
+        "reason": "Complex FILTER() predicate could not be reliably verified against the question."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[peak_usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[peak_usage_units]"
+        ]
+      },
+      "failureCategory": "execution_blocked_by_validation",
+      "blockingReason": "Complex FILTER() predicate could not be reliably verified against the question."
+    }
+  ]
+}

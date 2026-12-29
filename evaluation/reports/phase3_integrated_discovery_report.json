@@ -1,0 +1,35 @@
+{
+  "phase": "Phase 3 - Step 5: Integrated Discovery Regression (INT_05)",
+  "timestamp": "2026-12-27T13:48:13.926Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "integratedSchemaCounts": {
+    "totalTables": 23,
+    "measures": 73,
+    "userRelationships": 4,
+    "disconnectedUserTables": 8,
+    "candidateDateColumns": 9
+  },
+  "liveChecks": {
+    "apiSchema": "PASS",
+    "apiQueryMeasure": {
+      "TotalComputeUsage": 629100022
+    },
+    "apiAskSupported": {
+      "status": "supported",
+      "executionMode": "live",
+      "rows": [
+        {
+          "Total Usage Units": 629100022
+        }
+      ]
+    },
+    "apiAskBlocked": {
+      "status": "unsupported",
+      "clarificationNeeded": true
+    }
+  }
+}

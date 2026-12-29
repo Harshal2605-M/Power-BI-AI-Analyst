@@ -1,0 +1,133 @@
+{
+  "phase": "Phase 3 - Step 4: Generic Date Intelligence Readiness & Grounding",
+  "timestamp": "2026-12-27T13:48:22.318Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "dateMetadataSummary": {
+    "candidateDateColumnsCount": 9,
+    "calendarTables": [
+      {
+        "tableName": "DateTable",
+        "dateColumn": "Date",
+        "isMarkedDateTable": false,
+        "isConnected": true,
+        "activeRelationships": 1,
+        "inactiveRelationships": 0,
+        "connectedFactTables": [
+          "Storage_Gold"
+        ],
+        "minDate": "2019-01-01",
+        "maxDate": "2025-12-31",
+        "isContinuous": true,
+        "gapCount": 0
+      }
+    ],
+    "dateRelationshipsCount": 1,
+    "sampleAssessment": {
+      "readinessStatus": "fully_supported",
+      "scenario": "dedicated_calendar_active",
+      "recommendedApproach": "Use 'DateTable'[Date] for time-intelligence functions (e.g., TOTALYTD, SAMEPERIODLASTYEAR, DATEADD, PREVIOUSMONTH) along its active relationship.",
+      "clarificationNeeded": false,
+      "selectedDateColumn": {
+        "tableName": "DateTable",
+        "columnName": "Date",
+        "dataType": "DateTime",
+        "role": "dedicated_calendar",
+        "isGranularityBucket": false,
+        "isMarkedDateTable": false,
+        "minDate": "2019-01-01",
+        "maxDate": "2025-12-31",
+        "distinctTimestamps": 2557,
+        "distinctDates": 2557,
+        "distinctDays": 2557,
+        "rowCount": 2557,
+        "calendarDaysSpan": 2557,
+        "gapCount": 0,
+        "isContinuous": true,
+        "granularity": "daily"
+      }
+    },
+    "disconnectedTargetAssessment": {
+      "readinessStatus": "supported_with_alternative",
+      "scenario": "target_disconnected_from_calendar",
+      "recommendedApproach": "Target table 'Gold_final' is not connected to 'DateTable'; do not use 'DateTable' to filter 'Gold_final'. Filter directly on 'Gold_final'[date].",
+      "clarificationNeeded": false,
+      "selectedDateColumn": {
+        "tableName": "Gold_final",
+        "columnName": "date",
+        "dataType": "DateTime",
+        "role": "transaction_date",
+        "isGranularityBucket": false,
+        "isMarkedDateTable": false,
+        "minDate": "2020-01-01",
+        "maxDate": "2024-12-31",
+        "distinctTimestamps": 1827,
+        "distinctDates": 1827,
+        "distinctDays": 1827,
+        "rowCount": 10962,
+        "calendarDaysSpan": 1827,
+        "gapCount": 0,
+        "isContinuous": true,
+        "granularity": "daily"
+      }
+    }
+  },
+  "independentBaselines": {
+    "Storage2023": 818598,
+    "Storage2024": 812245,
+    "StorageJan2024": 68459
+  },
+  "liveResults": [
+    {
+      "id": "DI_01",
+      "scenario": "Previous-year comparison via SAMEPERIODLASTYEAR (DateTable -> Storage_Gold)",
+      "dax": "EVALUATE ROW(\"StorageTB_PriorYear_For_2024\", CALCULATE(CALCULATE(SUM('Storage_Gold'[storage_tb]), SAMEPERIODLASTYEAR('DateTable'[Date])), YEAR('DateTable'[Date]) = 2024))",
+      "expected": {
+        "StorageTB_PriorYear_For_2024": 818598
+      },
+      "actual": {
+        "StorageTB_PriorYear_For_2024": 818598
+      },
+      "status": "PASS",
+      "note": "Matched independent baseline (818598)"
+    },
+    {
+      "id": "DI_02",
+      "scenario": "Year-to-date calculation via TOTALYTD (DateTable -> Storage_Gold, 2024)",
+      "dax": "EVALUATE ROW(\"StorageTB_YTD_2024\", CALCULATE(TOTALYTD(SUM('Storage_Gold'[storage_tb]), 'DateTable'[Date]), YEAR('DateTable'[Date]) = 2024))",
+      "expected": {
+        "StorageTB_YTD_2024": 812245
+      },
+      "actual": {
+        "StorageTB_YTD_2024": 812245
+      },
+      "status": "PASS",
+      "note": "Matched independent baseline (812245)"
+    },
+    {
+      "id": "DI_03",
+      "scenario": "Previous-month comparison via PREVIOUSMONTH (DateTable -> Storage_Gold, Feb 2024 -> Jan 2024)",
+      "dax": "EVALUATE ROW(\"StorageTB_PrevMonth_Feb2024\", CALCULATE(CALCULATE(SUM('Storage_Gold'[storage_tb]), PREVIOUSMONTH('DateTable'[Date])), 'DateTable'[Date] >= DATE(2024,2,1) && 'DateTable'[Date] <= DATE(2024,2,29)))",
+      "expected": {
+        "StorageTB_PrevMonth_Feb2024": 68459
+      },
+      "actual": {
+        "StorageTB_PrevMonth_Feb2024": 68459
+      },
+      "status": "PASS",
+      "note": "Matched independent baseline (68459)"
+    },
+    {
+      "id": "DI_04",
+      "scenario": "Multiple date roles on Gold_final (unsupported in this model)",
+      "dax": null,
+      "status": "NOT_EVALUATED",
+      "note": "Gold_final has only one date column and is disconnected from DateTable; multi-role date switching is covered in Model D mock suite.",
+      "rowCount": 0,
+      "rows": []
+    }
+  ]
+}

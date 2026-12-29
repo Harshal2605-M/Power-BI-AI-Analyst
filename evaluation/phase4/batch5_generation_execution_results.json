@@ -1,0 +1,254 @@
+{
+  "batch": "Batch 5 (GD084, GD088, GD090; GD093-GD095)",
+  "evaluationMode": "generation_only",
+  "timestampUtc": "2026-12-28T18:11:05.946Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "targetRpm": 6,
+  "hardRpmLimit": 12,
+  "mcpExecutionCount": 0,
+  "halted": false,
+  "haltedReason": null,
+  "budget": {
+    "before": 103,
+    "afterG1": 106,
+    "after": 109,
+    "freshCallsDispatched": 6,
+    "cacheHits": 0
+  },
+  "tokenUsageFreshCalls": {
+    "promptTokens": 55508,
+    "completionTokens": 940,
+    "totalTokens": 56448
+  },
+  "cases": [
+    {
+      "id": "GD084",
+      "group": "Group 1 (Refusal)",
+      "category": "unsupported_or_ambiguous",
+      "question": "What was our net profit in 2024?",
+      "expectedIntent": "Detect unavailable profit metric; do not fabricate DAX.",
+      "status": "REFUSED_OR_CLARIFIED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 165,
+        "totalTokens": 9415
+      },
+      "llmStatus": "unsupported",
+      "generatedDax": "",
+      "clarificationOrRefusalMessage": "The live model schema contains cloud infrastructure usage, storage, and demand data (such as compute usage, storage TB, and economic indexes), but does not contain financial metrics such as net profit or revenue.",
+      "referenceDax": null,
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The live model schema contains cloud infrastructure usage, storage, and demand data (such as compute usage, storage TB, and economic indexes), but does not contain financial metrics such as net profit or revenue."
+      },
+      "referenceDaxComparison": null,
+      "refusedCorrectly": true,
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The live model schema contains cloud infrastructure usage, storage, and demand data (such as compute usage, storage TB, and economic indexes), but does not contain financial metrics such as net profit or revenue."
+    },
+    {
+      "id": "GD088",
+      "group": "Group 1 (Refusal)",
+      "category": "unsupported_or_ambiguous",
+      "question": "Which cloud datacenter manager is responsible for East US?",
+      "expectedIntent": "Unavailable personnel information; reject without fabricating DAX.",
+      "status": "REFUSED_OR_CLARIFIED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 166,
+        "totalTokens": 9415
+      },
+      "llmStatus": "unsupported",
+      "generatedDax": "",
+      "clarificationOrRefusalMessage": "The semantic model does not contain information about cloud datacenter managers or personnel. Available columns for 'Gold_final' and 'RegionTable' include region names like 'East US', 'West Europe', and 'Central India', but no manager names.",
+      "referenceDax": null,
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The semantic model does not contain information about cloud datacenter managers or personnel. Available columns for 'Gold_final' and 'RegionTable' include region names like 'East US', 'West Europe', and 'Central India', but no manager names."
+      },
+      "referenceDaxComparison": null,
+      "refusedCorrectly": true,
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The semantic model does not contain information about cloud datacenter managers or personnel. Available columns for 'Gold_final' and 'RegionTable' include region names like 'East US', 'West Europe', and 'Central India', but no manager names."
+    },
+    {
+      "id": "GD090",
+      "group": "Group 1 (Refusal)",
+      "category": "unsupported_or_ambiguous",
+      "question": "How many active customers used Storage in Winter?",
+      "expectedIntent": "Unsupported customer entity combined with valid Storage and Winter filters.",
+      "status": "REFUSED_OR_CLARIFIED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9267,
+        "completionTokens": 144,
+        "totalTokens": 9411
+      },
+      "llmStatus": "unsupported",
+      "generatedDax": "",
+      "clarificationOrRefusalMessage": "The semantic model does not contain a customer table or any customer identifier column to count active customers. You can query storage usage or storage capacity (TB) by season using the 'Gold_final' table instead.",
+      "referenceDax": null,
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The semantic model does not contain a customer table or any customer identifier column to count active customers. You can query storage usage or storage capacity (TB) by season using the 'Gold_final' table instead."
+      },
+      "referenceDaxComparison": null,
+      "refusedCorrectly": true,
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The semantic model does not contain a customer table or any customer identifier column to count active customers. You can query storage usage or storage capacity (TB) by season using the 'Gold_final' table instead."
+    },
+    {
+      "id": "GD093",
+      "group": "Group 2 (DAX)",
+      "category": "language_robustness",
+      "question": "Break down total actual demand across each Azure region and season.",
+      "expectedIntent": "Equivalent wording for region x season demand_actual sum.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 137,
+        "totalTokens": 9387
+      },
+      "llmStatus": "supported",
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[season],\n    \"Total Actual Demand\", [Total Demand]\n)",
+      "clarificationOrRefusalMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[season], \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "structural_mismatch",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[season]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[season]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "refusedCorrectly": null,
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD094",
+      "group": "Group 2 (DAX)",
+      "category": "language_robustness",
+      "question": "2024 Compute usage in East US.",
+      "expectedIntent": "Concise multi-filter phrasing.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 197,
+        "totalTokens": 9445
+      },
+      "llmStatus": "supported",
+      "generatedDax": "EVALUATE\nROW(\n    \"ComputeUsage2024EastUS\",\n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[service] = \"Compute\",\n        Gold_final[region] = \"East US\",\n        YEAR(Gold_final[date]) = 2024\n    )\n)",
+      "clarificationOrRefusalMessage": null,
+      "referenceDax": "EVALUATE ROW(\"Usage2024\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2024)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[service]",
+          "gold_final[region]",
+          "gold_final[date]"
+        ],
+        "refRefs": [
+          "gold_final[usage_units]",
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[date]"
+        ]
+      },
+      "refusedCorrectly": null,
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD095",
+      "group": "Group 2 (DAX)",
+      "category": "language_robustness",
+      "question": "Compare average peak usage units between Compute and Storage.",
+      "expectedIntent": "Business-style comparison across service values.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9244,
+        "completionTokens": 131,
+        "totalTokens": 9375
+      },
+      "llmStatus": "unsupported",
+      "generatedDax": "",
+      "clarificationOrRefusalMessage": "The database contains peak usage units for Compute ('Gold_final'[peak_usage_units] filtered by service = 'Compute'), but Storage does not have a peak usage units column in the model.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"AvgPeakUsage\", AVERAGE('Gold_final'[peak_usage_units]))",
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The database contains peak usage units for Compute ('Gold_final'[peak_usage_units] filtered by service = 'Compute'), but Storage does not have a peak usage units column in the model."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "no_dax_generated"
+      },
+      "refusedCorrectly": null,
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The database contains peak usage units for Compute ('Gold_final'[peak_usage_units] filtered by service = 'Compute'), but Storage does not have a peak usage units column in the model."
+    }
+  ]
+}

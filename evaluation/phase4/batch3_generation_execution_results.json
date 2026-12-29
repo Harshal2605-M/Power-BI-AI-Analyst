@@ -1,0 +1,705 @@
+{
+  "batch": "Batch 3 (GD046-GD065)",
+  "evaluationMode": "generation_only",
+  "timestampUtc": "2026-12-28T17:10:38.487Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "maxRequestsPerMinute": 12,
+  "throttleWaits": 0,
+  "totalThrottleWaitMs": 0,
+  "mcpExecutionCount": 0,
+  "halted": true,
+  "haltedReason": "Phase 4 stopped immediately due to HTTP_429: 429 status code (no body)",
+  "budget": {
+    "before": 62,
+    "after3A": 74,
+    "after": 74,
+    "freshCallsDispatched": 11,
+    "cacheHits": 0,
+    "maxGeminiCalls": null
+  },
+  "tokenUsageFreshCalls": {
+    "promptTokens": 101776,
+    "completionTokens": 1670,
+    "totalTokens": 103446
+  },
+  "batch3ASummary": {
+    "totalCases": 12,
+    "casesAttempted": 11,
+    "casesNotAttempted": 1,
+    "daxGenerationSuccess": {
+      "numerator": 11,
+      "denominator": 11
+    },
+    "objectValidity": {
+      "numerator": 11,
+      "denominator": 11
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 10,
+      "denominator": 11
+    },
+    "gateAllowed": {
+      "numerator": 10,
+      "denominator": 11
+    },
+    "blockedByGate": 1,
+    "referenceDaxCompatible": {
+      "numerator": 11,
+      "denominator": 11
+    }
+  },
+  "batch3BSummary": {
+    "totalCases": 8,
+    "casesAttempted": 0,
+    "casesNotAttempted": 8,
+    "daxGenerationSuccess": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "objectValidity": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "gateAllowed": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "blockedByGate": 0,
+    "referenceDaxCompatible": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  "summary": {
+    "totalCases": 20,
+    "casesAttempted": 11,
+    "casesNotAttempted": 9,
+    "daxGenerationSuccess": {
+      "numerator": 11,
+      "denominator": 11
+    },
+    "objectValidity": {
+      "numerator": 11,
+      "denominator": 11
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 10,
+      "denominator": 11
+    },
+    "gateAllowed": {
+      "numerator": 10,
+      "denominator": 11
+    },
+    "blockedByGate": 1,
+    "referenceDaxCompatible": {
+      "numerator": 11,
+      "denominator": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "GD046",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "What is the total virtual machine count across all records?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 121,
+        "totalTokens": 9370
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total VM Count\",\n    SUM(Gold_final[vm_count])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalVMCount\", SUM('Gold_final'[vm_count]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[vm_count]"
+        ],
+        "refRefs": [
+          "gold_final[vm_count]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD047",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "What is the average storage capacity in TB per record?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9269,
+        "completionTokens": 149,
+        "totalTokens": 9418
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"AvgStorageCapacityTBPerRecord\", \n    DIVIDE(CALCULATE(SUM(Gold_final[storage_tb]), Gold_final[service] = \"Storage\"), COUNTROWS(Gold_final), 0)\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"AvgStorageTB\", AVERAGE('Gold_final'[storage_tb]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[storage_tb]",
+          "gold_final[service]"
+        ],
+        "refRefs": [
+          "gold_final[storage_tb]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD048",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "What are the minimum and maximum economic index values?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 135,
+        "totalTokens": 9383
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Min Economic Index\", MIN(Gold_final[econ_index]),\n    \"Max Economic Index\", MAX(Gold_final[econ_index])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"MinEconIndex\", MIN('Gold_final'[econ_index]), \"MaxEconIndex\", MAX('Gold_final'[econ_index]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[econ_index]"
+        ],
+        "refRefs": [
+          "gold_final[econ_index]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD049",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "How many distinct seasons and distinct regions exist in the dataset?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 131,
+        "totalTokens": 9381
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Distinct Seasons\", DISTINCTCOUNT(Gold_final[season]),\n    \"Distinct Regions\", DISTINCTCOUNT(Gold_final[region])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"SeasonCount\", DISTINCTCOUNT('Gold_final'[season]), \"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[season]",
+          "gold_final[region]"
+        ],
+        "refRefs": [
+          "gold_final[season]",
+          "gold_final[region]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD050",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "Provide a statistical summary of usage_units including count, sum, average, min, and max.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 196,
+        "totalTokens": 9454
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Count\", COUNT(Gold_final[usage_units]),\n    \"Sum\", SUM(Gold_final[usage_units]),\n    \"Average\", AVERAGE(Gold_final[usage_units]),\n    \"Min\", MIN(Gold_final[usage_units]),\n    \"Max\", MAX(Gold_final[usage_units])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", COUNTROWS('Gold_final'), \"TotalUsage\", SUM('Gold_final'[usage_units]), \"AvgUsage\", AVERAGE('Gold_final'[usage_units]), \"MinUsage\", MIN('Gold_final'[usage_units]), \"MaxUsage\", MAX('Gold_final'[usage_units]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD051",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "What are the average inflation and average GDP growth across the dataset?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 139,
+        "totalTokens": 9390
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Average Inflation\", AVERAGE('Gold_final'[inflation]),\n    \"Average GDP Growth\", AVERAGE('Gold_final'[gdp_growth])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"AvgInflation\", AVERAGE('Gold_final'[inflation]), \"AvgGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[inflation]",
+          "gold_final[gdp_growth]"
+        ],
+        "refRefs": [
+          "gold_final[inflation]",
+          "gold_final[gdp_growth]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD052",
+      "subBatch": "Batch 3A",
+      "category": "aggregation_statistical",
+      "question": "What is the total downtime and average downtime in minutes?",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 169,
+        "totalTokens": 9418
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\"),\n    \"Average Downtime Minutes\", CALCULATE(AVERAGE(Gold_final[downtime_min]), Gold_final[service] = \"Storage\")\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"AvgDowntime\", AVERAGE('Gold_final'[downtime_min]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "invalid",
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[downtime_min]",
+          "gold_final[service]"
+        ],
+        "refRefs": [
+          "gold_final[downtime_min]"
+        ]
+      },
+      "failureCategory": "intent_grounding_failure",
+      "blockingReason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    },
+    {
+      "id": "GD053",
+      "subBatch": "Batch 3A",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total VM count and total storage TB by region and service.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 160,
+        "totalTokens": 9411
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"TotalVMCount\", SUM('Gold_final'[vm_count]),\n    \"TotalStorageTB\", SUM('Gold_final'[storage_tb])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"TotalVMCount\", SUM('Gold_final'[vm_count]), \"TotalStorageTB\", SUM('Gold_final'[storage_tb]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[vm_count]",
+          "gold_final[storage_tb]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[vm_count]",
+          "gold_final[storage_tb]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD054",
+      "subBatch": "Batch 3A",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total usage and record count by season and service.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 156,
+        "totalTokens": 9405
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    'Gold_final'[service],\n    \"Total Usage\", SUM('Gold_final'[usage_units]),\n    \"Record Count\", COUNTROWS('Gold_final')\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], 'Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"RowCount\", COUNTROWS('Gold_final'))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[season]",
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[season]",
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD055",
+      "subBatch": "Batch 3A",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total actual demand and average seasonality factor by region and season.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 165,
+        "totalTokens": 9416
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[season],\n    \"TotalActualDemand\", SUM('Gold_final'[demand_actual]),\n    \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[season], \"TotalDemand\", SUM('Gold_final'[demand_actual]), \"AvgSeasonality\", AVERAGE('Gold_final'[seasonality_factor]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[season]",
+          "gold_final[demand_actual]",
+          "gold_final[seasonality_factor]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[season]",
+          "gold_final[demand_actual]",
+          "gold_final[seasonality_factor]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD056",
+      "subBatch": "Batch 3A",
+      "category": "multi_dimensional_grouping",
+      "question": "Count records across all combinations of region, service, and season.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 149,
+        "totalTokens": 9400
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], 'Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final'))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[season]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[service]",
+          "gold_final[season]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD057",
+      "subBatch": "Batch 3A",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total downtime and max peak usage by service and season.",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": "quota_exhausted",
+      "blockingReason": "Phase 4 stopped immediately due to HTTP_429: 429 status code (no body)"
+    },
+    {
+      "id": "GD058",
+      "subBatch": "Batch 3B",
+      "category": "multi_dimensional_grouping",
+      "question": "Show average economic index and average competitor price index by region and service.",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD059",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "What is the total usage for Compute in West Europe?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD060",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "What is the total storage TB for Storage service in Summer?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD061",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "What is the average actual demand in Central India during Autumn?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD062",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "How many records and how much total usage are in East US for Compute during Winter?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD063",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "What was total usage and record count between 2022-01-01 and 2022-12-31?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD064",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "How many records had downtime of at least 5 minutes?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    },
+    {
+      "id": "GD065",
+      "subBatch": "Batch 3B",
+      "category": "complex_filtering",
+      "question": "How many records had peak usage above 200,000 and what was the max peak usage among them?",
+      "status": "NOT_ATTEMPTED_QUOTA_HALTED",
+      "fromCache": false,
+      "geminiCalled": false,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": null,
+      "objectValidity": null,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": null,
+      "failureCategory": null,
+      "blockingReason": "Batch 3B skipped because Batch 3A encountered a quota halt."
+    }
+  ]
+}

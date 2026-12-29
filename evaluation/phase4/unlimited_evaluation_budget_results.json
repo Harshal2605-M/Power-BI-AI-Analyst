@@ -1,0 +1,47 @@
+{
+  "configurationMetadata": {
+    "updatedFiles": [
+      "evaluation/phase4/phase4_runner.cjs",
+      "evaluation/phase4/phase4_runner.test.cjs"
+    ],
+    "defaultConfig": {
+      "evaluationEnabled": false,
+      "maxGeminiCalls": null,
+      "maxRequestsPerMinute": 12,
+      "maxTokensPerMinute": null,
+      "maxRequestsPerDay": null,
+      "autoRetry": false,
+      "maxOutputTokens": 1024,
+      "mode": "offline",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5"
+    },
+    "geminiCallsDispatchedDuringChange": 0,
+    "liveMcpCallsExecuted": 0,
+    "persistentBudgetFile": {
+      "callsDispatched": 28,
+      "usageRecordsPreserved": true
+    }
+  },
+  "testResults": {
+    "phase4RunnerSuite": {
+      "total": 48,
+      "passed": 48,
+      "keyNewVerifications": [
+        "T01: Unlimited internal mode default (maxGeminiCalls=null) & 12 RPM cap",
+        "T48: 35 (>30) dispatches processed with persistent accounting & 2 window waits",
+        "T49: 12-request RPM batch throttling enforces 60s window after 12th request",
+        "T50: Provider RPD limit halts dispatch immediately",
+        "T51: Cache hits skip Gemini dispatch & RateLimiter in unlimited mode",
+        "T10/T11: HTTP 429 & RESOURCE_EXHAUSTED halt immediately with autoRetry=false",
+        "T17/T18: Cross-process locking prevents usage record corruption"
+      ]
+    },
+    "regressionSuites": [
+      "evaluation/phase4/validator_remediation.test.cjs (PASS)",
+      "evaluation/phase1/phase1_1_grounding.test.cjs (PASS)",
+      "evaluation/phase3/phase3_integrated_discovery.test.cjs (PASS)"
+    ],
+    "syntaxCheck": "node -c evaluation/phase4/phase4_runner.cjs (PASS)"
+  }
+}

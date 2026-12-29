@@ -1,0 +1,426 @@
+{
+  "batch": "Batch 1 (GD001-GD020)",
+  "evaluationMode": "generation_only_configuration",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "v5LiveSchemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+  "offlineReferenceSchemaHash": "ab7ad84369da58053ebd52eeea9cd5173bbcb22e81bd0e39ef65938c4cd8bdcb",
+  "budget": {
+    "callsDispatchedBefore": 27,
+    "maxGeminiCalls": 30,
+    "pilotCap": 28,
+    "remainingBeforeBatch": 3,
+    "expectedFreshCallsNeeded": 19,
+    "remainingAfterBatchIfExecuted": -16,
+    "budgetSufficient": false
+  },
+  "counts": {
+    "totalCases": 20,
+    "validCacheHits": 1,
+    "expectedFreshGeminiCalls": 19,
+    "estimatedTotalTokensForFreshCalls": 202464,
+    "avgTokensPerV5Call": 10656
+  },
+  "recommendation": "NOT READY",
+  "recommendationReason": "Batch 1 requires 19 fresh Gemini calls (1 valid v5 cache hit), but only 3 calls remain under the 30-call cap (and 1 under the 28-call pilot cap). Increase maxGeminiCalls or split into smaller sub-batches with explicit authorization before dispatching.",
+  "independentMetricsSchema": [
+    "daxGenerationSuccess",
+    "objectValidity",
+    "intentToSchemaGrounding",
+    "referenceDaxComparison",
+    "failureClassification"
+  ],
+  "cases": [
+    {
+      "id": "GD001",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "How many records are in the main table?",
+      "reference_dax": "EVALUATE ROW(\"TotalRows\", COUNTROWS('Gold_final'))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "STALE_CACHE_ONLY (v1)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD002",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "How many different regions are in the data?",
+      "reference_dax": "EVALUATE ROW(\"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[region]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD003",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "How many services are represented?",
+      "reference_dax": "EVALUATE ROW(\"ServiceCount\", DISTINCTCOUNT('Gold_final'[service]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[service]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD004",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the total usage across all records?",
+      "reference_dax": "EVALUATE ROW(\"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "STALE_CACHE_ONLY (v1)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD005",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the total actual demand?",
+      "reference_dax": "EVALUATE ROW(\"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[demand_actual]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD006",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the average usage per record?",
+      "reference_dax": "EVALUATE ROW(\"AverageUsage\", AVERAGE('Gold_final'[usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "STALE_CACHE_ONLY (v1)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD007",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the highest peak usage recorded?",
+      "reference_dax": "EVALUATE ROW(\"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[peak_usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD008",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the total downtime in minutes?",
+      "reference_dax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[downtime_min]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "VALID_CACHE_HIT_V5",
+      "requiresFreshGeminiCall": false,
+      "matchedCachePromptVersion": "v5",
+      "matchedCacheTokenUsage": {
+        "promptTokens": 10442,
+        "completionTokens": 132,
+        "totalTokens": 10574
+      }
+    },
+    {
+      "id": "GD009",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What is the total storage capacity recorded in TB?",
+      "reference_dax": "EVALUATE ROW(\"TotalStorageTB\", SUM('Gold_final'[storage_tb]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[storage_tb]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD010",
+      "category": "basic_analytics",
+      "difficulty": "easy",
+      "question": "What date range does this dataset cover?",
+      "reference_dax": "EVALUATE ROW(\"FirstDate\", MIN('Gold_final'[date]), \"LastDate\", MAX('Gold_final'[date]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[date]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "date_context_present",
+      "cacheStatus": "STALE_CACHE_ONLY (v1,v2)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD011",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "Show total usage for each region.",
+      "reference_dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[region]",
+        "'Gold_final'[usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "STALE_CACHE_ONLY (v4)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD012",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "Show total usage for each service.",
+      "reference_dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[service]",
+        "'Gold_final'[usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD013",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "Break down total usage and demand by region and service.",
+      "reference_dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[region]",
+        "'Gold_final'[service]",
+        "'Gold_final'[usage_units]",
+        "'Gold_final'[demand_actual]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD014",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "How many records belong to each season?",
+      "reference_dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final'))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[season]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD015",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "What is the average usage in each season?",
+      "reference_dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"AverageUsage\", AVERAGE('Gold_final'[usage_units]))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[season]",
+        "'Gold_final'[usage_units]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "none",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD016",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "What is the total usage in East US?",
+      "reference_dax": "EVALUATE ROW(\"EastUSUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\"))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[usage_units]",
+        "'Gold_final'[region]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "explicit_filter_present",
+      "cacheStatus": "STALE_CACHE_ONLY (v4)",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD017",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "How many Compute records are there?",
+      "reference_dax": "EVALUATE ROW(\"ComputeRows\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[service] = \"Compute\"))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[service]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "explicit_filter_present",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD018",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "What is the total storage_tb for Storage service?",
+      "reference_dax": "EVALUATE ROW(\"StorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\"))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[storage_tb]",
+        "'Gold_final'[service]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "explicit_filter_present",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD019",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "What was total usage during 2024?",
+      "reference_dax": "EVALUATE ROW(\"Usage2024\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2024)))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[usage_units]",
+        "'Gold_final'[date]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "date_context_present",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    },
+    {
+      "id": "GD020",
+      "category": "grouping_filtering",
+      "difficulty": "medium",
+      "question": "How many Winter records are there?",
+      "reference_dax": "EVALUATE ROW(\"WinterRows\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[season] = \"Winter\"))",
+      "expectedTables": [
+        "Gold_final"
+      ],
+      "expectedColumns": [
+        "'Gold_final'[season]"
+      ],
+      "expectedMeasures": [],
+      "expectedFilterOrDateContext": "explicit_filter_present",
+      "cacheStatus": "CACHE_MISS",
+      "requiresFreshGeminiCall": true,
+      "matchedCachePromptVersion": null,
+      "matchedCacheTokenUsage": null
+    }
+  ]
+}

@@ -1,0 +1,3226 @@
+{
+  "8ef066f5f5c93888428cef153accc352b4080c36fe73c89ef125427eb6e49b15": {
+    "caseId": "GD001",
+    "question": "How many records are in the main table?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v1",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9387,
+      "completionTokens": 115,
+      "totalTokens": 9502
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\"Total Records\", COUNTROWS(Gold_final))",
+      "explanation": "Computes the total number of records (rows) in the main table 'Gold_final'.",
+      "suggestions": [
+        "What is the total compute usage across all regions?",
+        "What is the average cloud demand index in the Gold_final table?",
+        "What are the top regions by storage capacity?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:27:04.763Z"
+  },
+  "3908f26f793f407d15b454a815e74cccb452e5cbac17662f57b07649d8838220": {
+    "caseId": "GD004",
+    "question": "What is the total usage across all records?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v1",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9359,
+      "completionTokens": 113,
+      "totalTokens": 9472
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Usage\", SUM(Gold_final[usage_units])\n)",
+      "explanation": "Calculates the total usage units across all records in the Gold_final table.",
+      "suggestions": [
+        "What is the total compute usage across all regions?",
+        "What is the total storage capacity in terabytes?",
+        "What is the average cloud demand index?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:27:10.790Z"
+  },
+  "112a78e1115a651245da2b7d20f75048df4aaf6e758126c01bf6c90ed721c7d0": {
+    "caseId": "GD006",
+    "question": "What is the average usage per record?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v1",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9358,
+      "completionTokens": 149,
+      "totalTokens": 9507
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"AvgUsagePerRecord\", \n    DIVIDE(\n        CALCULATE(SUM(Gold_final[usage_units]), Gold_final[service] = \"Compute\"), \n        COUNTROWS(Gold_final)\n    )\n)",
+      "explanation": "Calculates the average compute usage units per record in the Gold_final table.",
+      "suggestions": [
+        "What is the total compute usage across all regions?",
+        "What is the average cloud demand index?",
+        "Which region has the highest total compute usage?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:27:15.008Z"
+  },
+  "94d2cc0ac5052b08efd73a18200e798298b78db66e26cd7ab8199f0cd9a4f9b1": {
+    "caseId": "GD008",
+    "question": "What is the total downtime in minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v1",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9358,
+      "completionTokens": 112,
+      "totalTokens": 9470
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", [Total Storage Downtime]\n)",
+      "explanation": "Computes the total downtime in minutes for Storage services using the existing [Total Storage Downtime] measure.",
+      "suggestions": [
+        "What is the total storage capacity in TB?",
+        "Which region has the highest storage usage?",
+        "What is the average cloud demand index?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:27:16.717Z"
+  },
+  "efc23598dfc68911698dc636413ab443d501ca5ed542362d9b170d3fe6ded33d": {
+    "caseId": "GD010",
+    "question": "What date range does this dataset cover?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v1",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9386,
+      "completionTokens": 124,
+      "totalTokens": 9510
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"MinDate\", MIN(DateTable[Date]),\n    \"MaxDate\", MAX(DateTable[Date])\n)",
+      "explanation": "Calculates the overall minimum and maximum date covered by the DateTable in the model.",
+      "suggestions": [
+        "What is the total compute usage across all regions?",
+        "What is the top compute region by usage?",
+        "What is the average cloud demand index?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:27:20.416Z"
+  },
+  "14306ec0ae2f44aff68f36817aaf088818e16571b3d7ae658aa47d43ebf735e3": {
+    "caseId": "GD008",
+    "question": "What is the total downtime in minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v2",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9524,
+      "completionTokens": 137,
+      "totalTokens": 9661
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "explanation": "Calculates the total downtime in minutes for Storage services across the dataset.",
+      "suggestions": [
+        "What is the total storage downtime by region?",
+        "What is the average cloud demand index across all regions?",
+        "What is the total compute usage across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:55:12.446Z"
+  },
+  "66bd243e2a7d3a3bf52c25560c39de8ac8397d6d0b21473e9e929f587e69ed66": {
+    "caseId": "GD010",
+    "question": "What date range does this dataset cover?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v2",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9517,
+      "completionTokens": 135,
+      "totalTokens": 9652
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Start Date\", MIN(Gold_final[date]),\n    \"End Date\", MAX(Gold_final[date])\n)",
+      "explanation": "Calculates the overall date coverage of the dataset by finding the minimum and maximum dates in the Gold_final table.",
+      "suggestions": [
+        "What is the total compute usage across all regions?",
+        "What is the average cloud demand index by region?",
+        "What is the total storage capacity in terabytes?"
+      ]
+    },
+    "cachedAt": "2026-12-27T17:55:14.883Z"
+  },
+  "a94524971dc219ac728e07e0099af48995187207a6f55abd5d8363ce9430abc9": {
+    "caseId": "GD008",
+    "question": "What is the total downtime in minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v3",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9592,
+      "completionTokens": 139,
+      "totalTokens": 9731
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "explanation": "Calculates the total downtime in minutes for Storage using the Gold_final table.",
+      "suggestions": [
+        "What is the total storage downtime by region?",
+        "What is the total storage capacity (TB) across all regions?",
+        "What is the average cloud demand index?"
+      ]
+    },
+    "cachedAt": "2026-12-27T18:04:43.330Z"
+  },
+  "3989a90e1949a472d4a826d4209f6c2f2d48ae404d6a0476baf2c88d09d043a4": {
+    "caseId": "GD008",
+    "question": "What is the total downtime in minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9592,
+      "completionTokens": 137,
+      "totalTokens": 9729
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "explanation": "Calculates the total downtime in minutes for Storage services across the dataset.",
+      "suggestions": [
+        "What is the total storage downtime by region?",
+        "What is the average cloud demand index across all regions?",
+        "What is the total compute usage across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-27T18:14:46.579Z"
+  },
+  "8c418731e59421403330d2571cc005cc49b9cbd210cb225b71ed153d61b5f16e": {
+    "caseId": "GD011",
+    "question": "Show total usage for each region.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9591,
+      "completionTokens": 122,
+      "totalTokens": 9713
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Usage Units\", SUM('Gold_final'[usage_units])\n)",
+      "explanation": "Calculates the total usage units grouped by each geographic region.",
+      "suggestions": [
+        "What is the total compute usage by region?",
+        "What is the total storage TB by region?",
+        "What is the regional peak usage for compute?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:06:26.375Z"
+  },
+  "1822208d2cf1d7aa1f7b33d570e0e77e474baa43f793d8ab66f2c7a7bd59ea7a": {
+    "caseId": "GD016",
+    "question": "What is the total usage in East US?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9593,
+      "completionTokens": 139,
+      "totalTokens": 9732
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Usage East US\", \n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\"\n    )\n)",
+      "explanation": "Calculates the total usage units across all services for the East US region.",
+      "suggestions": [
+        "What is the total storage TB in East US?",
+        "What is the total compute usage across all regions?",
+        "Which region has the highest compute usage?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:06:28.324Z"
+  },
+  "95046c5b59e81de74f999ba667cc5ae23ec59525b1d14805f4db675f144d457f": {
+    "caseId": "GD053",
+    "question": "Show total VM count and total storage TB by region and service.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9597,
+      "completionTokens": 159,
+      "totalTokens": 9756
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"Total VM Count\", CALCULATE(SUM('Gold_final'[vm_count])),\n    \"Total Storage TB\", CALCULATE(SUM('Gold_final'[storage_tb]))\n)",
+      "explanation": "Calculates the total VM count and total storage TB grouped by region and service from the Gold_final table.",
+      "suggestions": [
+        "Show total compute usage by region",
+        "Show economic impact score by region",
+        "Compare storage TB forecasts across regions"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:06:30.246Z"
+  },
+  "8f47cc00fb124fceb6dab550820de47dbe22a049a4bdce83f445baf240ef1ab2": {
+    "caseId": "GD062",
+    "question": "How many records and how much total usage are in East US for Compute during Winter?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9607,
+      "completionTokens": 235,
+      "totalTokens": 9842
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    ),\n    \"TotalUsage\", CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    )\n)",
+      "explanation": "Computes the total number of records and total usage units for Compute service in East US during the Winter season.",
+      "suggestions": [
+        "What is the total compute usage in West Europe during Summer?",
+        "How many records are in Central India for Storage during Spring?",
+        "What is the peak usage for Compute in East US during Winter?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:06:34.752Z"
+  },
+  "723cf397f82e5de362261f2fbdda21ba85c090a1a3965d3a4275afbfa1144838": {
+    "caseId": "GD064",
+    "question": "How many records had downtime of at least 5 minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9596,
+      "completionTokens": 143,
+      "totalTokens": 9739
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\",\n    CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[downtime_min] >= 5\n    )\n)",
+      "explanation": "Calculates the total number of records in the Gold_final table where downtime is at least 5 minutes.",
+      "suggestions": [
+        "What is the total storage downtime across all regions?",
+        "What is the average downtime minutes for storage services?",
+        "Which region has the highest storage downtime?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:06:36.900Z"
+  },
+  "53cfde848977b0715c51247af6a30d4247e7f9a4533bde2fc2eac4ed2b4624e5": {
+    "caseId": "P4_001",
+    "question": "What is the total compute usage using the model's existing measure?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9598,
+      "completionTokens": 112,
+      "totalTokens": 9710
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Compute Usage\", [Total Compute Usage]\n)",
+      "explanation": "Calculates the total compute usage across the model by evaluating the existing [Total Compute Usage] measure in a single row result.",
+      "suggestions": [
+        "What is the total compute peak usage?",
+        "What is the total compute VM count?",
+        "What is the top compute region?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:19.248Z"
+  },
+  "eb90f9ed516362ad201515b8d3e678d082db02512d976f52c72488d08830826d": {
+    "caseId": "P4_002",
+    "question": "Show total compute usage and total storage TB by region using existing measures.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9598,
+      "completionTokens": 130,
+      "totalTokens": 9728
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Compute Usage\", [Total Compute Usage],\n    \"Total Storage TB\", [Total Storage TB]\n)",
+      "explanation": "Calculates total compute usage and total storage TB grouped by region using the existing model measures.",
+      "suggestions": [
+        "Show total compute usage by region and service",
+        "What is the top compute region?",
+        "Show total storage TB by region"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:21.177Z"
+  },
+  "f44a774c0bb236ffa2c018489b0afa4f8f1ba216a142bf7db4b3c1b6127bdcaf": {
+    "caseId": "P4_003",
+    "question": "What is the storage percentage and economic impact score across the model?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9597,
+      "completionTokens": 117,
+      "totalTokens": 9714
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Storage Percent\", [Storage %],\n    \"Economic Impact Score\", [Economic Impact Score]\n)",
+      "explanation": "Calculates the overall storage percentage and economic impact score across the model.",
+      "suggestions": [
+        "What is the storage percentage by region?",
+        "What is the economic impact score by region?",
+        "What is the total storage TB across the model?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:22.814Z"
+  },
+  "d3dc99328e44380457b9092743b01b52f36cdab6230caa081d5cadb9176fb347": {
+    "caseId": "P4_004",
+    "question": "Show total storage TB in Storage_Gold grouped by RegionTable region.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9588,
+      "completionTokens": 142,
+      "totalTokens": 9730
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'RegionTable'[region],\n    \"TotalStorageTB\", CALCULATE(SUM('Storage_Gold'[storage_tb]))\n)",
+      "explanation": "Calculates the total storage TB from the Storage_Gold table grouped by each region in RegionTable.",
+      "suggestions": [
+        "What is the total storage TB for each season in Storage_Gold?",
+        "What is the average economic index by region in Storage_Gold?",
+        "Show total storage capacity by region and month year."
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:25.274Z"
+  },
+  "aa89b05295fce9c5c2046740837a3c563290e6703b293d50720cf3b7645cbddd": {
+    "caseId": "P4_005",
+    "question": "Show forecasted storage from storage_12m_forecast grouped by RegionTable region.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9595,
+      "completionTokens": 162,
+      "totalTokens": 9757
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'RegionTable'[region],\n    \"ForecastStorageTB\", SUM('storage_12m_forecast'[forecast_storage_tb])\n)",
+      "explanation": "Calculates the total forecasted storage in terabytes grouped by each region using the active relationship between RegionTable and storage_12m_forecast.",
+      "suggestions": [
+        "What is the total forecasted storage for East US in storage_12m_forecast?",
+        "Show monthly MoM changes for forecasted storage in 2025.",
+        "What is the peak month forecast for storage in Central India?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:27.528Z"
+  },
+  "4971b345e0e4471aa352b6701ffe5934cb281e6f165b559544c78e7da0c6fb62": {
+    "caseId": "P4_006",
+    "question": "Show total usage from Gold_final and row count from compute_forecast_single for each Gold_final region.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9600,
+      "completionTokens": 159,
+      "totalTokens": 9759
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Usage\", CALCULATE(SUM('Gold_final'[usage_units])),\n    \"Forecast Row Count\", COUNTROWS('compute_forecast_single')\n)",
+      "explanation": "Calculates the total usage from Gold_final and row count from compute_forecast_single grouped by each region in Gold_final.",
+      "suggestions": [
+        "Show total compute usage and average cloud demand index by region",
+        "Show storage TB by region for the Storage service",
+        "Show the top compute region by usage"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:12:30.904Z"
+  },
+  "de0d43aa39563838614a94fcb6d338edb398150f5899498e4cba137fd29c83a0": {
+    "caseId": "P4_007",
+    "question": "Show Storage_Actual_2024 row count when filtering RegionTable to East US, noting whether RegionTable filters Storage_Actual_2024.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9612,
+      "completionTokens": 162,
+      "totalTokens": 9774
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "clarificationNeeded": true,
+      "dax": "",
+      "message": "Storage_Actual_2024 is a disconnected table in the model with no active or inactive relationship to RegionTable, so RegionTable cannot filter Storage_Actual_2024 directly."
+    },
+    "cachedAt": "2026-12-27T19:12:33.696Z"
+  },
+  "0587a27188379d4458c9ffd587beab76a5c98a2bd79bce6a7575dfb02136f1f5": {
+    "caseId": "P4_008",
+    "question": "Show year-to-date storage_tb in Storage_Gold for 2024 using DateTable.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9602,
+      "completionTokens": 207,
+      "totalTokens": 9809
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        SUMMARIZE('Storage_Gold', 'DateTable'[Date]),\n        \"YTD Storage TB\", TOTALYTD(SUM('Storage_Gold'[storage_tb]), 'DateTable'[Date])\n    ),\n    YEAR('DateTable'[Date]) = 2024\n)",
+      "explanation": "Calculates the year-to-date total storage capacity in TB for Storage_Gold during the year 2024 using the connected DateTable.",
+      "suggestions": [
+        "Show monthly storage_tb in Storage_Gold for 2024 by region",
+        "Compare 2024 storage_tb with 2023 in Storage_Gold",
+        "Show peak usage units in Storage_Gold by season"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:23:55.070Z"
+  },
+  "172aaca1a962bd747e9d4292035f21e232ae112b5b65759377beb1c830d8b10d": {
+    "caseId": "P4_009",
+    "question": "Compare 2024 Storage_Gold storage_tb with the same period last year using DateTable.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9601,
+      "completionTokens": 270,
+      "totalTokens": 9871
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nADDCOLUMNS(\n    VALUES('DateTable'[Date]),\n    \"Storage 2024\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", 'DateTable'[Date] >= DATE(2024, 1, 1), 'DateTable'[Date] <= DATE(2024, 12, 31)),\n    \"Storage Same Period Last Year\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", SAMEPERIODLASTYEAR('DateTable'[Date]))\n)",
+      "explanation": "Compares storage capacity (storage_tb) for 2024 against the same period in the previous year using DateTable.",
+      "suggestions": [
+        "What is the total storage_tb in Storage_Gold for 2024?",
+        "Compare compute usage for 2024 with the same period last year using Gold_final.",
+        "What is the monthly trend of storage_tb in Storage_Gold for 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:23:58.735Z"
+  },
+  "9c5e83e999972f4cfe2c4330d6ae10f8dab6a88943ceb0caf0f2ca4c187cf902": {
+    "caseId": "P4_010",
+    "question": "What was the previous month Storage_Gold storage_tb for February 2024 using DateTable?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v4",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9601,
+      "completionTokens": 200,
+      "totalTokens": 9801
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nVAR PrevMonthStorage = \n    CALCULATE(\n        SUM('Storage_Gold'[storage_tb]),\n        PREVIOUSMONTH('DateTable'[Date]),\n        'Storage_Gold'[service] = \"Storage\"\n    )\nRETURN\n    ROW(\"PreviousMonthStorageTB\", PrevMonthStorage)",
+      "explanation": "Calculates the total storage_tb for the month preceding February 2024 in the Storage_Gold table using the DateTable relationship.",
+      "suggestions": [
+        "What is the total storage_tb for February 2024?",
+        "What is the month-over-month growth of storage_tb in Storage_Gold?",
+        "What is the average storage_tb by region in Storage_Gold for 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:24:01.195Z"
+  },
+  "f1456bd349ae9e1fd5ca551b44889447cc7cfeaee831fd4ddbbfc5a6a98db2bb": {
+    "caseId": "GD008",
+    "question": "What is the total downtime in minutes?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 10442,
+      "completionTokens": 132,
+      "totalTokens": 10574
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\")\n)",
+      "explanation": "Calculates the total storage downtime in minutes from the Gold_final table.",
+      "suggestions": [
+        "What is the total storage downtime in East US?",
+        "What is the average cloud demand index across all regions?",
+        "What is the total storage capacity in terabytes?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:51:56.700Z"
+  },
+  "6f415214b43fcf07dd8bea0e98421d217c6183e45542fb87f251e16cb87c3e12": {
+    "caseId": "P4_009",
+    "question": "Compare 2024 Storage_Gold storage_tb with the same period last year using DateTable.",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 10451,
+      "completionTokens": 265,
+      "totalTokens": 10716
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nADDCOLUMNS(\n    VALUES('DateTable'[Date]),\n    \"Storage TB 2024\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", 'DateTable'[Date] >= DATE(2024, 1, 1) && 'DateTable'[Date] <= DATE(2024, 12, 31)),\n    \"Storage TB Same Period Last Year\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", SAMEPERIODLASTYEAR('DateTable'[Date]))\n)",
+      "explanation": "Compares daily Storage capacity (storage_tb) for 2024 against the same period in the previous year using the DateTable relationship.",
+      "suggestions": [
+        "What is the total Storage TB by region for 2024?",
+        "How does 2024 Compute usage compare to last year using DateTable?",
+        "What is the monthly trend of Storage TB in 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:51:58.590Z"
+  },
+  "ab22d63d5e5200cedca6eebd31873f2b87cd93d71f4c3653a6d16cad4a05830d": {
+    "caseId": "P4_010",
+    "question": "What was the previous month Storage_Gold storage_tb for February 2024 using DateTable?",
+    "schemaHash": "fc757993cfb368ba10f223b634a8bd040d192ef068a9b756975db9aefa9917f9",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 10451,
+      "completionTokens": 226,
+      "totalTokens": 10677
+    },
+    "response": {
+      "status": "supported",
+      "dax": "EVALUATE\nROW(\n    \"PreviousMonthStorageTB\",\n    CALCULATE(\n        SUM('Storage_Gold'[storage_tb]),\n        PREVIOUSMONTH('DateTable'[Date]),\n        'DateTable'[Date] >= DATE(2024, 2, 1) && 'DateTable'[Date] <= DATE(2024, 2, 29)\n    )\n)",
+      "explanation": "Computes the total storage_tb from Storage_Gold for the month prior to February 2024 using the connected DateTable.",
+      "suggestions": [
+        "What was the total Storage_Gold storage_tb for February 2024?",
+        "What is the month-over-month change in storage_tb for Storage_Gold in 2024?",
+        "What was the Storage_Gold storage_tb for January 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T19:51:59.963Z"
+  },
+  "7810809823b50a9c00e9222599d0d153479736b56e2c26352715f97145da6f80": {
+    "caseId": "GD001",
+    "question": "How many records are in the main table?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "maxOutputTokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3759,
+      "completionTokens": 165,
+      "totalTokens": 3924
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "main table"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The model has multiple fact tables ('Gold_final', 'Storage_Gold', 'Storage_Actual_2024') but no designated 'main table'. Please specify which table you would like to count the records for.",
+      "suggestions": [
+        "How many records are in the Gold_final table?",
+        "How many records are in the Storage_Gold table?",
+        "How many records are in the Storage_Actual_2024 table?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:43:32.677Z"
+  },
+  "29a08b6ce7ba11c0d43af32360e2eae203354037d0bf2383d4e00f78ab8747a0": {
+    "caseId": "GD001",
+    "question": "How many records are in the main table?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3759,
+      "completionTokens": 173,
+      "totalTokens": 3932
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "main table"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The model contains multiple tables such as 'Gold_final', 'Storage_Gold', and 'Storage_Actual_2024', but there is no table specifically designated as the 'main table'. Please specify which table you would like to count records for (e.g., 'Gold_final' or 'Storage_Gold').",
+      "suggestions": [
+        "How many records are in the 'Gold_final' table?",
+        "How many records are in the 'Storage_Gold' table?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:34.487Z"
+  },
+  "5c2b2a4192166e9dff715085c0e1662250cd0dfb120b386a62c27b12bea15425": {
+    "caseId": "GD002",
+    "question": "How many different regions are in the data?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3759,
+      "completionTokens": 127,
+      "totalTokens": 3886
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"DistinctRegionsCount\",\n    DISTINCTCOUNT('Gold_final'[region])\n)",
+      "explanation": "Calculates the total number of distinct regions present in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units by region in Gold_final?",
+        "What are the available values for region in the RegionTable?",
+        "What is the average storage tb by region in Storage_Gold?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:36.018Z"
+  },
+  "e5734999600348bf7cdeb35ec768700e0a719ce2101f1b5d59a6f62ea7edf0a7": {
+    "caseId": "GD003",
+    "question": "How many services are represented?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3775,
+      "completionTokens": 117,
+      "totalTokens": 3892
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"DistinctServicesCount\",\n    DISTINCTCOUNT('Gold_final'[service])\n)",
+      "explanation": "Calculates the total count of distinct services represented in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What are the total usage units by service?",
+        "What is the average peak usage units for Compute?",
+        "What is the maximum storage TB by region?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:37.749Z"
+  },
+  "45c3ded91481f4b20fe0d384daff1cda3f8c3e335100d141a4fe94976dd8ad87": {
+    "caseId": "GD004",
+    "question": "What is the total usage across all records?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 118,
+      "totalTokens": 3882
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)",
+      "explanation": "Calculates the total usage across all records by summing the usage_units column from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage by region?",
+        "What is the average peak usage across all services?",
+        "What is the total usage grouped by season?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:39.902Z"
+  },
+  "97fc2353f405a4ba0a881c72628bd56e1f4e5a92f398752dfe4aaaa9627fbdc0": {
+    "caseId": "GD005",
+    "question": "What is the total actual demand?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3768,
+      "completionTokens": 119,
+      "totalTokens": 3887
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalActualDemand\",\n    SUM('Gold_final'[demand_actual])\n)",
+      "explanation": "Calculates the total actual demand across all records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total actual demand by region?",
+        "What is the average cloud demand index in Gold_final?",
+        "What is the total usage units by service?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:44.511Z"
+  },
+  "b93173982ba566b1119bfa743729243c69c5ecbd874618f225053d9a0502d82c": {
+    "caseId": "GD006",
+    "question": "What is the average usage per record?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 131,
+      "totalTokens": 3894
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"AverageUsagePerRecord\", \n    AVERAGE('Gold_final'[usage_units])\n)",
+      "explanation": "Calculates the average usage units across all records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average usage units by region in the Gold_final table?",
+        "What is the total storage TB across all records in Storage_Gold?",
+        "What is the average peak usage units for each service?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:48.300Z"
+  },
+  "960127aff5007bdd183a86b47c67ac939dbff4ccb41c4d61eb9a4b4b9f6547e6": {
+    "caseId": "GD007",
+    "question": "What is the highest peak usage recorded?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 123,
+      "totalTokens": 3886
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"HighestPeakUsage\", MAX('Gold_final'[peak_usage_units])\n)",
+      "explanation": "Calculates the maximum peak usage units recorded across the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average peak usage by region?",
+        "What is the maximum storage usage recorded in the Gold_final table?",
+        "Show the highest peak usage recorded in the Storage_Gold table."
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:50.037Z"
+  },
+  "0c79005ac8cc50cb8f32413663d3b2b13f53c76e2e8246bf9b625298d6264974": {
+    "caseId": "GD009",
+    "question": "What is the total storage capacity recorded in TB?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3785,
+      "completionTokens": 193,
+      "totalTokens": 3978
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "total storage capacity in TB across multiple storage tables"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The model contains multiple tables with storage data (such as 'Storage_Gold', 'Gold_final', 'storage_12m_forecast', and 'Storage_Actual_2024'), but does not have a single unambiguous table or pre-built measure for total storage capacity. Please clarify which table or forecast source you would like to query.",
+      "suggestions": [
+        "What is the total storage TB from 'Storage_Gold'?",
+        "What is the total storage TB from 'Gold_final'?",
+        "What is the forecasted storage TB for 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:51.167Z"
+  },
+  "7acfe08d13556a0d613d723489206136477eb4b875939af063ddbffb51425add": {
+    "caseId": "GD010",
+    "question": "What date range does this dataset cover?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3756,
+      "completionTokens": 138,
+      "totalTokens": 3894
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE ROW(\"Start Date\", MIN('Gold_final'[date]), \"End Date\", MAX('Gold_final'[date]))",
+      "explanation": "Calculates the minimum and maximum dates present in the 'Gold_final' table to determine the coverage date range.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units by region in the Gold_final table?",
+        "What is the average storage TB by month in the Gold_final table?",
+        "What is the maximum peak usage units recorded for compute services?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:51:54.138Z"
+  },
+  "90f3a5f566a9ef1a611216179c65f7c4a6dde2d1c67cb7f517851645cf978655": {
+    "caseId": "GD011",
+    "question": "Show total usage for each region.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 126,
+      "totalTokens": 3888
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)",
+      "explanation": "Calculates the total usage units grouped by each region using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "Show total usage units by region and service.",
+        "What is the average peak usage units for each region?",
+        "Show total storage TB by region."
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:03.660Z"
+  },
+  "61b27b20096b92178e524c850067db32aee30bb01a2633b4149d6d84407ca786": {
+    "caseId": "GD012",
+    "question": "Show total usage for each service.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 129,
+      "totalTokens": 3891
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)",
+      "explanation": "Calculates the total usage units for each service using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage for each service by region?",
+        "What is the peak usage units by service and season?",
+        "Show the average VM count for each service."
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:07.621Z"
+  },
+  "a0d21eb553b7b4c5e5097b6a5dca70139e302dee64752dd3bf8766da89071d38": {
+    "caseId": "GD013",
+    "question": "Break down total usage and demand by region and service.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3766,
+      "completionTokens": 160,
+      "totalTokens": 3926
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"TotalUsageUnits\", SUM('Gold_final'[usage_units]),\n    \"TotalDemandActual\", SUM('Gold_final'[demand_actual])\n)",
+      "explanation": "Breaks down total usage units and actual demand by region and service from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average storage usage by region?",
+        "Show peak usage units by season and region",
+        "What is the week-over-week growth by service?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:14.614Z"
+  },
+  "57f33db21b7dcad14b5ce397342f58c80bc94566351d1b10a96ab7e98a489eb7": {
+    "caseId": "GD014",
+    "question": "How many records belong to each season?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 135,
+      "totalTokens": 3898
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)",
+      "explanation": "Calculates the total number of records for each season using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average usage units by season in the Gold_final table?",
+        "How many records belong to each season in the Storage_Gold table?",
+        "What is the total storage_tb by season?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:34.445Z"
+  },
+  "69dfade04bcec2068949877d82a87761efb40f21f719188240c1d6a417a5621c": {
+    "caseId": "GD015",
+    "question": "What is the average usage in each season?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 131,
+      "totalTokens": 3895
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"AverageUsage\", CALCULATE(AVERAGE('Gold_final'[usage_units]))\n)",
+      "explanation": "Calculates the average usage units for each season using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average peak usage in each season?",
+        "What is the total storage in each region?",
+        "What is the average usage by service and season?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:37.895Z"
+  },
+  "9b43c0e41687a492f552b0d2ad8b96c715621bfa9e7bf186a85ba5d6baca2765": {
+    "caseId": "GD016",
+    "question": "What is the total usage in East US?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 144,
+      "totalTokens": 3908
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalUsageEastUS\", \n    CALCULATE(\n        SUM('Gold_final'[usage_units]),\n        'Gold_final'[region] = \"East US\"\n    )\n)",
+      "explanation": "Calculates the total usage units for the East US region from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage in West Europe?",
+        "What is the total usage in Central India?",
+        "What is the average peak usage units across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:39.359Z"
+  },
+  "b1d774a8261ddc302f8eceadf4345eaa3dd9903f3cdf43ca26c6d26b0be384ce": {
+    "caseId": "GD017",
+    "question": "How many Compute records are there?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 144,
+      "totalTokens": 3906
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"ComputeRecordCount\",\n    CALCULATE(\n        COUNTROWS('Gold_final'),\n        'Gold_final'[service] = \"Compute\"\n    )\n)",
+      "explanation": "Calculates the total number of records in the Gold_final table where the service is Compute.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units for Compute services?",
+        "How many Storage records are there in Gold_final?",
+        "What is the average peak usage units for Compute by region?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:44.004Z"
+  },
+  "0cd5b89a184d7ac1be6bb8190a82a0dd5b18de1afac93a79921c05355350b980": {
+    "caseId": "GD018",
+    "question": "What is the total storage_tb for Storage service?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 156,
+      "totalTokens": 3918
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalStorageTB\",\n    CALCULATE(\n        SUM('Gold_final'[storage_tb]),\n        'Gold_final'[service] = \"Storage\"\n    )\n)",
+      "explanation": "Calculates the total storage in terabytes for the Storage service from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage_tb for Storage service broken down by region?",
+        "What is the average storage_tb for Storage service by season?",
+        "What is the maximum peak_usage_units for the Storage service?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:49.342Z"
+  },
+  "8fde7532eb643931a36ebad3a2707ca3456b7ef4f2ca3ee31f59515628c9fc1a": {
+    "caseId": "GD019",
+    "question": "What was total usage during 2024?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3766,
+      "completionTokens": 169,
+      "totalTokens": 3935
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalUsage2024\",\n    CALCULATE(\n        SUM('Gold_final'[usage_units]),\n        YEAR('Gold_final'[date]) = 2024\n    )\n)",
+      "explanation": "Calculates the total usage units across all regions and services for the year 2024.",
+      "message": "",
+      "suggestions": [
+        "What was the total usage in 2024 broken down by region?",
+        "What was the total usage in 2024 broken down by service?",
+        "What is the monthly trend of usage units in 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:50.775Z"
+  },
+  "72f607105aedf94c4255580f0a702c65411fa3d30b15cfc8f8f628e94ed91fcf": {
+    "caseId": "GD020",
+    "question": "How many Winter records are there?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 150,
+      "totalTokens": 3912
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"WinterRecords\",\n    CALCULATE(\n        COUNTROWS('Gold_final'),\n        'Gold_final'[season] = \"Winter\"\n    )\n)",
+      "explanation": "Calculates the total number of records in the Gold_final table where the season is Winter.",
+      "message": "",
+      "suggestions": [
+        "How many records are there for each season in Gold_final?",
+        "What is the average usage units for Winter records in Gold_final?",
+        "What is the total storage tb by season in Gold_final?"
+      ]
+    },
+    "cachedAt": "2026-12-27T20:52:53.530Z"
+  },
+  "682f7e5a3db165e9b2e66ed61e2eb7bdf70dd02395c2f8f3123e2a3666708a9d": {
+    "caseId": "GD021",
+    "question": "Which region has the highest total usage?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 168,
+      "totalTokens": 3931
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "explanation": "Calculates the region with the highest total usage by summing 'Gold_final'[usage_units] grouped by 'Gold_final'[region] and returning the top result.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage by service in each region?",
+        "Which region has the highest peak usage units?",
+        "What is the average economic index by region?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:19.280Z"
+  },
+  "b2e014932182d484883ed605fef617362a67cf8e5e28dc14d54c1fbedada2cfe": {
+    "caseId": "GD022",
+    "question": "Rank all regions from highest to lowest total usage.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3765,
+      "completionTokens": 198,
+      "totalTokens": 3963
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nADDCOLUMNS(\n    VALUES('Gold_final'[region]),\n    \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units])),\n    \"Rank\", RANKX(\n        ALL('Gold_final'[region]),\n        CALCULATE(SUM('Gold_final'[usage_units])),\n        ,\n        DESC,\n        Dense\n    )\n)\nORDER BY [TotalUsage] DESC",
+      "explanation": "Calculates the total usage units for each region from the Gold_final table and ranks them from highest to lowest total usage.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units by region and service?",
+        "Which region has the highest peak usage units?",
+        "What is the average econ index by region?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:21.985Z"
+  },
+  "2593d6ad629dd841639a536bf6b33e120cc4ed90b38798a83e260a1ea24622b4": {
+    "caseId": "GD023",
+    "question": "Which service has the highest total usage?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 147,
+      "totalTokens": 3910
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[service],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "explanation": "Returns the service with the highest total usage from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage by region and service?",
+        "Which region has the highest peak usage?",
+        "What is the average storage in TB by service?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:23.521Z"
+  },
+  "9d232cc1762f2a01913bd457cbfc9ed9957f056844938ec4e6554bed1976582d": {
+    "caseId": "GD024",
+    "question": "Show the top two regions by total demand.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3770,
+      "completionTokens": 151,
+      "totalTokens": 3921
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    2,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalDemand\", SUM('Gold_final'[demand_actual])\n    ),\n    [TotalDemand],\n    DESC\n)",
+      "explanation": "Calculates the top 2 regions ranked by total demand actual using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "Show the average cloud demand index by region",
+        "Show total usage units by region and service",
+        "Show total demand actual by season in East US"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:25.979Z"
+  },
+  "5bcd01198e93b6413fe34d75424754bb633bb4e632376b3c2600944527b7180c": {
+    "caseId": "GD025",
+    "question": "Compare total usage and demand by service.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3763,
+      "completionTokens": 148,
+      "totalTokens": 3911
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsage\", SUM('Gold_final'[usage_units]),\n    \"TotalDemand\", SUM('Gold_final'[demand_actual])\n)",
+      "explanation": "Compares total usage units and total demand actual grouped by service using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "Compare total usage and demand by service and region",
+        "What is the average peak usage units by service?",
+        "Show total storage TB and compute usage by month"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:29.160Z"
+  },
+  "2adaaaac1d88f14e929cddf0c462c6dd8fde9cf1d6925b7487e1797230123cfe": {
+    "caseId": "GD026",
+    "question": "What is the average GDP growth by region?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 119,
+      "totalTokens": 3883
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"AvgGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "explanation": "Calculates the average GDP growth for each region using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average inflation rate by region?",
+        "What is the total storage usage by region?",
+        "What is the average cloud demand index by season?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:30.391Z"
+  },
+  "a5d8989cb0379f95efef97b0c54afda0d59e93c48a553322aee8594557d31aa9": {
+    "caseId": "GD027",
+    "question": "Which season has the highest average seasonality factor?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 153,
+      "totalTokens": 3917
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[season],\n        \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])\n    ),\n    [AvgSeasonalityFactor],\n    DESC\n)",
+      "explanation": "Returns the season with the highest average seasonality factor from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average seasonality factor for each season?",
+        "Which region has the highest average seasonality factor?",
+        "What is the total usage units by season?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:33.663Z"
+  },
+  "84b60c48a0e538ccdbb8b50562649f7d2697761eb30a0738561242bb860a2e51": {
+    "caseId": "GD028",
+    "question": "What are the minimum and maximum competitor price index values?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3766,
+      "completionTokens": 145,
+      "totalTokens": 3911
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Min Competitor Price Index\", MIN('Gold_final'[competitor_price_index]),\n    \"Max Competitor Price Index\", MAX('Gold_final'[competitor_price_index])\n)",
+      "explanation": "Calculates the minimum and maximum competitor price index values across the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average competitor price index by region?",
+        "How does the competitor price index trend across seasons?",
+        "What are the minimum and maximum economic index values?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:34.689Z"
+  },
+  "b8347c5a0ffa513c9cf4072b081108850444cf134087f87b0ccb3f53a4f0ce7d": {
+    "caseId": "GD029",
+    "question": "How many distinct months are represented?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3757,
+      "completionTokens": 134,
+      "totalTokens": 3891
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"DistinctMonthsCount\",\n    DISTINCTCOUNT('Gold_final'[MonthYear])\n)",
+      "explanation": "Calculates the total number of distinct months represented in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units by region in the Gold_final table?",
+        "What is the minimum and maximum date in the Gold_final table?",
+        "What is the average storage TB by month in the Gold_final table?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:36.119Z"
+  },
+  "ed17f5a1bb978448a433726cf78f312e1cdfe2848a94a0f558d6091c5704e95d": {
+    "caseId": "GD030",
+    "question": "What is the average downtime when downtime is greater than zero?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3767,
+      "completionTokens": 152,
+      "totalTokens": 3919
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"AverageDowntime\",\n    CALCULATE(\n        AVERAGE('Gold_final'[downtime_min]),\n        'Gold_final'[downtime_min] > 0\n    )\n)",
+      "explanation": "Calculates the average downtime minutes from the Gold_final table filtered strictly for rows where downtime is greater than zero.",
+      "message": "",
+      "suggestions": [
+        "What is the total downtime across all regions?",
+        "Which region experiences the highest average downtime?",
+        "What is the average downtime by service type?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:37.554Z"
+  },
+  "52f35d9742e9459bac49a1502d4701b38a1eaed8d663ba166927250b88de0517": {
+    "caseId": "GD031",
+    "question": "How many rows does Gold_final contain?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 120,
+      "totalTokens": 3884
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Row Count\", COUNTROWS('Gold_final')\n)",
+      "explanation": "Computes the total number of rows in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the date range available in the Gold_final table?",
+        "What is the total usage units across all regions in Gold_final?",
+        "What are the distinct regions present in the Gold_final table?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:38.853Z"
+  },
+  "5f49eb3b0da235d927a39e05c8d92b54ea54b5ccf815c7c891e3aec10a349b76": {
+    "caseId": "GD032",
+    "question": "Give me the number of unique geographic regions.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 127,
+      "totalTokens": 3891
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"UniqueRegionsCount\", \n    DISTINCTCOUNT('RegionTable'[region])\n)",
+      "explanation": "Calculates the total number of unique geographic regions available in the RegionTable.",
+      "message": "",
+      "suggestions": [
+        "What is the average usage units for each region in the Gold_final table?",
+        "Show me the storage TB breakdown by region from the Storage_Gold table.",
+        "List all unique regions available in the model."
+      ]
+    },
+    "cachedAt": "2026-12-27T21:06:40.272Z"
+  },
+  "6af2cf3f82873ce593a52cc66a958f9aae32508d032949d48987d72487bf8bf1": {
+    "caseId": "GD033",
+    "question": "Calculate aggregate usage units across the entire dataset.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3764,
+      "completionTokens": 161,
+      "totalTokens": 3925
+    },
+    "response": {
+      "status": "clarification_needed",
+      "reason": "ambiguous_target_table",
+      "unsupportedConcepts": [
+        "dataset"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The query is ambiguous because multiple tables contain the [usage_units] column ('Gold_final', 'Storage_Gold', and 'Storage_Actual_2024'). Please specify which table you would like to calculate the aggregate usage units from.",
+      "suggestions": [
+        "Calculate aggregate usage units from Gold_final",
+        "Calculate aggregate usage units from Storage_Gold",
+        "Calculate aggregate usage units from Storage_Actual_2024"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:07:18.818Z"
+  },
+  "78f250cf339143aa2d4027d32d906aadd23210f55d02c0258669c064b13eef72": {
+    "caseId": "GD034",
+    "question": "Which region leads in usage volume?",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3762,
+      "completionTokens": 163,
+      "totalTokens": 3925
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalUsageUnits\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsageUnits],\n    DESC\n)",
+      "explanation": "This query returns the region with the highest total usage volume based on the usage_units column in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage volume by region and service?",
+        "Which region has the highest peak usage units?",
+        "How does week-over-week growth vary across regions?"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:07:20.765Z"
+  },
+  "6ad65ea0790e0fb46b1fd32c7edf2cd7bd29757c02e14375acccaff0643e8319": {
+    "caseId": "GD035",
+    "question": "Show the usage split for Compute versus Storage.",
+    "schemaHash": "be24503be27ad34979f2faf58e8bf2d6dec5a7692f06e8483cca3b6c669a9066",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 3760,
+      "completionTokens": 136,
+      "totalTokens": 3896
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsageUnits\", SUM('Gold_final'[usage_units])\n)",
+      "explanation": "This query calculates the total usage units split by the service type (Compute versus Storage) from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "Show the peak usage units split by service type",
+        "What is the average VM count by region and service?",
+        "Show storage utilization in TB by region"
+      ]
+    },
+    "cachedAt": "2026-12-27T21:07:23.834Z"
+  },
+  "bec456619a57595ad53b312ff5aa540150c97e8dd3769fc57fc826f0169e68e1": {
+    "caseId": "GD046",
+    "question": "What is the total virtual machine count across all records?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9249,
+      "completionTokens": 121,
+      "totalTokens": 9370
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Total VM Count\",\n    SUM(Gold_final[vm_count])\n)",
+      "explanation": "Calculates the total virtual machine count across all records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total virtual machine count by region?",
+        "What is the total compute usage across all records?",
+        "What is the total peak usage units across all records?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:09:52.807Z"
+  },
+  "e900bbd3653d812cdea4493da3b6dc7e3f510d10fd77c77ee2cb2395c6d10a59": {
+    "caseId": "GD047",
+    "question": "What is the average storage capacity in TB per record?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9269,
+      "completionTokens": 149,
+      "totalTokens": 9418
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"AvgStorageCapacityTBPerRecord\", \n    DIVIDE(CALCULATE(SUM(Gold_final[storage_tb]), Gold_final[service] = \"Storage\"), COUNTROWS(Gold_final), 0)\n)",
+      "explanation": "Calculates the average storage capacity in TB per record for storage services.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage capacity in TB by region?",
+        "What is the average compute usage per record?",
+        "What is the maximum storage TB recorded in Gold_final?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:09:54.534Z"
+  },
+  "0f583e9e45a0481da5687c403ad7214fbb7f8d36786e395a81de54728191fd4a": {
+    "caseId": "GD048",
+    "question": "What are the minimum and maximum economic index values?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9248,
+      "completionTokens": 135,
+      "totalTokens": 9383
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Min Economic Index\", MIN(Gold_final[econ_index]),\n    \"Max Economic Index\", MAX(Gold_final[econ_index])\n)",
+      "explanation": "Calculates the overall minimum and maximum economic index values from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What are the minimum and maximum economic index values by region?",
+        "What is the average economic index by season?",
+        "How does the economic index trend over time?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:09:55.819Z"
+  },
+  "b44318d17cb8c0d9d879e5ec415a8d2493f38961dbb621ac6daa4860c9061ec1": {
+    "caseId": "GD049",
+    "question": "How many distinct seasons and distinct regions exist in the dataset?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 131,
+      "totalTokens": 9381
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Distinct Seasons\", DISTINCTCOUNT(Gold_final[season]),\n    \"Distinct Regions\", DISTINCTCOUNT(Gold_final[region])\n)",
+      "explanation": "Calculates the number of distinct seasons and distinct regions available in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What are the distinct regions available in the dataset?",
+        "What are the usage units by season and region?",
+        "What is the total storage TB by region?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:09:58.056Z"
+  },
+  "24d79291990776cf54fa57dbf9d9c983c953a00b04e0673c887b07444228186a": {
+    "caseId": "GD050",
+    "question": "Provide a statistical summary of usage_units including count, sum, average, min, and max.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9258,
+      "completionTokens": 196,
+      "totalTokens": 9454
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Count\", COUNT(Gold_final[usage_units]),\n    \"Sum\", SUM(Gold_final[usage_units]),\n    \"Average\", AVERAGE(Gold_final[usage_units]),\n    \"Min\", MIN(Gold_final[usage_units]),\n    \"Max\", MAX(Gold_final[usage_units])\n)",
+      "explanation": "Computes the statistical summary (count, sum, average, min, and max) of usage units from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the statistical summary of usage_units grouped by region?",
+        "What is the statistical summary of usage_units grouped by service?",
+        "What is the total peak usage units across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:01.499Z"
+  },
+  "0c43969e40db4eeb7770802d5e8b38907ad2567f5b3e47172133ee4ce1707726": {
+    "caseId": "GD051",
+    "question": "What are the average inflation and average GDP growth across the dataset?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 139,
+      "totalTokens": 9390
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Average Inflation\", AVERAGE('Gold_final'[inflation]),\n    \"Average GDP Growth\", AVERAGE('Gold_final'[gdp_growth])\n)",
+      "explanation": "Calculates the overall average inflation and average GDP growth across all records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average economic index and inflation by region?",
+        "What is the trend of GDP growth and inflation across seasons?",
+        "What is the average cloud demand index across regions?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:08.455Z"
+  },
+  "3a0253dd55785d98008d0aff80d2079d7b108fdca8c3b1588d9bdbdf3df21963": {
+    "caseId": "GD052",
+    "question": "What is the total downtime and average downtime in minutes?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9249,
+      "completionTokens": 169,
+      "totalTokens": 9418
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\"),\n    \"Average Downtime Minutes\", CALCULATE(AVERAGE(Gold_final[downtime_min]), Gold_final[service] = \"Storage\")\n)",
+      "explanation": "Calculates the total and average downtime minutes for storage services from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage downtime by region?",
+        "Which region has the highest total storage downtime?",
+        "What is the average cloud demand index across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:18.556Z"
+  },
+  "99fa4180551839f6fb38ebc5e018336e5e2b6f99a952fed5695609d1627184cf": {
+    "caseId": "GD053",
+    "question": "Show total VM count and total storage TB by region and service.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 160,
+      "totalTokens": 9411
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"TotalVMCount\", SUM('Gold_final'[vm_count]),\n    \"TotalStorageTB\", SUM('Gold_final'[storage_tb])\n)",
+      "explanation": "Calculates the total VM count and total storage TB grouped by region and service from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "Show total compute usage and peak usage by region",
+        "Show total storage TB by region for the Storage service",
+        "Show economic impact score by region"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:22.582Z"
+  },
+  "91f4555421a6d09556f410f972e9e46a785093136d6cc7ec537749a18197e2cf": {
+    "caseId": "GD054",
+    "question": "Show total usage and record count by season and service.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9249,
+      "completionTokens": 156,
+      "totalTokens": 9405
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    'Gold_final'[service],\n    \"Total Usage\", SUM('Gold_final'[usage_units]),\n    \"Record Count\", COUNTROWS('Gold_final')\n)",
+      "explanation": "Calculates total usage units and record count grouped by season and service from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total peak usage by season and service?",
+        "Show average econ index by season and service.",
+        "What is the total storage TB by season and service?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:24.743Z"
+  },
+  "ceb48ef0fc58128b7d8fa7440aac626bbbc79c23bf4204b649fdec710ff27c10": {
+    "caseId": "GD055",
+    "question": "Show total actual demand and average seasonality factor by region and season.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 165,
+      "totalTokens": 9416
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[season],\n    \"TotalActualDemand\", SUM('Gold_final'[demand_actual]),\n    \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])\n)",
+      "explanation": "Calculates the total actual demand and average seasonality factor grouped by region and season from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total compute usage by region and season?",
+        "Show the average cloud demand index by region and season.",
+        "What is the economic impact score by region?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:26.714Z"
+  },
+  "ad258063daba91a1cfc4a9a69bd6635c6c225419b4c969adfe0c962bf092f4f1": {
+    "caseId": "GD056",
+    "question": "Count records across all combinations of region, service, and season.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 149,
+      "totalTokens": 9400
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)",
+      "explanation": "Calculates the total number of records (rows) in the Gold_final table for every combination of region, service, and season.",
+      "message": "",
+      "suggestions": [
+        "Show total usage units by region and service",
+        "Count records grouped by region and season",
+        "Calculate average storage TB across all regions"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:10:35.906Z"
+  },
+  "7c3392226e1d6ebf66a01c515ebfb33ab88678da045c8c05bf6820f3d7501ba9": {
+    "caseId": "GD057",
+    "question": "Show total downtime and max peak usage by service and season.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 165,
+      "totalTokens": 9415
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    'Gold_final'[season],\n    \"TotalDowntime\", SUM('Gold_final'[downtime_min]),\n    \"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units])\n)",
+      "explanation": "Computes total downtime and maximum peak usage grouped by service and season from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage downtime by region?",
+        "Show average econ index by season and region",
+        "What is the total compute peak usage by region and service?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:38:26.911Z"
+  },
+  "be0390a98e81db85f8ac8a9dffc739739134383ba3965f5856b67b8f6a9c72e1": {
+    "caseId": "GD058",
+    "question": "Show average economic index and average competitor price index by region and service.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9252,
+      "completionTokens": 170,
+      "totalTokens": 9422
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"Average Economic Index\", AVERAGE('Gold_final'[econ_index]),\n    \"Average Competitor Price Index\", AVERAGE('Gold_final'[competitor_price_index])\n)",
+      "explanation": "Calculates the average economic index and average competitor price index grouped by region and service from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average inflation and GDP growth by region?",
+        "How does the economic index vary across seasons?",
+        "What is the total storage TB and compute usage by region?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:42:29.912Z"
+  },
+  "54f7a75d427be0ed98aba58a78aa6468bcb948dd2b9c3daaa68698c1126832d9": {
+    "caseId": "GD059",
+    "question": "What is the total usage for Compute in West Europe?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9249,
+      "completionTokens": 154,
+      "totalTokens": 9403
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Total Compute Usage West Europe\",\n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[service] = \"Compute\",\n        Gold_final[region] = \"West Europe\"\n    )\n)",
+      "explanation": "Calculates the total usage units for Compute services in the West Europe region.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage for Storage in West Europe?",
+        "Which region has the highest compute usage?",
+        "What is the total compute usage across all regions?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:42:40.540Z"
+  },
+  "6c233efecb3701eb92ac4cb5b5d2a7ae22bed37990f34d8b5bd299249395e334": {
+    "caseId": "GD060",
+    "question": "What is the total storage TB for Storage service in Summer?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 162,
+      "totalTokens": 9412
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalStorageTB\", \n    CALCULATE(\n        SUM(Gold_final[storage_tb]),\n        Gold_final[service] = \"Storage\",\n        Gold_final[season] = \"Summer\"\n    )\n)",
+      "explanation": "Calculates the total storage TB for the Storage service during the Summer season using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage TB for Storage service in Winter?",
+        "Which region has the highest total storage TB for the Storage service?",
+        "What is the average storage TB by season?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:42:52.728Z"
+  },
+  "5afd48c4f1cb0d5c7404c75199b469921fb0792de06ad4ba37b5c4e2472fde54": {
+    "caseId": "GD061",
+    "question": "What is the average actual demand in Central India during Autumn?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9256,
+      "completionTokens": 166,
+      "totalTokens": 9422
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"AvgActualDemand\", \n    CALCULATE(\n        AVERAGE(Gold_final[demand_actual]),\n        Gold_final[region] = \"Central India\",\n        Gold_final[season] = \"Fall\"\n    )\n)",
+      "explanation": "Calculates the average actual demand for Central India during the Fall (Autumn) season using the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average actual demand in East US during Winter?",
+        "What is the average actual demand across all regions by season?",
+        "What is the top demand region in Central India?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:42:59.486Z"
+  },
+  "7acc27726d56cb2f8c1f8ba00765b595b92152fbe7f506248ee5ce6bf384d745": {
+    "caseId": "GD062",
+    "question": "How many records and how much total usage are in East US for Compute during Winter?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9255,
+      "completionTokens": 241,
+      "totalTokens": 9496
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    ),\n    \"TotalUsage\", CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    )\n)",
+      "explanation": "Calculates the total number of records and total compute usage units in the East US region during the Winter season from the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total compute usage in West Europe during Summer?",
+        "How many records are in Central India for Storage during Spring?",
+        "What is the peak usage for Compute across all regions in Winter?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:43:11.638Z"
+  },
+  "2808f3eead3a35c8c01cd679d134ea91ea029eaedcce00ed4a318b6a95ff9a33": {
+    "caseId": "GD063",
+    "question": "What was total usage and record count between 2022-01-01 and 2022-12-31?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9270,
+      "completionTokens": 246,
+      "totalTokens": 9516
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Total Usage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] >= DATE(2022, 1, 1) && 'Gold_final'[date] <= DATE(2022, 12, 31)),\n    \"Record Count\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2022, 1, 1) && 'Gold_final'[date] <= DATE(2022, 12, 31))\n)",
+      "explanation": "Calculates the total usage units and total record count from the Gold_final table for the year 2022.",
+      "message": "",
+      "suggestions": [
+        "What was the total compute usage by region in 2022?",
+        "What was the average weekly growth rate during 2022?",
+        "What is the maximum storage capacity recorded in 2022?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:43:21.811Z"
+  },
+  "256a6adb6b9ab2c03924a80020a3dbb71b9c238b4df30fb617c2e437d0c782c6": {
+    "caseId": "GD064",
+    "question": "How many records had downtime of at least 5 minutes?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 144,
+      "totalTokens": 9394
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\",\n    CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[downtime_min] >= 5\n    )\n)",
+      "explanation": "Calculates the total number of records in the Gold_final table where downtime is at least 5 minutes.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage downtime across all regions?",
+        "What is the average downtime minutes for storage records?",
+        "Which region has the highest total storage downtime?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:43:31.436Z"
+  },
+  "242e458f2f1a50b6e6a07f51725596701dc587b719e976686c2f2dc47162b0e1": {
+    "caseId": "GD065",
+    "question": "How many records had peak usage above 200,000 and what was the max peak usage among them?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9263,
+      "completionTokens": 196,
+      "totalTokens": 9459
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nVAR FilteredTable = FILTER('Gold_final', 'Gold_final'[peak_usage_units] > 200000)\nRETURN\nROW(\n    \"RecordCount\", COUNTROWS(FilteredTable),\n    \"MaxPeakUsage\", MAXX(FilteredTable, 'Gold_final'[peak_usage_units])\n)",
+      "explanation": "Calculates the number of records where peak usage units exceed 200,000 and finds the maximum peak usage among those records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the average peak usage units across all records in Gold_final?",
+        "Which region has the highest total peak usage units?",
+        "Show the breakdown of peak usage units by service and region."
+      ]
+    },
+    "cachedAt": "2026-12-28T17:43:50.185Z"
+  },
+  "8da97a1495949d4ffd17828f892f379bb77eaa22850a0a49613433f65b9bec22": {
+    "caseId": "GD066",
+    "question": "For East US records with usage_units above 150,000, what is the row count and total usage?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9265,
+      "completionTokens": 220,
+      "totalTokens": 9485
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        ROW(\n            \"RowCount\", COUNTROWS(Gold_final),\n            \"TotalUsage\", SUM(Gold_final[usage_units])\n        ),\n        \"region\", \"East US\"\n    ),\n    Gold_final[region] = \"East US\",\n    Gold_final[usage_units] > 150000\n)",
+      "explanation": "Calculates the row count and total usage units for Gold_final records in East US where usage units exceed 150,000.",
+      "message": "",
+      "suggestions": [
+        "What is the average economic index for East US records?",
+        "Show total usage units and row count by region for records exceeding 150,000 usage units.",
+        "What is the maximum peak usage units for West Europe records?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:49:11.621Z"
+  },
+  "74832411bf1d52857475ad7ac98684c34f5b3de84f955f573160b792b0b66b43": {
+    "caseId": "GD067",
+    "question": "Show the top 3 regions ordered by total usage descending.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 149,
+      "totalTokens": 9399
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "total usage"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The schema contains distinct usage metrics such as Compute usage ('Gold_final'[usage_units]) and storage capacity ('Gold_final'[storage_tb]), but no generic 'total usage' measure that combines them across all services without specifying service or table.",
+      "suggestions": [
+        "Show the top 3 regions ordered by total compute usage descending",
+        "Show the top 3 regions ordered by total storage TB descending"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:49:18.952Z"
+  },
+  "94d8563701f6b94fa408fa605e6989aa65ed91b198a20e010e7462c5f8541d30": {
+    "caseId": "GD068",
+    "question": "Show the top 5 dates by total actual demand in descending order.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9258,
+      "completionTokens": 182,
+      "totalTokens": 9440
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\r\nTOPN(\r\n    5,\r\n    SUMMARIZECOLUMNS(\r\n        'Gold_final'[date],\r\n        \"TotalActualDemand\", SUM('Gold_final'[demand_actual])\r\n    ),\r\n    [TotalActualDemand],\r\n    DESC\r\n)",
+      "explanation": "Returns the top 5 dates ranked by the total actual demand in descending order.",
+      "message": "",
+      "suggestions": [
+        "Show the top 5 dates by total actual demand for the Compute service",
+        "Show the top 5 dates by total actual demand in the East US region",
+        "What is the average cloud demand index across all dates?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:49:35.779Z"
+  },
+  "5bd858e2e6718cd4fe5953d2f59444ffea1a6863088210234aaf99b8abb74ded": {
+    "caseId": "GD069",
+    "question": "Show the bottom 2 seasons by total usage in ascending order.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 155,
+      "totalTokens": 9406
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    2,\n    SUMMARIZECOLUMNS(\n        Gold_final[season],\n        \"TotalUsage\", SUM(Gold_final[usage_units])\n    ),\n    [TotalUsage],\n    ASC\n)",
+      "explanation": "Calculates the total usage units by season and returns the bottom 2 seasons in ascending order of usage.",
+      "message": "",
+      "suggestions": [
+        "What are the top 3 seasons by compute usage?",
+        "Show total usage broken down by season and region.",
+        "What is the average economic index for each season?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:49:37.419Z"
+  },
+  "3d434034bfc15baea08a81d6c31cb8b91ec0c5d85ddcdefd88a69501a389ab9f": {
+    "caseId": "GD070",
+    "question": "List all seasons sorted ascending by record count, breaking ties alphabetically by season.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9253,
+      "completionTokens": 160,
+      "totalTokens": 9413
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)\nORDER BY \n    COUNTROWS('Gold_final') ASC,\n    'Gold_final'[season] ASC",
+      "explanation": "Lists all seasons from the Gold_final table along with their respective record counts, sorted ascending by record count and breaking ties alphabetically by season name.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage units by season?",
+        "What is the average economic index by season?",
+        "Which season has the highest compute usage?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:49:52.470Z"
+  },
+  "d4c80913e5799881512c308dcdab2a3188a65886dffb8ff92531fc3e4a372097": {
+    "caseId": "GD071",
+    "question": "Show the top 3 MonthYear periods by total usage descending.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9251,
+      "completionTokens": 171,
+      "totalTokens": 9422
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nTOPN(\n    3,\n    SUMMARIZE(\n        Gold_final,\n        Gold_final[MonthYear],\n        Gold_final[MonthYearSort],\n        \"TotalUsage\", SUM(Gold_final[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "explanation": "Returns the top 3 MonthYear periods ranked by total usage units in descending order.",
+      "message": "",
+      "suggestions": [
+        "Show the top 3 MonthYear periods by total storage TB descending.",
+        "Show total usage units by region and MonthYear.",
+        "Show monthly compute usage trends for 2024."
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:11.008Z"
+  },
+  "d95ce6152048d356d8be003dce57e153db9e2a037cc4a9135847537ed2a17608": {
+    "caseId": "GD072",
+    "question": "Rank all regions by total downtime in ascending order.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9248,
+      "completionTokens": 161,
+      "totalTokens": 9409
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZE(\n        Gold_final,\n        Gold_final[region]\n    ),\n    \"TotalDowntime\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "explanation": "Calculates and ranks all regions by their total storage downtime in ascending order.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage downtime for each region?",
+        "Which region has the highest compute usage?",
+        "What is the average cloud demand index by region?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:15.509Z"
+  },
+  "af2cd729363e0ec911682a83f322e7ce71a2e383287ee8aac6509f9d3b37c358": {
+    "caseId": "GD073",
+    "question": "What was total usage and row count during 2023?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9252,
+      "completionTokens": 183,
+      "totalTokens": 9435
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), YEAR('Gold_final'[date]) = 2023),\n    \"RowWidth\", CALCULATE(COUNTROWS('Gold_final'), YEAR('Gold_final'[date]) = 2023)\n)",
+      "explanation": "Calculates the total usage units and total row count in the Gold_final table for the year 2023.",
+      "message": "",
+      "suggestions": [
+        "What was the total usage by region during 2023?",
+        "What was the compute vs storage usage breakdown in 2023?",
+        "What was the peak usage during 2023?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:30.377Z"
+  },
+  "359d95352fb8266432c2a6937656e27c79befbd0f7f489ec0041d5d3c8238eef": {
+    "caseId": "GD074",
+    "question": "What was the record count and total demand in June 2021?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9254,
+      "completionTokens": 205,
+      "totalTokens": 9459
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n        \"RecordCount\", COUNTROWS(Gold_final),\n        \"TotalDemand\", SUM(Gold_final[demand_actual])\n    ),\n    Gold_final[date] >= DATE(2021, 6, 1),\n    Gold_final[date] <= DATE(2021, 6, 30)\n)",
+      "explanation": "Calculates the total record count and sum of demand actual in the Gold_final table for June 2021.",
+      "message": "",
+      "suggestions": [
+        "What was the total demand in July 2021?",
+        "What is the average demand actual by region for 2021?",
+        "What is the total compute usage for June 2021?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:35.786Z"
+  },
+  "60b7a6c833d46cd4821ac8ec1c5f72eac35b24e5424ea442278140f81ff57ddb": {
+    "caseId": "GD075",
+    "question": "Group total usage by calendar year sorted ascending.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9247,
+      "completionTokens": 180,
+      "totalTokens": 9427
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZE(\n        Gold_final,\n        YEAR(Gold_final[date])\n    ),\n    \"Calendar Year\", YEAR(Gold_final[date]),\n    \"Total Usage\", SUM(Gold_final[usage_units])\n)\nORDER BY YEAR(Gold_final[date]) ASC",
+      "explanation": "Calculates total usage grouped by calendar year from the Gold_final table and sorts the results in ascending order by year.",
+      "message": "",
+      "suggestions": [
+        "Show total usage by calendar year and region sorted ascending",
+        "Show total storage TB by calendar year sorted ascending",
+        "Show total compute usage by calendar year sorted ascending"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:44.695Z"
+  },
+  "b98f148c8a77a61f2e040a878517dd0fa4488800d27dad513810e880f4e35c50": {
+    "caseId": "GD076",
+    "question": "Show total usage for each MonthYear in 2024 ordered chronologically.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9255,
+      "completionTokens": 185,
+      "totalTokens": 9440
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[MonthYear],\n    'Gold_final'[MonthYearSort],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)\nORDER BY 'Gold_final'[MonthYearSort] ASC",
+      "explanation": "Calculates the total usage units for each MonthYear in 2024 (or all available records since 'Gold_final'[date] spans up to 2024), ordered chronologically by MonthYearSort.",
+      "message": "",
+      "suggestions": [
+        "Show total usage broken down by region and MonthYear",
+        "Show total storage TB for each MonthYear",
+        "Show compute forecast compared to actual usage by MonthYear"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:50:58.723Z"
+  },
+  "3be10d1021fca17d97bbc267bccc9aba4bf7fcdde1c1384067e88f71306c3518": {
+    "caseId": "GD078",
+    "question": "What was total usage and average demand in Jan 2024?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9253,
+      "completionTokens": 225,
+      "totalTokens": 9478
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        ROW(\"Total Usage\", SUM(Gold_final[usage_units]), \"Average Demand\", AVERAGE(Gold_final[demand_actual])),\n        \"MonthYear\", \"January 2024\"\n    ),\n    Gold_final[date] >= DATE(2024, 1, 1),\n    Gold_final[date] <= DATE(2024, 1, 31)\n)",
+      "explanation": "Calculates total usage units and average demand actual from the Gold_final table filtered for January 2024.",
+      "message": "",
+      "suggestions": [
+        "What was the total storage TB in January 2024?",
+        "Show total usage and average demand by region for January 2024",
+        "What is the forecast demand for compute in 2025?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:51:16.541Z"
+  },
+  "41ea46f3832389310422ad4bcfcc6e0c187ac85483afde662006eb2a9ad8be0a": {
+    "caseId": "GD079",
+    "question": "List Storage records where usage_units is greater than zero.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9246,
+      "completionTokens": 189,
+      "totalTokens": 9435
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "usage_units on storage records"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The requested filter 'usage_units' is not present in the Storage tables ('Storage_Gold', 'Storage_Actual_2024', 'storage_12m_forecast', 'Storage_Combined', 'Storage_Forecast_Raw'). Storage tables contain 'storage_tb', while compute-related tables use 'usage_units'.",
+      "suggestions": [
+        "List Storage records from 'Storage_Gold' where storage_tb is greater than zero.",
+        "List Compute records from 'Gold_final' where usage_units is greater than zero."
+      ]
+    },
+    "cachedAt": "2026-12-28T17:51:26.884Z"
+  },
+  "8b9b44c1b0f7fc26ef1493e263b3afa6232dab1ea289b7aa8a267b943d5fdcda": {
+    "caseId": "GD080",
+    "question": "List records on or after 2025-01-01.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9255,
+      "completionTokens": 242,
+      "totalTokens": 9497
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "Records on or after 2025-01-01 in Gold_final/Storage_Gold (fact table dates end at 2024-12-31)"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The available fact tables (Gold_final and Storage_Gold) contain date records ranging up to 2024-12-31. To query records on or after 2025-01-01, please refer to the forecast tables such as storage_12m_forecast or compute_forecast_single which cover 2025 dates.",
+      "suggestions": [
+        "List 2025 storage forecasts from storage_12m_forecast",
+        "List 2025 compute forecasts from compute_forecast_single",
+        "List records from the latest available date in Gold_final"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:51:38.292Z"
+  },
+  "4ce571d6709806d225e5eecce5760f6085737d8401a27310a2a53d45fbc8b80f": {
+    "caseId": "GD081",
+    "question": "List records where downtime_min exceeds 1000 minutes.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9252,
+      "completionTokens": 138,
+      "totalTokens": 9390
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nFILTER(\n    'Gold_final',\n    'Gold_final'[downtime_min] > 1000\n)",
+      "explanation": "Retrieves all rows from the Gold_final table where the downtime in minutes is greater than 1000.",
+      "message": "",
+      "suggestions": [
+        "List records where downtime_min exceeds 1000 minutes for Storage service",
+        "What is the total downtime minutes by region?",
+        "Show the average downtime minutes for each service"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:51:49.926Z"
+  },
+  "0b248bafb53b7d354f82790cea6b1108fca7dc3f5a5421851acee7179381674c": {
+    "caseId": "GD082",
+    "question": "How many records and what total usage exist on the exact boundary date 2020-01-01?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9263,
+      "completionTokens": 207,
+      "totalTokens": 9470
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(COUNTROWS(Gold_final), Gold_final[date] = DATE(2020, 1, 1)),\n    \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[date] = DATE(2020, 1, 1))\n)",
+      "explanation": "Calculates the total number of records and sum of usage units in the Gold_final table specifically for the date 2020-01-01.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage by region on 2020-01-01?",
+        "What is the maximum date and minimum date in the Gold_final table?",
+        "What is the total compute usage across all dates?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:52:05.080Z"
+  },
+  "4ba5591b7b2382339fb133b049f75a6a74ecdf11259d21edbf1139cc59e8b219": {
+    "caseId": "GD083",
+    "question": "How many records and what total usage exist on the exact boundary date 2024-12-31?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9263,
+      "completionTokens": 213,
+      "totalTokens": 9476
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(COUNTROWS(Gold_final), Gold_final[date] = DATE(2024, 12, 31)),\n    \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[date] = DATE(2024, 12, 31))\n)",
+      "explanation": "Computes the total number of records and total usage units in Gold_final specifically for the date 2024-12-31.",
+      "message": "",
+      "suggestions": [
+        "What is the total usage by region on 2024-12-31?",
+        "What is the maximum peak usage recorded across all dates?",
+        "What is the total storage TB on 2024-12-31?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:52:18.289Z"
+  },
+  "18e6b2546e02846188fbda2ac0194415d2fa1dcf2831e4506e07066e8ee2bd92": {
+    "caseId": "GD091",
+    "question": "Total storage TB for Storage.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9244,
+      "completionTokens": 106,
+      "totalTokens": 9350
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE ROW(\"Total Storage TB\", [Total Storage TB])",
+      "explanation": "Calculates the total storage in TB for the Storage service by using the existing [Total Storage TB] measure.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage TB broken down by region?",
+        "What is the top storage region?",
+        "What is the total compute usage?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:52:20.031Z"
+  },
+  "618db26e0da04d3410cef30a4a548c314144459d5bb96ed7ce929c57ad82bfcd": {
+    "caseId": "GD092",
+    "question": "Across all records in the dataset, what is the cumulative downtime in minutes and total virtual machine count?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9258,
+      "completionTokens": 178,
+      "totalTokens": 9436
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"Cumulative Downtime Min\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\"),\n    \"Total Virtual Machine Count\", CALCULATE(SUM(Gold_final[vm_count]), Gold_final[service] = \"Compute\")\n)",
+      "explanation": "Computes the cumulative downtime in minutes for Storage and total virtual machine count for Compute across all records in the Gold_final table.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage capacity in TB across all regions?",
+        "What is the total compute usage across all regions?",
+        "What is the average cloud demand index across all records?"
+      ]
+    },
+    "cachedAt": "2026-12-28T17:52:37.440Z"
+  },
+  "812e499ce79c9d57886aae727db391f3dd4312688e7056f17fc0df3eb507563e": {
+    "caseId": "GD084",
+    "question": "What was our net profit in 2024?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 165,
+      "totalTokens": 9415
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "net profit"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The live model schema contains cloud infrastructure usage, storage, and demand data (such as compute usage, storage TB, and economic indexes), but does not contain financial metrics such as net profit or revenue.",
+      "suggestions": [
+        "What was the total compute usage in 2024?",
+        "What was the total storage capacity in TB across all regions in 2024?",
+        "What is the economic impact score for 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:10:01.343Z"
+  },
+  "78c3ea3f24c5f08319f682e48d4c84e751b1aa3721800c4eeb969cc99697d8ea": {
+    "caseId": "GD088",
+    "question": "Which cloud datacenter manager is responsible for East US?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9249,
+      "completionTokens": 166,
+      "totalTokens": 9415
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "cloud datacenter manager",
+        "manager"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The semantic model does not contain information about cloud datacenter managers or personnel. Available columns for 'Gold_final' and 'RegionTable' include region names like 'East US', 'West Europe', and 'Central India', but no manager names.",
+      "suggestions": [
+        "What is the total compute usage for East US?",
+        "What is the total storage TB for East US?",
+        "Which region has the highest demand actual?"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:10:13.816Z"
+  },
+  "8da98b9eab0b2401819960bf30550a1e221f9372aeba4e0459cc9ae36f377f53": {
+    "caseId": "GD090",
+    "question": "How many active customers used Storage in Winter?",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9267,
+      "completionTokens": 144,
+      "totalTokens": 9411
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "active customers"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The semantic model does not contain a customer table or any customer identifier column to count active customers. You can query storage usage or storage capacity (TB) by season using the 'Gold_final' table instead.",
+      "suggestions": [
+        "What is the total storage TB by season in Gold_final?",
+        "What is the average storage TB in Winter across regions?"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:10:30.303Z"
+  },
+  "6fbddafe52ff8a856f59777bb40351f5a1a4197eb6239b4851ab7f3344b803fb": {
+    "caseId": "GD093",
+    "question": "Break down total actual demand across each Azure region and season.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9250,
+      "completionTokens": 137,
+      "totalTokens": 9387
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[season],\n    \"Total Actual Demand\", [Total Demand]\n)",
+      "explanation": "Calculates the total actual demand broken down by region and season using the Gold_final table and Total Demand measure.",
+      "message": "",
+      "suggestions": [
+        "What is the average cloud demand index by region?",
+        "Show the total compute usage across all seasons.",
+        "What are the economic impact scores for each region?"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:10:42.590Z"
+  },
+  "bf2bf614c7cd0f54c14aa5afda4ad63f607554cc82674a97554a6d826801233c": {
+    "caseId": "GD094",
+    "question": "2024 Compute usage in East US.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9248,
+      "completionTokens": 197,
+      "totalTokens": 9445
+    },
+    "response": {
+      "status": "supported",
+      "reason": null,
+      "unsupportedConcepts": [],
+      "clarificationNeeded": false,
+      "dax": "EVALUATE\nROW(\n    \"ComputeUsage2024EastUS\",\n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[service] = \"Compute\",\n        Gold_final[region] = \"East US\",\n        YEAR(Gold_final[date]) = 2024\n    )\n)",
+      "explanation": "Calculates total compute usage for the East US region in the year 2024.",
+      "message": "",
+      "suggestions": [
+        "What is the total storage TB in East US for 2024?",
+        "How does the 2024 compute usage compare across all regions?",
+        "What is the compute demand actual for East US in 2024?"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:10:52.120Z"
+  },
+  "557be0259aa60fb865e587579257c4d1174a4395aed7b9cd8097c64dc7f64f8a": {
+    "caseId": "GD095",
+    "question": "Compare average peak usage units between Compute and Storage.",
+    "schemaHash": "1822534dedb67cf15edc85a60553e2162ea041064326ffedcca411d4720749d4",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "v5",
+    "generationSettings": {
+      "temperature": 0.1,
+      "max_tokens": 1024
+    },
+    "tokenUsage": {
+      "promptTokens": 9244,
+      "completionTokens": 131,
+      "totalTokens": 9375
+    },
+    "response": {
+      "status": "unsupported",
+      "reason": "unsupported_schema",
+      "unsupportedConcepts": [
+        "Storage peak usage units"
+      ],
+      "clarificationNeeded": true,
+      "dax": "",
+      "explanation": "",
+      "message": "The database contains peak usage units for Compute ('Gold_final'[peak_usage_units] filtered by service = 'Compute'), but Storage does not have a peak usage units column in the model.",
+      "suggestions": [
+        "Compare total storage capacity and compute usage",
+        "Show peak usage units by region for Compute"
+      ]
+    },
+    "cachedAt": "2026-12-28T18:11:05.940Z"
+  }
+}

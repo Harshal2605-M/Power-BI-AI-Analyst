@@ -1,0 +1,544 @@
+{
+  "extractedAt": "2026-12-20T17:09:00.610Z",
+  "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+  "dataSource": "localhost:60593",
+  "totalQueries": 16,
+  "succeededCount": 16,
+  "failedCount": 0,
+  "queries": [
+    {
+      "queryId": "RQ-01",
+      "category": "COUNTROWS",
+      "purpose": "Exact row count of primary fact table Gold_final",
+      "dax": "EVALUATE ROW(\"RowCount\", COUNTROWS('Gold_final'))",
+      "result": {
+        "columns": [
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "RowCount": 10962
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:27.048Z"
+    },
+    {
+      "queryId": "RQ-02",
+      "category": "COUNTROWS",
+      "purpose": "Exact row count of secondary table Query1",
+      "dax": "EVALUATE ROW(\"RowCount\", COUNTROWS('Query1'))",
+      "result": {
+        "columns": [
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "RowCount": 3
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:29.056Z"
+    },
+    {
+      "queryId": "RQ-03",
+      "category": "DISTINCTCOUNT",
+      "purpose": "Distinct cardinality of core categorical and date grain columns in Gold_final",
+      "dax": "EVALUATE ROW(\"Regions\", DISTINCTCOUNT('Gold_final'[region]), \"Services\", DISTINCTCOUNT('Gold_final'[service]), \"Seasons\", DISTINCTCOUNT('Gold_final'[season]), \"Dates\", DISTINCTCOUNT('Gold_final'[date]), \"MonthYears\", DISTINCTCOUNT('Gold_final'[MonthYear]))",
+      "result": {
+        "columns": [
+          "Regions",
+          "Services",
+          "Seasons",
+          "Dates",
+          "MonthYears"
+        ],
+        "rows": [
+          {
+            "Regions": 3,
+            "Services": 2,
+            "Seasons": 4,
+            "Dates": 1827,
+            "MonthYears": 60
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:31.144Z"
+    },
+    {
+      "queryId": "RQ-04",
+      "category": "SUM",
+      "purpose": "Total sums of primary usage, capacity, and demand metrics in Gold_final",
+      "dax": "EVALUATE ROW(\"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalPeakUsageUnits\", SUM('Gold_final'[peak_usage_units]), \"TotalVmCount\", SUM('Gold_final'[vm_count]), \"TotalStorageTb\", SUM('Gold_final'[storage_tb]), \"TotalDemandActual\", SUM('Gold_final'[demand_actual]))",
+      "result": {
+        "columns": [
+          "TotalUsageUnits",
+          "TotalPeakUsageUnits",
+          "TotalVmCount",
+          "TotalStorageTb",
+          "TotalDemandActual"
+        ],
+        "rows": [
+          {
+            "TotalUsageUnits": 629100022,
+            "TotalPeakUsageUnits": 724079344,
+            "TotalVmCount": 49562531,
+            "TotalStorageTb": 4120965,
+            "TotalDemandActual": 629100022
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:33.243Z"
+    },
+    {
+      "queryId": "RQ-05",
+      "category": "AVERAGE",
+      "purpose": "Arithmetic averages of usage, economic, and operational metrics in Gold_final",
+      "dax": "EVALUATE ROW(\"AvgUsageUnits\", AVERAGE('Gold_final'[usage_units]), \"AvgEconIndex\", AVERAGE('Gold_final'[econ_index]), \"AvgDowntimeMin\", AVERAGE('Gold_final'[downtime_min]), \"AvgCloudDemandIndex\", AVERAGE('Gold_final'[cloud_demand_index]), \"AvgGdpGrowth\", AVERAGE('Gold_final'[gdp_growth]), \"AvgInflation\", AVERAGE('Gold_final'[inflation]))",
+      "result": {
+        "columns": [
+          "AvgUsageUnits",
+          "AvgEconIndex",
+          "AvgDowntimeMin",
+          "AvgCloudDemandIndex",
+          "AvgGdpGrowth",
+          "AvgInflation"
+        ],
+        "rows": [
+          {
+            "AvgUsageUnits": 57389.1645685094,
+            "AvgEconIndex": 94.64039408866995,
+            "AvgDowntimeMin": 1.0011859149790183,
+            "AvgCloudDemandIndex": 89.69184455391353,
+            "AvgGdpGrowth": 4.0303102502312775,
+            "AvgInflation": 5.464935215384528
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:35.440Z"
+    },
+    {
+      "queryId": "RQ-06",
+      "category": "MIN_MAX",
+      "purpose": "Date range and min/max bounds of core metrics in Gold_final",
+      "dax": "EVALUATE ROW(\"MinDate\", MIN('Gold_final'[date]), \"MaxDate\", MAX('Gold_final'[date]), \"MinUsageUnits\", MIN('Gold_final'[usage_units]), \"MaxUsageUnits\", MAX('Gold_final'[usage_units]), \"MinStorageTb\", MIN('Gold_final'[storage_tb]), \"MaxStorageTb\", MAX('Gold_final'[storage_tb]))",
+      "result": {
+        "columns": [
+          "MinDate",
+          "MaxDate",
+          "MinUsageUnits",
+          "MaxUsageUnits",
+          "MinStorageTb",
+          "MaxStorageTb"
+        ],
+        "rows": [
+          {
+            "MinDate": "2020-01-01T00:00:00",
+            "MaxDate": "2024-12-31T00:00:00",
+            "MinUsageUnits": 0,
+            "MaxUsageUnits": 179972,
+            "MinStorageTb": 0,
+            "MaxStorageTb": 1199
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:37.528Z"
+    },
+    {
+      "queryId": "RQ-07",
+      "category": "GROUPED_AGGREGATION",
+      "purpose": "Row count, usage, demand, storage, and avg economic index grouped by region",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"RowCount\", COUNTROWS('Gold_final'), \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalDemandActual\", SUM('Gold_final'[demand_actual]), \"TotalStorageTb\", SUM('Gold_final'[storage_tb]), \"AvgEconIndex\", AVERAGE('Gold_final'[econ_index])) ORDER BY [TotalUsageUnits] DESC",
+      "result": {
+        "columns": [
+          "region",
+          "RowCount",
+          "TotalUsageUnits",
+          "TotalDemandActual",
+          "TotalStorageTb",
+          "AvgEconIndex"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "RowCount": 3654,
+            "TotalUsageUnits": 209847261,
+            "TotalDemandActual": 209847261,
+            "TotalStorageTb": 1373552,
+            "AvgEconIndex": 94.76737821565408
+          },
+          {
+            "region": "West Europe",
+            "RowCount": 3654,
+            "TotalUsageUnits": 209783526,
+            "TotalDemandActual": 209783526,
+            "TotalStorageTb": 1375834,
+            "AvgEconIndex": 94.59989053092501
+          },
+          {
+            "region": "Central India",
+            "RowCount": 3654,
+            "TotalUsageUnits": 209469235,
+            "TotalDemandActual": 209469235,
+            "TotalStorageTb": 1371579,
+            "AvgEconIndex": 94.55391351943076
+          }
+        ],
+        "rowCount": 3,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:39.611Z"
+    },
+    {
+      "queryId": "RQ-08",
+      "category": "GROUPED_AGGREGATION",
+      "purpose": "Row count, usage, demand, storage, and VM count grouped by service",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"RowCount\", COUNTROWS('Gold_final'), \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalDemandActual\", SUM('Gold_final'[demand_actual]), \"TotalStorageTb\", SUM('Gold_final'[storage_tb]), \"TotalVmCount\", SUM('Gold_final'[vm_count])) ORDER BY [RowCount] DESC",
+      "result": {
+        "columns": [
+          "service",
+          "RowCount",
+          "TotalUsageUnits",
+          "TotalDemandActual",
+          "TotalStorageTb",
+          "TotalVmCount"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "RowCount": 5481,
+            "TotalUsageUnits": 629100022,
+            "TotalDemandActual": 629100022,
+            "TotalStorageTb": 0,
+            "TotalVmCount": 49562531
+          },
+          {
+            "service": "Storage",
+            "RowCount": 5481,
+            "TotalUsageUnits": 0,
+            "TotalDemandActual": 0,
+            "TotalStorageTb": 4120965,
+            "TotalVmCount": 0
+          }
+        ],
+        "rowCount": 2,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:41.702Z"
+    },
+    {
+      "queryId": "RQ-09",
+      "category": "GROUPED_AGGREGATION",
+      "purpose": "Usage and seasonality factor grouped by season",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final'), \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])) ORDER BY [TotalUsageUnits] DESC",
+      "result": {
+        "columns": [
+          "season",
+          "RowCount",
+          "TotalUsageUnits",
+          "AvgSeasonalityFactor"
+        ],
+        "rows": [
+          {
+            "season": "Summer",
+            "RowCount": 2760,
+            "TotalUsageUnits": 159578445,
+            "AvgSeasonalityFactor": 1.1256418848618244
+          },
+          {
+            "season": "Spring",
+            "RowCount": 2760,
+            "TotalUsageUnits": 158425757,
+            "AvgSeasonalityFactor": 1.1252470485555073
+          },
+          {
+            "season": "Winter",
+            "RowCount": 2712,
+            "TotalUsageUnits": 156981770,
+            "AvgSeasonalityFactor": 1.1250909934566358
+          },
+          {
+            "season": "Autumn",
+            "RowCount": 2730,
+            "TotalUsageUnits": 154114050,
+            "AvgSeasonalityFactor": 1.1252437084942917
+          }
+        ],
+        "rowCount": 4,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:43.798Z"
+    },
+    {
+      "queryId": "RQ-10",
+      "category": "FILTERED_AGGREGATION",
+      "purpose": "Filtered aggregation for Compute service in East US",
+      "dax": "EVALUATE CALCULATETABLE(ROW(\"FilteredRows\", COUNTROWS('Gold_final'), \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalVmCount\", SUM('Gold_final'[vm_count])), 'Gold_final'[service] = \"Compute\", 'Gold_final'[region] = \"East US\")",
+      "result": {
+        "columns": [
+          "FilteredRows",
+          "TotalUsageUnits",
+          "TotalVmCount"
+        ],
+        "rows": [
+          {
+            "FilteredRows": 1827,
+            "TotalUsageUnits": 209847261,
+            "TotalVmCount": 16710275
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:45.887Z"
+    },
+    {
+      "queryId": "RQ-11",
+      "category": "FILTERED_AGGREGATION",
+      "purpose": "Filtered aggregation for Storage service across all regions",
+      "dax": "EVALUATE CALCULATETABLE(ROW(\"FilteredRows\", COUNTROWS('Gold_final'), \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalStorageTb\", SUM('Gold_final'[storage_tb]), \"AvgStorageTb\", AVERAGE('Gold_final'[storage_tb])), 'Gold_final'[service] = \"Storage\")",
+      "result": {
+        "columns": [
+          "FilteredRows",
+          "TotalUsageUnits",
+          "TotalStorageTb",
+          "AvgStorageTb"
+        ],
+        "rows": [
+          {
+            "FilteredRows": 5481,
+            "TotalUsageUnits": 0,
+            "TotalStorageTb": 4120965,
+            "AvgStorageTb": 751.8637110016421
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:48.009Z"
+    },
+    {
+      "queryId": "RQ-12",
+      "category": "TOP_N",
+      "purpose": "Top 5 MonthYear periods by total usage_units",
+      "dax": "EVALUATE TOPN(5, SUMMARIZECOLUMNS('Gold_final'[MonthYear], \"TotalUsageUnits\", SUM('Gold_final'[usage_units]), \"TotalStorageTb\", SUM('Gold_final'[storage_tb])), [TotalUsageUnits], DESC)",
+      "result": {
+        "columns": [
+          "MonthYear",
+          "TotalUsageUnits",
+          "TotalStorageTb"
+        ],
+        "rows": [
+          {
+            "MonthYear": "Jan 2021",
+            "TotalUsageUnits": 11152681,
+            "TotalStorageTb": 66594
+          },
+          {
+            "MonthYear": "Jul 2023",
+            "TotalUsageUnits": 11155525,
+            "TotalStorageTb": 70209
+          },
+          {
+            "MonthYear": "Oct 2021",
+            "TotalUsageUnits": 11345547,
+            "TotalStorageTb": 66305
+          },
+          {
+            "MonthYear": "Dec 2024",
+            "TotalUsageUnits": 11359441,
+            "TotalStorageTb": 69107
+          },
+          {
+            "MonthYear": "Jul 2022",
+            "TotalUsageUnits": 11225655,
+            "TotalStorageTb": 67084
+          }
+        ],
+        "rowCount": 5,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:50.105Z"
+    },
+    {
+      "queryId": "RQ-13",
+      "category": "TOP_N",
+      "purpose": "Top 3 regions by total storage_tb",
+      "dax": "EVALUATE TOPN(3, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalStorageTb\", SUM('Gold_final'[storage_tb])), [TotalStorageTb], DESC)",
+      "result": {
+        "columns": [
+          "region",
+          "TotalStorageTb"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalStorageTb": 1373552
+          },
+          {
+            "region": "West Europe",
+            "TotalStorageTb": 1375834
+          },
+          {
+            "region": "Central India",
+            "TotalStorageTb": 1371579
+          }
+        ],
+        "rowCount": 3,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:52.224Z"
+    },
+    {
+      "queryId": "RQ-14",
+      "category": "NULL_BLANK_CHECK",
+      "purpose": "Null/blank counts across key Gold_final columns",
+      "dax": "EVALUATE ROW(\"BlankDate\", COUNTROWS(FILTER('Gold_final', ISBLANK('Gold_final'[date]))), \"BlankRegion\", COUNTROWS(FILTER('Gold_final', ISBLANK('Gold_final'[region]))), \"BlankService\", COUNTROWS(FILTER('Gold_final', ISBLANK('Gold_final'[service]))), \"BlankUsage\", COUNTROWS(FILTER('Gold_final', ISBLANK('Gold_final'[usage_units]))), \"BlankStorage\", COUNTROWS(FILTER('Gold_final', ISBLANK('Gold_final'[storage_tb]))))",
+      "result": {
+        "columns": [
+          "BlankDate",
+          "BlankRegion",
+          "BlankService",
+          "BlankUsage",
+          "BlankStorage"
+        ],
+        "rows": [
+          {
+            "BlankDate": null,
+            "BlankRegion": null,
+            "BlankService": null,
+            "BlankUsage": null,
+            "BlankStorage": null
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:54.314Z"
+    },
+    {
+      "queryId": "RQ-15",
+      "category": "EQUIVALENCE_CHECK",
+      "purpose": "Verify whether usage_units and demand_actual differ on any row in Gold_final",
+      "dax": "EVALUATE ROW(\"DifferingRowCount\", COUNTROWS(FILTER('Gold_final', 'Gold_final'[usage_units] <> 'Gold_final'[demand_actual])))",
+      "result": {
+        "columns": [
+          "DifferingRowCount"
+        ],
+        "rows": [
+          {
+            "DifferingRowCount": null
+          }
+        ],
+        "rowCount": 1,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:56.414Z"
+    },
+    {
+      "queryId": "RQ-16",
+      "category": "TOP_N",
+      "purpose": "Top 5 sample rows from Query1",
+      "dax": "EVALUATE TOPN(5, 'Query1')",
+      "result": {
+        "columns": [
+          "Name",
+          "Extension",
+          "Date accessed",
+          "Date modified",
+          "Date created",
+          "Folder Path"
+        ],
+        "rows": [
+          {
+            "Name": "00000000000000000000.crc",
+            "Extension": ".crc",
+            "Date accessed": null,
+            "Date modified": "2025-11-22T16:37:14",
+            "Date created": null,
+            "Folder Path": "https://azuresupply2605.dfs.core.windows.net/gold/export_single/storage_model_comparison/_delta_log/"
+          },
+          {
+            "Name": "00000000000000000000.json",
+            "Extension": ".json",
+            "Date accessed": null,
+            "Date modified": "2025-11-22T16:37:14",
+            "Date created": null,
+            "Folder Path": "https://azuresupply2605.dfs.core.windows.net/gold/export_single/storage_model_comparison/_delta_log/"
+          },
+          {
+            "Name": "part-00000-827c4370-4fad-4d9f-b5c8-659cd8e8fb4c.c000.snappy.parquet",
+            "Extension": ".parquet",
+            "Date accessed": null,
+            "Date modified": "2025-11-22T16:37:14",
+            "Date created": null,
+            "Folder Path": "https://azuresupply2605.dfs.core.windows.net/gold/export_single/storage_model_comparison/"
+          }
+        ],
+        "rowCount": 3,
+        "executionTimeMs": 0
+      },
+      "executionStatus": "success",
+      "error": null,
+      "sourceModelIdentity": "PBIDesktop-demandforecastingazure-60593",
+      "verificationTimestamp": "2026-12-20T17:08:58.528Z"
+    }
+  ]
+}

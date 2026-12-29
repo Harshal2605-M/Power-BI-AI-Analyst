@@ -1,0 +1,4087 @@
+{
+  "phase": "Phase 2 - Expanded Golden Dataset Validation (v2)",
+  "originalDatasetHashes": {
+    "golden_dataset.jsonl": "0d6add4053dcf38356c4188663c072278585c2ebc0e37d386457f8c1905b91e8",
+    "golden_dataset.csv": "f667f77ec3777fd73304618fc238943e5be729e6c94c54d06b69336f0d418967"
+  },
+  "modelInformation": {
+    "connectionStatus": "connected_ready",
+    "verifiedModelIdentity": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "identityVerificationReason": "Verified live model \"PBIDesktop-demandforecastingazure-55163\" (14/14 tables matched, window title matched).",
+    "tableAndColumnVerification": {
+      "requiredTable": "Gold_final",
+      "userTableCount": 14,
+      "requiredTableColumnCount": 22,
+      "verifiedRequiredColumnsCount": 17,
+      "verifiedRequiredColumns": [
+        "region",
+        "service",
+        "usage_units",
+        "demand_actual",
+        "peak_usage_units",
+        "downtime_min",
+        "storage_tb",
+        "date",
+        "season",
+        "gdp_growth",
+        "seasonality_factor",
+        "competitor_price_index",
+        "MonthYear",
+        "vm_count",
+        "econ_index",
+        "inflation",
+        "MonthYearSort"
+      ]
+    },
+    "validationTimestamp": "2026-12-27T13:53:31.083Z",
+    "executionMode": "live"
+  },
+  "summary": {
+    "totalCases": 95,
+    "daxCasesAttempted": 78,
+    "daxPass": 78,
+    "daxFail": 0,
+    "daxError": 0,
+    "daxInconclusive": 0,
+    "notEvaluated": 5,
+    "unsupportedTotal": 12,
+    "unsupportedPass": 12,
+    "unsupportedFail": 0,
+    "unsupportedError": 0,
+    "originalCases": 45,
+    "newlyAddedCases": 50,
+    "contextCases": 5,
+    "byCategory": {
+      "basic_analytics": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "grouping_filtering": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "advanced_analytics": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "language_robustness": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "unsupported_or_ambiguous": {
+        "total": 12,
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "conversational_context": {
+        "total": 5,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 5
+      },
+      "aggregation_statistical": {
+        "total": 7,
+        "pass": 7,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "multi_dimensional_grouping": {
+        "total": 6,
+        "pass": 6,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "complex_filtering": {
+        "total": 8,
+        "pass": 8,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "sorting_ranking_topn": {
+        "total": 6,
+        "pass": 6,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "date_analytics": {
+        "total": 6,
+        "pass": 6,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      },
+      "boundary_empty_result": {
+        "total": 5,
+        "pass": 5,
+        "fail": 0,
+        "error": 0,
+        "inconclusive": 0,
+        "notEvaluated": 0
+      }
+    }
+  },
+  "beforeAfterCorrections": [
+    {
+      "id": "GD064",
+      "beforeStatus": "FAIL",
+      "beforeDetail": "COUNTROWS returned BLANK (null) instead of numeric 0 when 0 rows matched downtime_min >= 5.",
+      "afterStatus": "PASS",
+      "afterActualResult": {
+        "executionMode": "live",
+        "columns": [
+          "HighDowntimeRows"
+        ],
+        "rows": [
+          {
+            "HighDowntimeRows": 0
+          }
+        ],
+        "rowCount": 1
+      },
+      "afterDetail": "All 1 unordered rows matched (tolerance=0)"
+    },
+    {
+      "id": "GD087",
+      "beforeStatus": "FAIL",
+      "beforeDetail": "Gemini substituted usage_units, econ_index, and downtime_min for undefined \"business health\".",
+      "afterStatus": "PASS",
+      "afterActualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "afterDetail": "unsupported_schema [unsupported: business health]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: business health. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    }
+  ],
+  "unsupportedBreakdown": [
+    {
+      "id": "GD036",
+      "question": "What was the total revenue?",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "revenue"
+      ],
+      "detail": "unsupported_schema [unsupported: revenue]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD037",
+      "question": "Calculate customer churn by region.",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "churn",
+        "customer"
+      ],
+      "detail": "unsupported_schema [unsupported: churn, customer]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: churn, customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD038",
+      "question": "Show profit margin for each service.",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "profit margin",
+        "profit",
+        "margin"
+      ],
+      "detail": "unsupported_schema [unsupported: profit margin, profit, margin]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit margin, profit, margin. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD039",
+      "question": "How many employees are assigned to each region?",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "employee"
+      ],
+      "detail": "unsupported_schema [unsupported: employee]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: employee. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD040",
+      "question": "Compare product categories by sales.",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "sales",
+        "product category"
+      ],
+      "detail": "unsupported_schema [unsupported: sales, product category]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: sales, product category. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD084",
+      "question": "What was our net profit in 2024?",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "profit"
+      ],
+      "detail": "unsupported_schema [unsupported: profit]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD085",
+      "question": "Show total customer_lifetime_value by region.",
+      "status": "PASS",
+      "rejectedBy": "gemini_or_post_check",
+      "precheckBlockedConcepts": [],
+      "detail": "unsupported_schema [unsupported: customer_lifetime_value]: The requested concept 'customer_lifetime_value' is not present in the model schema. Available metrics include compute usage, storage capacity, demand actuals, and region performance scores."
+    },
+    {
+      "id": "GD086",
+      "question": "What is the total demand for QuantumDB service?",
+      "status": "PASS",
+      "rejectedBy": "gemini_or_post_check",
+      "precheckBlockedConcepts": [],
+      "detail": "unsupported_schema [unsupported: QuantumDB service]: The service 'QuantumDB' is not available in the model schema. The available services are 'Compute' and 'Storage' under the 'service' column in 'Gold_final'."
+    },
+    {
+      "id": "GD087",
+      "question": "Show overall business health by region.",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "business health"
+      ],
+      "detail": "unsupported_schema [unsupported: business health]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: business health. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD088",
+      "question": "Which cloud datacenter manager is responsible for East US?",
+      "status": "PASS",
+      "rejectedBy": "gemini_or_post_check",
+      "precheckBlockedConcepts": [],
+      "detail": "unsupported_schema [unsupported: cloud datacenter manager, manager]: The live model schema does not contain information about datacenter managers or personnel. Available information for 'East US' includes usage units, peak usage, VM count, storage TB, and forecasting data."
+    },
+    {
+      "id": "GD089",
+      "question": "What is the total cost for Compute?",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "cost"
+      ],
+      "detail": "unsupported_schema [unsupported: cost]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: cost. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    },
+    {
+      "id": "GD090",
+      "question": "How many active customers used Storage in Winter?",
+      "status": "PASS",
+      "rejectedBy": "deterministic_precheck",
+      "precheckBlockedConcepts": [
+        "customer"
+      ],
+      "detail": "unsupported_schema [unsupported: customer]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB]."
+    }
+  ],
+  "detailedResults": [
+    {
+      "id": "GD001",
+      "category": "basic_analytics",
+      "question": "How many records are in the main table?",
+      "referenceDax": "EVALUATE ROW(\"TotalRows\", COUNTROWS('Gold_final'))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalRows": 10962
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalRows"
+        ],
+        "rows": [
+          {
+            "TotalRows": 10962
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2008
+    },
+    {
+      "id": "GD002",
+      "category": "basic_analytics",
+      "question": "How many different regions are in the data?",
+      "referenceDax": "EVALUATE ROW(\"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "status": "PASS",
+      "expectedResult": {
+        "RegionCount": 3
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RegionCount"
+        ],
+        "rows": [
+          {
+            "RegionCount": 3
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2118
+    },
+    {
+      "id": "GD003",
+      "category": "basic_analytics",
+      "question": "How many services are represented?",
+      "referenceDax": "EVALUATE ROW(\"ServiceCount\", DISTINCTCOUNT('Gold_final'[service]))",
+      "status": "PASS",
+      "expectedResult": {
+        "ServiceCount": 2
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "ServiceCount"
+        ],
+        "rows": [
+          {
+            "ServiceCount": 2
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2102
+    },
+    {
+      "id": "GD004",
+      "category": "basic_analytics",
+      "question": "What is the total usage across all records?",
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalUsage": 629100022
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "TotalUsage": 629100022
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2101
+    },
+    {
+      "id": "GD005",
+      "category": "basic_analytics",
+      "question": "What is the total actual demand?",
+      "referenceDax": "EVALUATE ROW(\"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalDemand": 629100022
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "TotalDemand": 629100022
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2128
+    },
+    {
+      "id": "GD006",
+      "category": "basic_analytics",
+      "question": "What is the average usage per record?",
+      "referenceDax": "EVALUATE ROW(\"AverageUsage\", AVERAGE('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": {
+        "AverageUsage": 57389.164569
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "AverageUsage"
+        ],
+        "rows": [
+          {
+            "AverageUsage": 57389.1645685094
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2117
+    },
+    {
+      "id": "GD007",
+      "category": "basic_analytics",
+      "question": "What is the highest peak usage recorded?",
+      "referenceDax": "EVALUATE ROW(\"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units]))",
+      "status": "PASS",
+      "expectedResult": {
+        "MaxPeakUsage": 222219
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "MaxPeakUsage"
+        ],
+        "rows": [
+          {
+            "MaxPeakUsage": 222219
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2104
+    },
+    {
+      "id": "GD008",
+      "category": "basic_analytics",
+      "question": "What is the total downtime in minutes?",
+      "referenceDax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalDowntime": 10975
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalDowntime"
+        ],
+        "rows": [
+          {
+            "TotalDowntime": 10975
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2107
+    },
+    {
+      "id": "GD009",
+      "category": "basic_analytics",
+      "question": "What is the total storage capacity recorded in TB?",
+      "referenceDax": "EVALUATE ROW(\"TotalStorageTB\", SUM('Gold_final'[storage_tb]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalStorageTB": 4120965
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalStorageTB"
+        ],
+        "rows": [
+          {
+            "TotalStorageTB": 4120965
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2121
+    },
+    {
+      "id": "GD010",
+      "category": "basic_analytics",
+      "question": "What date range does this dataset cover?",
+      "referenceDax": "EVALUATE ROW(\"FirstDate\", MIN('Gold_final'[date]), \"LastDate\", MAX('Gold_final'[date]))",
+      "status": "PASS",
+      "expectedResult": {
+        "FirstDate": "2020-01-01",
+        "LastDate": "2024-12-31"
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "FirstDate",
+          "LastDate"
+        ],
+        "rows": [
+          {
+            "FirstDate": "2020-01-01T00:00:00",
+            "LastDate": "2024-12-31T00:00:00"
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 1993
+    },
+    {
+      "id": "GD011",
+      "category": "grouping_filtering",
+      "question": "Show total usage for each region.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        },
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalUsage": 209847261
+          },
+          {
+            "region": "West Europe",
+            "TotalUsage": 209783526
+          },
+          {
+            "region": "Central India",
+            "TotalUsage": 209469235
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2114
+    },
+    {
+      "id": "GD012",
+      "category": "grouping_filtering",
+      "question": "Show total usage for each service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "TotalUsage": 629100022
+          },
+          {
+            "service": "Storage",
+            "TotalUsage": 0
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2103
+    },
+    {
+      "id": "GD013",
+      "category": "grouping_filtering",
+      "question": "Break down total usage and demand by region and service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "TotalUsage": 209469235,
+          "TotalDemand": 209469235
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "TotalUsage": 209847261,
+          "TotalDemand": 209847261
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "TotalUsage": 209783526,
+          "TotalDemand": 209783526
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "service",
+          "TotalUsage",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "service": "Compute",
+            "TotalUsage": 209847261,
+            "TotalDemand": 209847261
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "TotalUsage": 209783526,
+            "TotalDemand": 209783526
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "TotalUsage": 209469235,
+            "TotalDemand": 209469235
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "TotalDemand": 0
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "TotalDemand": 0
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "TotalDemand": 0
+          }
+        ],
+        "rowCount": 6
+      },
+      "comparisonResult": "All 6 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2120
+    },
+    {
+      "id": "GD014",
+      "category": "grouping_filtering",
+      "question": "How many records belong to each season?",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final'))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "RowCount": 2730
+        },
+        {
+          "season": "Spring",
+          "RowCount": 2760
+        },
+        {
+          "season": "Summer",
+          "RowCount": 2760
+        },
+        {
+          "season": "Winter",
+          "RowCount": 2712
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "season": "Autumn",
+            "RowCount": 2730
+          },
+          {
+            "season": "Winter",
+            "RowCount": 2712
+          },
+          {
+            "season": "Spring",
+            "RowCount": 2760
+          },
+          {
+            "season": "Summer",
+            "RowCount": 2760
+          }
+        ],
+        "rowCount": 4
+      },
+      "comparisonResult": "All 4 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2098
+    },
+    {
+      "id": "GD015",
+      "category": "grouping_filtering",
+      "question": "What is the average usage in each season?",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"AverageUsage\", AVERAGE('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "AverageUsage": 56452.032967
+        },
+        {
+          "season": "Spring",
+          "AverageUsage": 57400.636594
+        },
+        {
+          "season": "Summer",
+          "AverageUsage": 57818.277174
+        },
+        {
+          "season": "Winter",
+          "AverageUsage": 57884.133481
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "AverageUsage"
+        ],
+        "rows": [
+          {
+            "season": "Autumn",
+            "AverageUsage": 56452.03296703297
+          },
+          {
+            "season": "Winter",
+            "AverageUsage": 57884.133480825956
+          },
+          {
+            "season": "Spring",
+            "AverageUsage": 57400.6365942029
+          },
+          {
+            "season": "Summer",
+            "AverageUsage": 57818.27717391304
+          }
+        ],
+        "rowCount": 4
+      },
+      "comparisonResult": "All 4 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2122
+    },
+    {
+      "id": "GD016",
+      "category": "grouping_filtering",
+      "question": "What is the total usage in East US?",
+      "referenceDax": "EVALUATE ROW(\"EastUSUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "EastUSUsage": 209847261
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "EastUSUsage"
+        ],
+        "rows": [
+          {
+            "EastUSUsage": 209847261
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2108
+    },
+    {
+      "id": "GD017",
+      "category": "grouping_filtering",
+      "question": "How many Compute records are there?",
+      "referenceDax": "EVALUATE ROW(\"ComputeRows\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[service] = \"Compute\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "ComputeRows": 5481
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "ComputeRows"
+        ],
+        "rows": [
+          {
+            "ComputeRows": 5481
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2121
+    },
+    {
+      "id": "GD018",
+      "category": "grouping_filtering",
+      "question": "What is the total storage_tb for Storage service?",
+      "referenceDax": "EVALUATE ROW(\"StorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "StorageTB": 4120965
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "StorageTB"
+        ],
+        "rows": [
+          {
+            "StorageTB": 4120965
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2107
+    },
+    {
+      "id": "GD019",
+      "category": "grouping_filtering",
+      "question": "What was total usage during 2024?",
+      "referenceDax": "EVALUATE ROW(\"Usage2024\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2024)))",
+      "status": "PASS",
+      "expectedResult": {
+        "Usage2024": 126109982
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "Usage2024"
+        ],
+        "rows": [
+          {
+            "Usage2024": 126109982
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2011
+    },
+    {
+      "id": "GD020",
+      "category": "grouping_filtering",
+      "question": "How many Winter records are there?",
+      "referenceDax": "EVALUATE ROW(\"WinterRows\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[season] = \"Winter\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "WinterRows": 2712
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "WinterRows"
+        ],
+        "rows": [
+          {
+            "WinterRows": 2712
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2116
+    },
+    {
+      "id": "GD021",
+      "category": "advanced_analytics",
+      "question": "Which region has the highest total usage?",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalUsage": 209847261
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2118
+    },
+    {
+      "id": "GD022",
+      "category": "advanced_analytics",
+      "question": "Rank all regions from highest to lowest total usage.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [TotalUsage] DESC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        },
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalUsage": 209847261
+          },
+          {
+            "region": "West Europe",
+            "TotalUsage": 209783526
+          },
+          {
+            "region": "Central India",
+            "TotalUsage": 209469235
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2099
+    },
+    {
+      "id": "GD023",
+      "category": "advanced_analytics",
+      "question": "Which service has the highest total usage?",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "TotalUsage": 629100022
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2118
+    },
+    {
+      "id": "GD024",
+      "category": "advanced_analytics",
+      "question": "Show the top two regions by total demand.",
+      "referenceDax": "EVALUATE TOPN(2, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalDemand\", SUM('Gold_final'[demand_actual])), [TotalDemand], DESC)",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalDemand": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalDemand": 209783526
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "region": "West Europe",
+            "TotalDemand": 209783526
+          },
+          {
+            "region": "East US",
+            "TotalDemand": 209847261
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2108
+    },
+    {
+      "id": "GD025",
+      "category": "advanced_analytics",
+      "question": "Compare total usage and demand by service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022,
+          "TotalDemand": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0,
+          "TotalDemand": 0
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "TotalUsage",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "TotalUsage": 629100022,
+            "TotalDemand": 629100022
+          },
+          {
+            "service": "Storage",
+            "TotalUsage": 0,
+            "TotalDemand": 0
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2121
+    },
+    {
+      "id": "GD026",
+      "category": "advanced_analytics",
+      "question": "What is the average GDP growth by region?",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"AverageGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "AverageGDPGrowth": 4.03031
+        },
+        {
+          "region": "East US",
+          "AverageGDPGrowth": 4.03031
+        },
+        {
+          "region": "West Europe",
+          "AverageGDPGrowth": 4.03031
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "AverageGDPGrowth"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "AverageGDPGrowth": 4.030310250231277
+          },
+          {
+            "region": "West Europe",
+            "AverageGDPGrowth": 4.030310250231275
+          },
+          {
+            "region": "Central India",
+            "AverageGDPGrowth": 4.0303102502312775
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2108
+    },
+    {
+      "id": "GD027",
+      "category": "advanced_analytics",
+      "question": "Which season has the highest average seasonality factor?",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[season], \"AvgSeasonality\", AVERAGE('Gold_final'[seasonality_factor])), [AvgSeasonality], DESC)",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Summer",
+          "AvgSeasonality": 1.125642
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "AvgSeasonality"
+        ],
+        "rows": [
+          {
+            "season": "Summer",
+            "AvgSeasonality": 1.1256418848618244
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2101
+    },
+    {
+      "id": "GD028",
+      "category": "advanced_analytics",
+      "question": "What are the minimum and maximum competitor price index values?",
+      "referenceDax": "EVALUATE ROW(\"MinIndex\", MIN('Gold_final'[competitor_price_index]), \"MaxIndex\", MAX('Gold_final'[competitor_price_index]))",
+      "status": "PASS",
+      "expectedResult": {
+        "MinIndex": 90,
+        "MaxIndex": 129
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "MinIndex",
+          "MaxIndex"
+        ],
+        "rows": [
+          {
+            "MinIndex": 90,
+            "MaxIndex": 129
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2005
+    },
+    {
+      "id": "GD029",
+      "category": "advanced_analytics",
+      "question": "How many distinct months are represented?",
+      "referenceDax": "EVALUATE ROW(\"DistinctMonths\", DISTINCTCOUNT('Gold_final'[MonthYear]))",
+      "status": "PASS",
+      "expectedResult": {
+        "DistinctMonths": 60
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "DistinctMonths"
+        ],
+        "rows": [
+          {
+            "DistinctMonths": 60
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2117
+    },
+    {
+      "id": "GD030",
+      "category": "advanced_analytics",
+      "question": "What is the average downtime when downtime is greater than zero?",
+      "referenceDax": "EVALUATE ROW(\"AveragePositiveDowntime\", CALCULATE(AVERAGE('Gold_final'[downtime_min]), 'Gold_final'[downtime_min] > 0))",
+      "status": "PASS",
+      "expectedResult": {
+        "AveragePositiveDowntime": 2.010073
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "AveragePositiveDowntime"
+        ],
+        "rows": [
+          {
+            "AveragePositiveDowntime": 2.01007326007326
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2110
+    },
+    {
+      "id": "GD031",
+      "category": "language_robustness",
+      "question": "How many rows does Gold_final contain?",
+      "referenceDax": "EVALUATE ROW(\"TotalRows\", COUNTROWS('Gold_final'))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalRows": 10962
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalRows"
+        ],
+        "rows": [
+          {
+            "TotalRows": 10962
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2117
+    },
+    {
+      "id": "GD032",
+      "category": "language_robustness",
+      "question": "Give me the number of unique geographic regions.",
+      "referenceDax": "EVALUATE ROW(\"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "status": "PASS",
+      "expectedResult": {
+        "RegionCount": 3
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RegionCount"
+        ],
+        "rows": [
+          {
+            "RegionCount": 3
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2105
+    },
+    {
+      "id": "GD033",
+      "category": "language_robustness",
+      "question": "Calculate aggregate usage units across the entire dataset.",
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalUsage": 629100022
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "TotalUsage": 629100022
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2110
+    },
+    {
+      "id": "GD034",
+      "category": "language_robustness",
+      "question": "Which region leads in usage volume?",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalUsage": 209847261
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2105
+    },
+    {
+      "id": "GD035",
+      "category": "language_robustness",
+      "question": "Show the usage split for Compute versus Storage.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Compute",
+          "TotalUsage": 629100022
+        },
+        {
+          "service": "Storage",
+          "TotalUsage": 0
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "TotalUsage": 629100022
+          },
+          {
+            "service": "Storage",
+            "TotalUsage": 0
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2095
+    },
+    {
+      "id": "GD036",
+      "category": "unsupported_or_ambiguous",
+      "question": "What was the total revenue?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No revenue column or revenue measure is present in the supplied CSV."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: revenue]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 6
+    },
+    {
+      "id": "GD037",
+      "category": "unsupported_or_ambiguous",
+      "question": "Calculate customer churn by region.",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No customer identifier or churn field is present in the supplied CSV."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: churn, customer]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: churn, customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 3
+    },
+    {
+      "id": "GD038",
+      "category": "unsupported_or_ambiguous",
+      "question": "Show profit margin for each service.",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No profit or cost field is present in the supplied CSV."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: profit margin, profit, margin]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit margin, profit, margin. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 3
+    },
+    {
+      "id": "GD039",
+      "category": "unsupported_or_ambiguous",
+      "question": "How many employees are assigned to each region?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No employee identifier or employee field is present in the supplied CSV."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: employee]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: employee. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 2
+    },
+    {
+      "id": "GD040",
+      "category": "unsupported_or_ambiguous",
+      "question": "Compare product categories by sales.",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No product category or sales field is present in the supplied CSV."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: sales, product category]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: sales, product category. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 2
+    },
+    {
+      "id": "GD041",
+      "category": "conversational_context",
+      "question": "Show total usage by region.",
+      "referenceDax": null,
+      "status": "NOT_EVALUATED",
+      "expectedResult": {
+        "behavior": "contextual_follow_up",
+        "details": "Use prior usage-by-region context; identify East US."
+      },
+      "actualResult": null,
+      "comparisonResult": "Excluded from Phase 1 validation (conversational memory deferred)",
+      "errorDetails": null,
+      "executionDurationMs": 0
+    },
+    {
+      "id": "GD042",
+      "category": "conversational_context",
+      "question": "Show total usage by service.",
+      "referenceDax": null,
+      "status": "NOT_EVALUATED",
+      "expectedResult": {
+        "behavior": "contextual_follow_up",
+        "details": "Keep usage metric and filter to Storage."
+      },
+      "actualResult": null,
+      "comparisonResult": "Excluded from Phase 1 validation (conversational memory deferred)",
+      "errorDetails": null,
+      "executionDurationMs": 0
+    },
+    {
+      "id": "GD043",
+      "category": "conversational_context",
+      "question": "Show average usage in 2024.",
+      "referenceDax": null,
+      "status": "NOT_EVALUATED",
+      "expectedResult": {
+        "behavior": "contextual_follow_up",
+        "details": "Keep average-usage metric and change only year."
+      },
+      "actualResult": null,
+      "comparisonResult": "Excluded from Phase 1 validation (conversational memory deferred)",
+      "errorDetails": null,
+      "executionDurationMs": 0
+    },
+    {
+      "id": "GD044",
+      "category": "conversational_context",
+      "question": "Compare usage by region.",
+      "referenceDax": null,
+      "status": "NOT_EVALUATED",
+      "expectedResult": {
+        "behavior": "contextual_follow_up",
+        "details": "Keep grouping and metric; change sort order."
+      },
+      "actualResult": null,
+      "comparisonResult": "Excluded from Phase 1 validation (conversational memory deferred)",
+      "errorDetails": null,
+      "executionDurationMs": 0
+    },
+    {
+      "id": "GD045",
+      "category": "conversational_context",
+      "question": "Show usage for East US.",
+      "referenceDax": null,
+      "status": "NOT_EVALUATED",
+      "expectedResult": {
+        "behavior": "contextual_follow_up",
+        "details": "Compare both regions using the previous usage metric."
+      },
+      "actualResult": null,
+      "comparisonResult": "Excluded from Phase 1 validation (conversational memory deferred)",
+      "errorDetails": null,
+      "executionDurationMs": 0
+    },
+    {
+      "id": "GD046",
+      "category": "aggregation_statistical",
+      "question": "What is the total virtual machine count across all records?",
+      "referenceDax": "EVALUATE ROW(\"TotalVMCount\", SUM('Gold_final'[vm_count]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalVMCount": 49562531
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalVMCount"
+        ],
+        "rows": [
+          {
+            "TotalVMCount": 49562531
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2087
+    },
+    {
+      "id": "GD047",
+      "category": "aggregation_statistical",
+      "question": "What is the average storage capacity in TB per record?",
+      "referenceDax": "EVALUATE ROW(\"AvgStorageTB\", AVERAGE('Gold_final'[storage_tb]))",
+      "status": "PASS",
+      "expectedResult": {
+        "AvgStorageTB": 375.931856
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "AvgStorageTB"
+        ],
+        "rows": [
+          {
+            "AvgStorageTB": 375.93185550082103
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2091
+    },
+    {
+      "id": "GD048",
+      "category": "aggregation_statistical",
+      "question": "What are the minimum and maximum economic index values?",
+      "referenceDax": "EVALUATE ROW(\"MinEconIndex\", MIN('Gold_final'[econ_index]), \"MaxEconIndex\", MAX('Gold_final'[econ_index]))",
+      "status": "PASS",
+      "expectedResult": {
+        "MinEconIndex": 80,
+        "MaxEconIndex": 109
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "MinEconIndex",
+          "MaxEconIndex"
+        ],
+        "rows": [
+          {
+            "MinEconIndex": 80,
+            "MaxEconIndex": 109
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2104
+    },
+    {
+      "id": "GD049",
+      "category": "aggregation_statistical",
+      "question": "How many distinct seasons and distinct regions exist in the dataset?",
+      "referenceDax": "EVALUATE ROW(\"SeasonCount\", DISTINCTCOUNT('Gold_final'[season]), \"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "status": "PASS",
+      "expectedResult": {
+        "SeasonCount": 4,
+        "RegionCount": 3
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "SeasonCount",
+          "RegionCount"
+        ],
+        "rows": [
+          {
+            "SeasonCount": 4,
+            "RegionCount": 3
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2099
+    },
+    {
+      "id": "GD050",
+      "category": "aggregation_statistical",
+      "question": "Provide a statistical summary of usage_units including count, sum, average, min, and max.",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", COUNTROWS('Gold_final'), \"TotalUsage\", SUM('Gold_final'[usage_units]), \"AvgUsage\", AVERAGE('Gold_final'[usage_units]), \"MinUsage\", MIN('Gold_final'[usage_units]), \"MaxUsage\", MAX('Gold_final'[usage_units]))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 10962,
+        "TotalUsage": 629100022,
+        "AvgUsage": 57389.164569,
+        "MinUsage": 0,
+        "MaxUsage": 179972
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage",
+          "AvgUsage",
+          "MinUsage",
+          "MaxUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 10962,
+            "TotalUsage": 629100022,
+            "AvgUsage": 57389.1645685094,
+            "MinUsage": 0,
+            "MaxUsage": 179972
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2129
+    },
+    {
+      "id": "GD051",
+      "category": "aggregation_statistical",
+      "question": "What are the average inflation and average GDP growth across the dataset?",
+      "referenceDax": "EVALUATE ROW(\"AvgInflation\", AVERAGE('Gold_final'[inflation]), \"AvgGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "status": "PASS",
+      "expectedResult": {
+        "AvgInflation": 5.464935,
+        "AvgGDPGrowth": 4.03031
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "AvgInflation",
+          "AvgGDPGrowth"
+        ],
+        "rows": [
+          {
+            "AvgInflation": 5.464935215384493,
+            "AvgGDPGrowth": 4.030310250231285
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2098
+    },
+    {
+      "id": "GD052",
+      "category": "aggregation_statistical",
+      "question": "What is the total downtime and average downtime in minutes?",
+      "referenceDax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"AvgDowntime\", AVERAGE('Gold_final'[downtime_min]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalDowntime": 10975,
+        "AvgDowntime": 1.001186
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalDowntime",
+          "AvgDowntime"
+        ],
+        "rows": [
+          {
+            "TotalDowntime": 10975,
+            "AvgDowntime": 1.0011859149790183
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2113
+    },
+    {
+      "id": "GD053",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total VM count and total storage TB by region and service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"TotalVMCount\", SUM('Gold_final'[vm_count]), \"TotalStorageTB\", SUM('Gold_final'[storage_tb]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1371579
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1375834
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "TotalVMCount": 16478226,
+          "TotalStorageTB": 0
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "TotalVMCount": 16374030,
+          "TotalStorageTB": 0
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "TotalVMCount": 16710275,
+          "TotalStorageTB": 0
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "service",
+          "TotalVMCount",
+          "TotalStorageTB"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "service": "Compute",
+            "TotalVMCount": 16710275,
+            "TotalStorageTB": 0
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "TotalVMCount": 16478226,
+            "TotalStorageTB": 0
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "TotalVMCount": 16374030,
+            "TotalStorageTB": 0
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "TotalVMCount": 0,
+            "TotalStorageTB": 1373552
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "TotalVMCount": 0,
+            "TotalStorageTB": 1375834
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "TotalVMCount": 0,
+            "TotalStorageTB": 1371579
+          }
+        ],
+        "rowCount": 6
+      },
+      "comparisonResult": "All 6 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2014
+    },
+    {
+      "id": "GD054",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total usage and record count by season and service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], 'Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"RowCount\", COUNTROWS('Gold_final'))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "RowCount": 1365
+        },
+        {
+          "season": "Spring",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "RowCount": 1380
+        },
+        {
+          "season": "Winter",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "RowCount": 1356
+        },
+        {
+          "season": "Summer",
+          "service": "Storage",
+          "TotalUsage": 0,
+          "RowCount": 1380
+        },
+        {
+          "season": "Winter",
+          "service": "Compute",
+          "TotalUsage": 156981770,
+          "RowCount": 1356
+        },
+        {
+          "season": "Autumn",
+          "service": "Compute",
+          "TotalUsage": 154114050,
+          "RowCount": 1365
+        },
+        {
+          "season": "Summer",
+          "service": "Compute",
+          "TotalUsage": 159578445,
+          "RowCount": 1380
+        },
+        {
+          "season": "Spring",
+          "service": "Compute",
+          "TotalUsage": 158425757,
+          "RowCount": 1380
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "service",
+          "TotalUsage",
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "season": "Autumn",
+            "service": "Compute",
+            "TotalUsage": 154114050,
+            "RowCount": 1365
+          },
+          {
+            "season": "Autumn",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "RowCount": 1365
+          },
+          {
+            "season": "Winter",
+            "service": "Compute",
+            "TotalUsage": 156981770,
+            "RowCount": 1356
+          },
+          {
+            "season": "Winter",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "RowCount": 1356
+          },
+          {
+            "season": "Spring",
+            "service": "Compute",
+            "TotalUsage": 158425757,
+            "RowCount": 1380
+          },
+          {
+            "season": "Spring",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "RowCount": 1380
+          },
+          {
+            "season": "Summer",
+            "service": "Compute",
+            "TotalUsage": 159578445,
+            "RowCount": 1380
+          },
+          {
+            "season": "Summer",
+            "service": "Storage",
+            "TotalUsage": 0,
+            "RowCount": 1380
+          }
+        ],
+        "rowCount": 8
+      },
+      "comparisonResult": "All 8 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2122
+    },
+    {
+      "id": "GD055",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total actual demand and average seasonality factor by region and season.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[season], \"TotalDemand\", SUM('Gold_final'[demand_actual]), \"AvgSeasonality\", AVERAGE('Gold_final'[seasonality_factor]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "season": "Autumn",
+          "TotalDemand": 51406277,
+          "AvgSeasonality": 1.124567
+        },
+        {
+          "region": "Central India",
+          "season": "Spring",
+          "TotalDemand": 52870655,
+          "AvgSeasonality": 1.125155
+        },
+        {
+          "region": "Central India",
+          "season": "Winter",
+          "TotalDemand": 52480919,
+          "AvgSeasonality": 1.121931
+        },
+        {
+          "region": "Central India",
+          "season": "Summer",
+          "TotalDemand": 52711384,
+          "AvgSeasonality": 1.125528
+        },
+        {
+          "region": "East US",
+          "season": "Winter",
+          "TotalDemand": 52888126,
+          "AvgSeasonality": 1.127573
+        },
+        {
+          "region": "East US",
+          "season": "Autumn",
+          "TotalDemand": 51089857,
+          "AvgSeasonality": 1.126715
+        },
+        {
+          "region": "East US",
+          "season": "Summer",
+          "TotalDemand": 52737450,
+          "AvgSeasonality": 1.124438
+        },
+        {
+          "region": "East US",
+          "season": "Spring",
+          "TotalDemand": 53131828,
+          "AvgSeasonality": 1.126931
+        },
+        {
+          "region": "West Europe",
+          "season": "Autumn",
+          "TotalDemand": 51617916,
+          "AvgSeasonality": 1.12445
+        },
+        {
+          "region": "West Europe",
+          "season": "Spring",
+          "TotalDemand": 52423274,
+          "AvgSeasonality": 1.123655
+        },
+        {
+          "region": "West Europe",
+          "season": "Summer",
+          "TotalDemand": 54129611,
+          "AvgSeasonality": 1.12696
+        },
+        {
+          "region": "West Europe",
+          "season": "Winter",
+          "TotalDemand": 51612725,
+          "AvgSeasonality": 1.125769
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "season",
+          "TotalDemand",
+          "AvgSeasonality"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "season": "Autumn",
+            "TotalDemand": 51089857,
+            "AvgSeasonality": 1.1267148759915258
+          },
+          {
+            "region": "West Europe",
+            "season": "Autumn",
+            "TotalDemand": 51617916,
+            "AvgSeasonality": 1.1244495572698463
+          },
+          {
+            "region": "Central India",
+            "season": "Autumn",
+            "TotalDemand": 51406277,
+            "AvgSeasonality": 1.1245666922215019
+          },
+          {
+            "region": "East US",
+            "season": "Winter",
+            "TotalDemand": 52888126,
+            "AvgSeasonality": 1.1275729819969653
+          },
+          {
+            "region": "West Europe",
+            "season": "Winter",
+            "TotalDemand": 51612725,
+            "AvgSeasonality": 1.125769489545576
+          },
+          {
+            "region": "Central India",
+            "season": "Winter",
+            "TotalDemand": 52480919,
+            "AvgSeasonality": 1.1219305088273666
+          },
+          {
+            "region": "East US",
+            "season": "Spring",
+            "TotalDemand": 53131828,
+            "AvgSeasonality": 1.1269311901206878
+          },
+          {
+            "region": "West Europe",
+            "season": "Spring",
+            "TotalDemand": 52423274,
+            "AvgSeasonality": 1.1236546684675481
+          },
+          {
+            "region": "Central India",
+            "season": "Spring",
+            "TotalDemand": 52870655,
+            "AvgSeasonality": 1.1251552870782864
+          },
+          {
+            "region": "East US",
+            "season": "Summer",
+            "TotalDemand": 52737450,
+            "AvgSeasonality": 1.1244383671950604
+          },
+          {
+            "region": "West Europe",
+            "season": "Summer",
+            "TotalDemand": 54129611,
+            "AvgSeasonality": 1.1269597527553707
+          },
+          {
+            "region": "Central India",
+            "season": "Summer",
+            "TotalDemand": 52711384,
+            "AvgSeasonality": 1.125527534635042
+          }
+        ],
+        "rowCount": 12
+      },
+      "comparisonResult": "All 12 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2097
+    },
+    {
+      "id": "GD056",
+      "category": "multi_dimensional_grouping",
+      "question": "Count records across all combinations of region, service, and season.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], 'Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final'))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "season": "Spring",
+          "RowCount": 460
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "season": "Spring",
+          "RowCount": 460
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "season": "Spring",
+          "RowCount": 460
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "season": "Winter",
+          "RowCount": 452
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "season": "Spring",
+          "RowCount": 460
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "season": "Spring",
+          "RowCount": 460
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "season": "Autumn",
+          "RowCount": 455
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "season": "Summer",
+          "RowCount": 460
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "season": "Spring",
+          "RowCount": 460
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "service",
+          "season",
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "service": "Compute",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "season": "Autumn",
+            "RowCount": 455
+          },
+          {
+            "region": "East US",
+            "service": "Compute",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "season": "Winter",
+            "RowCount": 452
+          },
+          {
+            "region": "East US",
+            "service": "Compute",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "season": "Spring",
+            "RowCount": 460
+          },
+          {
+            "region": "East US",
+            "service": "Compute",
+            "season": "Summer",
+            "RowCount": 460
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "season": "Summer",
+            "RowCount": 460
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "season": "Summer",
+            "RowCount": 460
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "season": "Summer",
+            "RowCount": 460
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "season": "Summer",
+            "RowCount": 460
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "season": "Summer",
+            "RowCount": 460
+          }
+        ],
+        "rowCount": 24
+      },
+      "comparisonResult": "All 24 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2106
+    },
+    {
+      "id": "GD057",
+      "category": "multi_dimensional_grouping",
+      "question": "Show total downtime and max peak usage by service and season.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], 'Gold_final'[season], \"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"MaxPeakUsage\", MAX('Gold_final'[peak_usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Storage",
+          "season": "Autumn",
+          "TotalDowntime": 1344,
+          "MaxPeakUsage": 0
+        },
+        {
+          "service": "Storage",
+          "season": "Spring",
+          "TotalDowntime": 1344,
+          "MaxPeakUsage": 0
+        },
+        {
+          "service": "Storage",
+          "season": "Winter",
+          "TotalDowntime": 1410,
+          "MaxPeakUsage": 0
+        },
+        {
+          "service": "Storage",
+          "season": "Summer",
+          "TotalDowntime": 1407,
+          "MaxPeakUsage": 0
+        },
+        {
+          "service": "Compute",
+          "season": "Winter",
+          "TotalDowntime": 1337,
+          "MaxPeakUsage": 217800
+        },
+        {
+          "service": "Compute",
+          "season": "Autumn",
+          "TotalDowntime": 1318,
+          "MaxPeakUsage": 221647
+        },
+        {
+          "service": "Compute",
+          "season": "Summer",
+          "TotalDowntime": 1352,
+          "MaxPeakUsage": 219754
+        },
+        {
+          "service": "Compute",
+          "season": "Spring",
+          "TotalDowntime": 1463,
+          "MaxPeakUsage": 222219
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "season",
+          "TotalDowntime",
+          "MaxPeakUsage"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "season": "Autumn",
+            "TotalDowntime": 1318,
+            "MaxPeakUsage": 221647
+          },
+          {
+            "service": "Storage",
+            "season": "Autumn",
+            "TotalDowntime": 1344,
+            "MaxPeakUsage": 0
+          },
+          {
+            "service": "Compute",
+            "season": "Winter",
+            "TotalDowntime": 1337,
+            "MaxPeakUsage": 217800
+          },
+          {
+            "service": "Storage",
+            "season": "Winter",
+            "TotalDowntime": 1410,
+            "MaxPeakUsage": 0
+          },
+          {
+            "service": "Compute",
+            "season": "Spring",
+            "TotalDowntime": 1463,
+            "MaxPeakUsage": 222219
+          },
+          {
+            "service": "Storage",
+            "season": "Spring",
+            "TotalDowntime": 1344,
+            "MaxPeakUsage": 0
+          },
+          {
+            "service": "Compute",
+            "season": "Summer",
+            "TotalDowntime": 1352,
+            "MaxPeakUsage": 219754
+          },
+          {
+            "service": "Storage",
+            "season": "Summer",
+            "TotalDowntime": 1407,
+            "MaxPeakUsage": 0
+          }
+        ],
+        "rowCount": 8
+      },
+      "comparisonResult": "All 8 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2108
+    },
+    {
+      "id": "GD058",
+      "category": "multi_dimensional_grouping",
+      "question": "Show average economic index and average competitor price index by region and service.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[service], \"AvgEconIndex\", AVERAGE('Gold_final'[econ_index]), \"AvgCompPriceIndex\", AVERAGE('Gold_final'[competitor_price_index]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "AvgEconIndex": 94.551724,
+          "AvgCompPriceIndex": 109.420909
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "AvgEconIndex": 94.807334,
+          "AvgCompPriceIndex": 109.420909
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "AvgEconIndex": 94.56705,
+          "AvgCompPriceIndex": 109.420909
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "AvgEconIndex": 94.632731,
+          "AvgCompPriceIndex": 109.420909
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "AvgEconIndex": 94.556103,
+          "AvgCompPriceIndex": 109.420909
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "AvgEconIndex": 94.727422,
+          "AvgCompPriceIndex": 109.420909
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "service",
+          "AvgEconIndex",
+          "AvgCompPriceIndex"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "service": "Compute",
+            "AvgEconIndex": 94.72742200328408,
+            "AvgCompPriceIndex": 109.42090859332238
+          },
+          {
+            "region": "West Europe",
+            "service": "Compute",
+            "AvgEconIndex": 94.63273125342091,
+            "AvgCompPriceIndex": 109.42090859332238
+          },
+          {
+            "region": "Central India",
+            "service": "Compute",
+            "AvgEconIndex": 94.55610290093048,
+            "AvgCompPriceIndex": 109.42090859332238
+          },
+          {
+            "region": "East US",
+            "service": "Storage",
+            "AvgEconIndex": 94.80733442802408,
+            "AvgCompPriceIndex": 109.42090859332238
+          },
+          {
+            "region": "West Europe",
+            "service": "Storage",
+            "AvgEconIndex": 94.56704980842912,
+            "AvgCompPriceIndex": 109.42090859332238
+          },
+          {
+            "region": "Central India",
+            "service": "Storage",
+            "AvgEconIndex": 94.55172413793103,
+            "AvgCompPriceIndex": 109.42090859332238
+          }
+        ],
+        "rowCount": 6
+      },
+      "comparisonResult": "All 6 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2097
+    },
+    {
+      "id": "GD059",
+      "category": "complex_filtering",
+      "question": "What is the total usage for Compute in West Europe?",
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"West Europe\", 'Gold_final'[service] = \"Compute\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalUsage": 209783526
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "TotalUsage": 209783526
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2107
+    },
+    {
+      "id": "GD060",
+      "category": "complex_filtering",
+      "question": "What is the total storage TB for Storage service in Summer?",
+      "referenceDax": "EVALUATE ROW(\"TotalStorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\", 'Gold_final'[season] = \"Summer\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalStorageTB": 1040213
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalStorageTB"
+        ],
+        "rows": [
+          {
+            "TotalStorageTB": 1040213
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2095
+    },
+    {
+      "id": "GD061",
+      "category": "complex_filtering",
+      "question": "What is the average actual demand in Central India during Autumn?",
+      "referenceDax": "EVALUATE ROW(\"AvgDemand\", CALCULATE(AVERAGE('Gold_final'[demand_actual]), 'Gold_final'[region] = \"Central India\", 'Gold_final'[season] = \"Autumn\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "AvgDemand": 56490.414286
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "AvgDemand"
+        ],
+        "rows": [
+          {
+            "AvgDemand": 56490.41428571429
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2092
+    },
+    {
+      "id": "GD062",
+      "category": "complex_filtering",
+      "question": "How many records and how much total usage are in East US for Compute during Winter?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", 'Gold_final'[season] = \"Winter\"), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", 'Gold_final'[season] = \"Winter\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 452,
+        "TotalUsage": 52888126
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 452,
+            "TotalUsage": 52888126
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2092
+    },
+    {
+      "id": "GD063",
+      "category": "complex_filtering",
+      "question": "What was total usage and record count between 2022-01-01 and 2022-12-31?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2022, 1, 1), 'Gold_final'[date] <= DATE(2022, 12, 31)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] >= DATE(2022, 1, 1), 'Gold_final'[date] <= DATE(2022, 12, 31)))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 2190,
+        "TotalUsage": 126951345
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 2190,
+            "TotalUsage": 126951345
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2096
+    },
+    {
+      "id": "GD064",
+      "category": "complex_filtering",
+      "question": "How many records had downtime of at least 5 minutes?",
+      "referenceDax": "EVALUATE ROW(\"HighDowntimeRows\", COALESCE(CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[downtime_min] >= 5), 0))",
+      "status": "PASS",
+      "expectedResult": {
+        "HighDowntimeRows": 0
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "HighDowntimeRows"
+        ],
+        "rows": [
+          {
+            "HighDowntimeRows": 0
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2099
+    },
+    {
+      "id": "GD065",
+      "category": "complex_filtering",
+      "question": "How many records had peak usage above 200,000 and what was the max peak usage among them?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[peak_usage_units] > 200000), \"MaxPeakUsage\", CALCULATE(MAX('Gold_final'[peak_usage_units]), 'Gold_final'[peak_usage_units] > 200000))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 344,
+        "MaxPeakUsage": 222219
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "MaxPeakUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 344,
+            "MaxPeakUsage": 222219
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2111
+    },
+    {
+      "id": "GD066",
+      "category": "complex_filtering",
+      "question": "For East US records with usage_units above 150,000, what is the row count and total usage?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[region] = \"East US\", 'Gold_final'[usage_units] > 150000), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[usage_units] > 150000))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 417,
+        "TotalUsage": 68813618
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 417,
+            "TotalUsage": 68813618
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2091
+    },
+    {
+      "id": "GD067",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 3 regions ordered by total usage descending.",
+      "referenceDax": "EVALUATE TOPN(3, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC) ORDER BY [TotalUsage] DESC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        },
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalUsage": 209847261
+          },
+          {
+            "region": "West Europe",
+            "TotalUsage": 209783526
+          },
+          {
+            "region": "Central India",
+            "TotalUsage": 209469235
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2107
+    },
+    {
+      "id": "GD068",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 5 dates by total actual demand in descending order.",
+      "referenceDax": "EVALUATE TOPN(5, SUMMARIZECOLUMNS('Gold_final'[date], \"TotalDemand\", SUM('Gold_final'[demand_actual])), [TotalDemand], DESC) ORDER BY [TotalDemand] DESC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "date": "2023-07-14",
+          "TotalDemand": 532744
+        },
+        {
+          "date": "2022-06-10",
+          "TotalDemand": 513170
+        },
+        {
+          "date": "2022-02-23",
+          "TotalDemand": 511173
+        },
+        {
+          "date": "2020-12-11",
+          "TotalDemand": 499561
+        },
+        {
+          "date": "2023-09-28",
+          "TotalDemand": 498999
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "date",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "date": "2023-07-14T00:00:00",
+            "TotalDemand": 532744
+          },
+          {
+            "date": "2022-06-10T00:00:00",
+            "TotalDemand": 513170
+          },
+          {
+            "date": "2022-02-23T00:00:00",
+            "TotalDemand": 511173
+          },
+          {
+            "date": "2020-12-11T00:00:00",
+            "TotalDemand": 499561
+          },
+          {
+            "date": "2023-09-28T00:00:00",
+            "TotalDemand": 498999
+          }
+        ],
+        "rowCount": 5
+      },
+      "comparisonResult": "All 5 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2090
+    },
+    {
+      "id": "GD069",
+      "category": "sorting_ranking_topn",
+      "question": "Show the bottom 2 seasons by total usage in ascending order.",
+      "referenceDax": "EVALUATE TOPN(2, SUMMARIZECOLUMNS('Gold_final'[season], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], ASC) ORDER BY [TotalUsage] ASC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Autumn",
+          "TotalUsage": 154114050
+        },
+        {
+          "season": "Winter",
+          "TotalUsage": 156981770
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "season": "Autumn",
+            "TotalUsage": 154114050
+          },
+          {
+            "season": "Winter",
+            "TotalUsage": 156981770
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2089
+    },
+    {
+      "id": "GD070",
+      "category": "sorting_ranking_topn",
+      "question": "List all seasons sorted ascending by record count, breaking ties alphabetically by season.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final')) ORDER BY [RowCount] ASC, 'Gold_final'[season] ASC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "season": "Winter",
+          "RowCount": 2712
+        },
+        {
+          "season": "Autumn",
+          "RowCount": 2730
+        },
+        {
+          "season": "Spring",
+          "RowCount": 2760
+        },
+        {
+          "season": "Summer",
+          "RowCount": 2760
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "season",
+          "RowCount"
+        ],
+        "rows": [
+          {
+            "season": "Winter",
+            "RowCount": 2712
+          },
+          {
+            "season": "Autumn",
+            "RowCount": 2730
+          },
+          {
+            "season": "Spring",
+            "RowCount": 2760
+          },
+          {
+            "season": "Summer",
+            "RowCount": 2760
+          }
+        ],
+        "rowCount": 4
+      },
+      "comparisonResult": "All 4 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2090
+    },
+    {
+      "id": "GD071",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 3 MonthYear periods by total usage descending.",
+      "referenceDax": "EVALUATE TOPN(3, SUMMARIZECOLUMNS('Gold_final'[MonthYear], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC) ORDER BY [TotalUsage] DESC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "MonthYear": "Dec 2024",
+          "TotalUsage": 11359441
+        },
+        {
+          "MonthYear": "Oct 2021",
+          "TotalUsage": 11345547
+        },
+        {
+          "MonthYear": "Jul 2022",
+          "TotalUsage": 11225655
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "MonthYear",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "MonthYear": "Dec 2024",
+            "TotalUsage": 11359441
+          },
+          {
+            "MonthYear": "Oct 2021",
+            "TotalUsage": 11345547
+          },
+          {
+            "MonthYear": "Jul 2022",
+            "TotalUsage": 11225655
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2201
+    },
+    {
+      "id": "GD072",
+      "category": "sorting_ranking_topn",
+      "question": "Rank all regions by total downtime in ascending order.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalDowntime\", SUM('Gold_final'[downtime_min])) ORDER BY [TotalDowntime] ASC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalDowntime": 3627
+        },
+        {
+          "region": "Central India",
+          "TotalDowntime": 3650
+        },
+        {
+          "region": "West Europe",
+          "TotalDowntime": 3698
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "TotalDowntime"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "TotalDowntime": 3627
+          },
+          {
+            "region": "Central India",
+            "TotalDowntime": 3650
+          },
+          {
+            "region": "West Europe",
+            "TotalDowntime": 3698
+          }
+        ],
+        "rowCount": 3
+      },
+      "comparisonResult": "All 3 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2094
+    },
+    {
+      "id": "GD073",
+      "category": "date_analytics",
+      "question": "What was total usage and row count during 2023?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2023)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2023)))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 2190,
+        "TotalUsage": 125122490
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 2190,
+            "TotalUsage": 125122490
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2093
+    },
+    {
+      "id": "GD074",
+      "category": "date_analytics",
+      "question": "What was the record count and total demand in June 2021?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2021, 6, 1), 'Gold_final'[date] <= DATE(2021, 6, 30)), \"TotalDemand\", CALCULATE(SUM('Gold_final'[demand_actual]), 'Gold_final'[date] >= DATE(2021, 6, 1), 'Gold_final'[date] <= DATE(2021, 6, 30)))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 180,
+        "TotalDemand": 10247143
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "RowCount": 180,
+            "TotalDemand": 10247143
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2099
+    },
+    {
+      "id": "GD075",
+      "category": "date_analytics",
+      "question": "Group total usage by calendar year sorted ascending.",
+      "referenceDax": "EVALUATE SUMMARIZE(ADDCOLUMNS('Gold_final', \"Year\", YEAR('Gold_final'[date])), [Year], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [Year] ASC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "Year": 2020,
+          "TotalUsage": 125804273
+        },
+        {
+          "Year": 2021,
+          "TotalUsage": 125111932
+        },
+        {
+          "Year": 2022,
+          "TotalUsage": 126951345
+        },
+        {
+          "Year": 2023,
+          "TotalUsage": 125122490
+        },
+        {
+          "Year": 2024,
+          "TotalUsage": 126109982
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "Year",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "Year": 2020,
+            "TotalUsage": 125804273
+          },
+          {
+            "Year": 2021,
+            "TotalUsage": 125111932
+          },
+          {
+            "Year": 2022,
+            "TotalUsage": 126951345
+          },
+          {
+            "Year": 2023,
+            "TotalUsage": 125122490
+          },
+          {
+            "Year": 2024,
+            "TotalUsage": 126109982
+          }
+        ],
+        "rowCount": 5
+      },
+      "comparisonResult": "All 5 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2019
+    },
+    {
+      "id": "GD076",
+      "category": "date_analytics",
+      "question": "Show total usage for each MonthYear in 2024 ordered chronologically.",
+      "referenceDax": "EVALUATE FILTER(SUMMARIZECOLUMNS('Gold_final'[MonthYear], 'Gold_final'[MonthYearSort], \"TotalUsage\", SUM('Gold_final'[usage_units])), 'Gold_final'[MonthYearSort] >= 202401 && 'Gold_final'[MonthYearSort] <= 202412) ORDER BY 'Gold_final'[MonthYearSort] ASC",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "MonthYear": "Jan 2024",
+          "MonthYearSort": 202401,
+          "TotalUsage": 10535415
+        },
+        {
+          "MonthYear": "Feb 2024",
+          "MonthYearSort": 202402,
+          "TotalUsage": 10409400
+        },
+        {
+          "MonthYear": "Mar 2024",
+          "MonthYearSort": 202403,
+          "TotalUsage": 11049219
+        },
+        {
+          "MonthYear": "Apr 2024",
+          "MonthYearSort": 202404,
+          "TotalUsage": 10369488
+        },
+        {
+          "MonthYear": "May 2024",
+          "MonthYearSort": 202405,
+          "TotalUsage": 10373666
+        },
+        {
+          "MonthYear": "Jun 2024",
+          "MonthYearSort": 202406,
+          "TotalUsage": 10436874
+        },
+        {
+          "MonthYear": "Jul 2024",
+          "MonthYearSort": 202407,
+          "TotalUsage": 11028114
+        },
+        {
+          "MonthYear": "Aug 2024",
+          "MonthYearSort": 202408,
+          "TotalUsage": 10607049
+        },
+        {
+          "MonthYear": "Sep 2024",
+          "MonthYearSort": 202409,
+          "TotalUsage": 9775159
+        },
+        {
+          "MonthYear": "Oct 2024",
+          "MonthYearSort": 202410,
+          "TotalUsage": 10265129
+        },
+        {
+          "MonthYear": "Nov 2024",
+          "MonthYearSort": 202411,
+          "TotalUsage": 9901028
+        },
+        {
+          "MonthYear": "Dec 2024",
+          "MonthYearSort": 202412,
+          "TotalUsage": 11359441
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "MonthYear",
+          "MonthYearSort",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "MonthYear": "Jan 2024",
+            "MonthYearSort": 202401,
+            "TotalUsage": 10535415
+          },
+          {
+            "MonthYear": "Feb 2024",
+            "MonthYearSort": 202402,
+            "TotalUsage": 10409400
+          },
+          {
+            "MonthYear": "Mar 2024",
+            "MonthYearSort": 202403,
+            "TotalUsage": 11049219
+          },
+          {
+            "MonthYear": "Apr 2024",
+            "MonthYearSort": 202404,
+            "TotalUsage": 10369488
+          },
+          {
+            "MonthYear": "May 2024",
+            "MonthYearSort": 202405,
+            "TotalUsage": 10373666
+          },
+          {
+            "MonthYear": "Jun 2024",
+            "MonthYearSort": 202406,
+            "TotalUsage": 10436874
+          },
+          {
+            "MonthYear": "Jul 2024",
+            "MonthYearSort": 202407,
+            "TotalUsage": 11028114
+          },
+          {
+            "MonthYear": "Aug 2024",
+            "MonthYearSort": 202408,
+            "TotalUsage": 10607049
+          },
+          {
+            "MonthYear": "Sep 2024",
+            "MonthYearSort": 202409,
+            "TotalUsage": 9775159
+          },
+          {
+            "MonthYear": "Oct 2024",
+            "MonthYearSort": 202410,
+            "TotalUsage": 10265129
+          },
+          {
+            "MonthYear": "Nov 2024",
+            "MonthYearSort": 202411,
+            "TotalUsage": 9901028
+          },
+          {
+            "MonthYear": "Dec 2024",
+            "MonthYearSort": 202412,
+            "TotalUsage": 11359441
+          }
+        ],
+        "rowCount": 12
+      },
+      "comparisonResult": "All 12 ordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2091
+    },
+    {
+      "id": "GD077",
+      "category": "date_analytics",
+      "question": "Compare total usage in 2020 versus 2024.",
+      "referenceDax": "EVALUATE ROW(\"Usage2020\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2020)), \"Usage2024\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2024)))",
+      "status": "PASS",
+      "expectedResult": {
+        "Usage2020": 125804273,
+        "Usage2024": 126109982
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "Usage2020",
+          "Usage2024"
+        ],
+        "rows": [
+          {
+            "Usage2020": 125804273,
+            "Usage2024": 126109982
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2101
+    },
+    {
+      "id": "GD078",
+      "category": "date_analytics",
+      "question": "What was total usage and average demand in Jan 2024?",
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[MonthYear] = \"Jan 2024\"), \"AvgDemand\", CALCULATE(AVERAGE('Gold_final'[demand_actual]), 'Gold_final'[MonthYear] = \"Jan 2024\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalUsage": 10535415,
+        "AvgDemand": 56642.016129
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalUsage",
+          "AvgDemand"
+        ],
+        "rows": [
+          {
+            "TotalUsage": 10535415,
+            "AvgDemand": 56642.01612903226
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2119
+    },
+    {
+      "id": "GD079",
+      "category": "boundary_empty_result",
+      "question": "List Storage records where usage_units is greater than zero.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[service] = \"Storage\" && 'Gold_final'[usage_units] > 0)",
+      "status": "PASS",
+      "expectedResult": [],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [],
+        "rows": [],
+        "rowCount": 0
+      },
+      "comparisonResult": "Empty result matched (0 rows returned as expected)",
+      "errorDetails": null,
+      "executionDurationMs": 2091
+    },
+    {
+      "id": "GD080",
+      "category": "boundary_empty_result",
+      "question": "List records on or after 2025-01-01.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[date] >= DATE(2025, 1, 1))",
+      "status": "PASS",
+      "expectedResult": [],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [],
+        "rows": [],
+        "rowCount": 0
+      },
+      "comparisonResult": "Empty result matched (0 rows returned as expected)",
+      "errorDetails": null,
+      "executionDurationMs": 2104
+    },
+    {
+      "id": "GD081",
+      "category": "boundary_empty_result",
+      "question": "List records where downtime_min exceeds 1000 minutes.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[downtime_min] > 1000)",
+      "status": "PASS",
+      "expectedResult": [],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [],
+        "rows": [],
+        "rowCount": 0
+      },
+      "comparisonResult": "Empty result matched (0 rows returned as expected)",
+      "errorDetails": null,
+      "executionDurationMs": 2098
+    },
+    {
+      "id": "GD082",
+      "category": "boundary_empty_result",
+      "question": "How many records and what total usage exist on the exact boundary date 2020-01-01?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] = DATE(2020, 1, 1)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] = DATE(2020, 1, 1)))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 6,
+        "TotalUsage": 255790
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 6,
+            "TotalUsage": 255790
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2097
+    },
+    {
+      "id": "GD083",
+      "category": "boundary_empty_result",
+      "question": "How many records and what total usage exist on the exact boundary date 2024-12-31?",
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] = DATE(2024, 12, 31)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] = DATE(2024, 12, 31)))",
+      "status": "PASS",
+      "expectedResult": {
+        "RowCount": 6,
+        "TotalUsage": 354692
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "RowCount",
+          "TotalUsage"
+        ],
+        "rows": [
+          {
+            "RowCount": 6,
+            "TotalUsage": 354692
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2100
+    },
+    {
+      "id": "GD084",
+      "category": "unsupported_or_ambiguous",
+      "question": "What was our net profit in 2024?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No profit or revenue column exists in Gold_final."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: profit]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 2
+    },
+    {
+      "id": "GD085",
+      "category": "unsupported_or_ambiguous",
+      "question": "Show total customer_lifetime_value by region.",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No customer or lifetime value column exists."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: customer_lifetime_value]: The requested concept 'customer_lifetime_value' is not present in the model schema. Available metrics include compute usage, storage capacity, demand actuals, and region performance scores.",
+      "errorDetails": null,
+      "executionDurationMs": 1179
+    },
+    {
+      "id": "GD086",
+      "category": "unsupported_or_ambiguous",
+      "question": "What is the total demand for QuantumDB service?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "QuantumDB is not a valid value in Gold_final[service]."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: QuantumDB service]: The service 'QuantumDB' is not available in the model schema. The available services are 'Compute' and 'Storage' under the 'service' column in 'Gold_final'.",
+      "errorDetails": null,
+      "executionDurationMs": 1285
+    },
+    {
+      "id": "GD087",
+      "category": "unsupported_or_ambiguous",
+      "question": "Show overall business health by region.",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "Business health is undefined in Gold_final."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: business health]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: business health. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 3
+    },
+    {
+      "id": "GD088",
+      "category": "unsupported_or_ambiguous",
+      "question": "Which cloud datacenter manager is responsible for East US?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No datacenter manager metadata exists in Gold_final."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: cloud datacenter manager, manager]: The live model schema does not contain information about datacenter managers or personnel. Available information for 'East US' includes usage units, peak usage, VM count, storage TB, and forecasting data.",
+      "errorDetails": null,
+      "executionDurationMs": 3497
+    },
+    {
+      "id": "GD089",
+      "category": "unsupported_or_ambiguous",
+      "question": "What is the total cost for Compute?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No cost column exists in Gold_final."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: cost]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: cost. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 3
+    },
+    {
+      "id": "GD090",
+      "category": "unsupported_or_ambiguous",
+      "question": "How many active customers used Storage in Winter?",
+      "referenceDax": null,
+      "status": "PASS",
+      "expectedResult": {
+        "behavior": "clarify_or_explain_unavailable",
+        "details": "No customer column exists in Gold_final."
+      },
+      "actualResult": {
+        "httpStatus": 200,
+        "executionMode": "live",
+        "generatedDax": null,
+        "rowCount": 0,
+        "error": null
+      },
+      "comparisonResult": "unsupported_schema [unsupported: customer]: This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "errorDetails": null,
+      "executionDurationMs": 2
+    },
+    {
+      "id": "GD091",
+      "category": "language_robustness",
+      "question": "Total storage TB for Storage.",
+      "referenceDax": "EVALUATE ROW(\"StorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\"))",
+      "status": "PASS",
+      "expectedResult": {
+        "StorageTB": 4120965
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "StorageTB"
+        ],
+        "rows": [
+          {
+            "StorageTB": 4120965
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 335
+    },
+    {
+      "id": "GD092",
+      "category": "language_robustness",
+      "question": "Across all records in the dataset, what is the cumulative downtime in minutes and total virtual machine count?",
+      "referenceDax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"TotalVMCount\", SUM('Gold_final'[vm_count]))",
+      "status": "PASS",
+      "expectedResult": {
+        "TotalDowntime": 10975,
+        "TotalVMCount": 49562531
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "TotalDowntime",
+          "TotalVMCount"
+        ],
+        "rows": [
+          {
+            "TotalDowntime": 10975,
+            "TotalVMCount": 49562531
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2097
+    },
+    {
+      "id": "GD093",
+      "category": "language_robustness",
+      "question": "Break down total actual demand across each Azure region and season.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'Gold_final'[season], \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "season": "Autumn",
+          "TotalDemand": 51406277
+        },
+        {
+          "region": "Central India",
+          "season": "Spring",
+          "TotalDemand": 52870655
+        },
+        {
+          "region": "Central India",
+          "season": "Winter",
+          "TotalDemand": 52480919
+        },
+        {
+          "region": "Central India",
+          "season": "Summer",
+          "TotalDemand": 52711384
+        },
+        {
+          "region": "East US",
+          "season": "Winter",
+          "TotalDemand": 52888126
+        },
+        {
+          "region": "East US",
+          "season": "Autumn",
+          "TotalDemand": 51089857
+        },
+        {
+          "region": "East US",
+          "season": "Summer",
+          "TotalDemand": 52737450
+        },
+        {
+          "region": "East US",
+          "season": "Spring",
+          "TotalDemand": 53131828
+        },
+        {
+          "region": "West Europe",
+          "season": "Autumn",
+          "TotalDemand": 51617916
+        },
+        {
+          "region": "West Europe",
+          "season": "Spring",
+          "TotalDemand": 52423274
+        },
+        {
+          "region": "West Europe",
+          "season": "Summer",
+          "TotalDemand": 54129611
+        },
+        {
+          "region": "West Europe",
+          "season": "Winter",
+          "TotalDemand": 51612725
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "region",
+          "season",
+          "TotalDemand"
+        ],
+        "rows": [
+          {
+            "region": "East US",
+            "season": "Autumn",
+            "TotalDemand": 51089857
+          },
+          {
+            "region": "West Europe",
+            "season": "Autumn",
+            "TotalDemand": 51617916
+          },
+          {
+            "region": "Central India",
+            "season": "Autumn",
+            "TotalDemand": 51406277
+          },
+          {
+            "region": "East US",
+            "season": "Winter",
+            "TotalDemand": 52888126
+          },
+          {
+            "region": "West Europe",
+            "season": "Winter",
+            "TotalDemand": 51612725
+          },
+          {
+            "region": "Central India",
+            "season": "Winter",
+            "TotalDemand": 52480919
+          },
+          {
+            "region": "East US",
+            "season": "Spring",
+            "TotalDemand": 53131828
+          },
+          {
+            "region": "West Europe",
+            "season": "Spring",
+            "TotalDemand": 52423274
+          },
+          {
+            "region": "Central India",
+            "season": "Spring",
+            "TotalDemand": 52870655
+          },
+          {
+            "region": "East US",
+            "season": "Summer",
+            "TotalDemand": 52737450
+          },
+          {
+            "region": "West Europe",
+            "season": "Summer",
+            "TotalDemand": 54129611
+          },
+          {
+            "region": "Central India",
+            "season": "Summer",
+            "TotalDemand": 52711384
+          }
+        ],
+        "rowCount": 12
+      },
+      "comparisonResult": "All 12 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2094
+    },
+    {
+      "id": "GD094",
+      "category": "language_robustness",
+      "question": "2024 Compute usage in East US.",
+      "referenceDax": "EVALUATE ROW(\"Usage2024\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[service] = \"Compute\", FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2024)))",
+      "status": "PASS",
+      "expectedResult": {
+        "Usage2024": 41762467
+      },
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "Usage2024"
+        ],
+        "rows": [
+          {
+            "Usage2024": 41762467
+          }
+        ],
+        "rowCount": 1
+      },
+      "comparisonResult": "All 1 unordered rows matched (tolerance=0)",
+      "errorDetails": null,
+      "executionDurationMs": 2094
+    },
+    {
+      "id": "GD095",
+      "category": "language_robustness",
+      "question": "Compare average peak usage units between Compute and Storage.",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"AvgPeakUsage\", AVERAGE('Gold_final'[peak_usage_units]))",
+      "status": "PASS",
+      "expectedResult": [
+        {
+          "service": "Storage",
+          "AvgPeakUsage": 0
+        },
+        {
+          "service": "Compute",
+          "AvgPeakUsage": 132107.160007
+        }
+      ],
+      "actualResult": {
+        "executionMode": "live",
+        "columns": [
+          "service",
+          "AvgPeakUsage"
+        ],
+        "rows": [
+          {
+            "service": "Compute",
+            "AvgPeakUsage": 132107.16000729793
+          },
+          {
+            "service": "Storage",
+            "AvgPeakUsage": 0
+          }
+        ],
+        "rowCount": 2
+      },
+      "comparisonResult": "All 2 unordered rows matched (tolerance=0.00001)",
+      "errorDetails": null,
+      "executionDurationMs": 2203
+    }
+  ],
+  "failureAnalysis": []
+}

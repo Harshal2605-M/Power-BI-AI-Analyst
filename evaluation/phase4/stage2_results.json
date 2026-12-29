@@ -1,0 +1,427 @@
+{
+  "stage": "Phase 4 - Stage 2 Filtering and Grouping Pilot",
+  "timestamp": "2026-12-27T19:06:37.365Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v4",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 9,
+    "after": 14,
+    "dispatchedInRun": 5,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false,
+    "haltedReason": null
+  },
+  "cachePrecheck": [
+    {
+      "id": "GD011",
+      "cached": false
+    },
+    {
+      "id": "GD016",
+      "cached": false
+    },
+    {
+      "id": "GD053",
+      "cached": false
+    },
+    {
+      "id": "GD062",
+      "cached": false
+    },
+    {
+      "id": "GD064",
+      "cached": false
+    }
+  ],
+  "cacheHits": 0,
+  "mcpExecutionCount": 5,
+  "http429Occurred": false,
+  "stages3To5Executed": false,
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "executionSuccess": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "semanticResultAccuracy": {
+      "numerator": 4,
+      "denominator": 5,
+      "rate": 0.8
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "failureBreakdown": {
+      "generation_failure": 0,
+      "object_validation_failure": 0,
+      "intent_grounding_failure": 0,
+      "execution_blocked_by_validation": 0,
+      "execution_failure": 0,
+      "semantic_mismatch": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "GD011",
+      "originalCategory": "grouping_filtering",
+      "question": "Show total usage for each region.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9591,
+        "completionTokens": 122,
+        "totalTokens": 9713
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Usage Units\", SUM('Gold_final'[usage_units])\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "Total Usage Units": 209847261
+        },
+        {
+          "region": "West Europe",
+          "Total Usage Units": 209783526
+        },
+        {
+          "region": "Central India",
+          "Total Usage Units": 209469235
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235
+        },
+        {
+          "region": "East US",
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 3 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "GD016",
+      "originalCategory": "grouping_filtering",
+      "question": "What is the total usage in East US?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9593,
+        "completionTokens": 139,
+        "totalTokens": 9732
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Usage East US\", \n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\"\n    )\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Usage East US": 209847261
+        }
+      ],
+      "expectedResult": {
+        "EastUSUsage": 209847261
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All 1 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "GD053",
+      "originalCategory": "multi_dimensional_grouping",
+      "question": "Show total VM count and total storage TB by region and service.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9597,
+        "completionTokens": 159,
+        "totalTokens": 9756
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    'Gold_final'[service],\n    \"Total VM Count\", CALCULATE(SUM('Gold_final'[vm_count])),\n    \"Total Storage TB\", CALCULATE(SUM('Gold_final'[storage_tb]))\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "service": "Compute",
+          "Total VM Count": 16710275,
+          "Total Storage TB": 0
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "Total VM Count": 16478226,
+          "Total Storage TB": 0
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "Total VM Count": 16374030,
+          "Total Storage TB": 0
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "Total VM Count": 0,
+          "Total Storage TB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "Total VM Count": 0,
+          "Total Storage TB": 1375834
+        },
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "Total VM Count": 0,
+          "Total Storage TB": 1371579
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1371579
+        },
+        {
+          "region": "East US",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "service": "Storage",
+          "TotalVMCount": 0,
+          "TotalStorageTB": 1375834
+        },
+        {
+          "region": "West Europe",
+          "service": "Compute",
+          "TotalVMCount": 16478226,
+          "TotalStorageTB": 0
+        },
+        {
+          "region": "Central India",
+          "service": "Compute",
+          "TotalVMCount": 16374030,
+          "TotalStorageTB": 0
+        },
+        {
+          "region": "East US",
+          "service": "Compute",
+          "TotalVMCount": 16710275,
+          "TotalStorageTB": 0
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 6 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "GD062",
+      "originalCategory": "complex_filtering",
+      "question": "How many records and how much total usage are in East US for Compute during Winter?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9607,
+        "completionTokens": 235,
+        "totalTokens": 9842
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    ),\n    \"TotalUsage\", CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\",\n        Gold_final[service] = \"Compute\",\n        Gold_final[season] = \"Winter\"\n    )\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "RecordCount": 452,
+          "TotalUsage": 52888126
+        }
+      ],
+      "expectedResult": {
+        "RowCount": 452,
+        "TotalUsage": 52888126
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All 1 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "GD064",
+      "originalCategory": "complex_filtering",
+      "question": "How many records had downtime of at least 5 minutes?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9596,
+        "completionTokens": 143,
+        "totalTokens": 9739
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\",\n    CALCULATE(\n        COUNTROWS(Gold_final),\n        Gold_final[downtime_min] >= 5\n    )\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "RecordCount": null
+        }
+      ],
+      "expectedResult": {
+        "HighDowntimeRows": 0
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Expected row {\"HighDowntimeRows\":0} not matched in actual rows [{\"RecordCount\":null}]",
+      "failureCategory": "semantic_mismatch",
+      "failureDiagnosis": "Expected row {\"HighDowntimeRows\":0} not matched in actual rows [{\"RecordCount\":null}]"
+    }
+  ]
+}

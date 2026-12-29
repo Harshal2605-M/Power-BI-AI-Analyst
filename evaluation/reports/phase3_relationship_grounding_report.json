@@ -1,0 +1,161 @@
+{
+  "phase": "Phase 3 - Step 3: Generic Relationship Discovery and Grounding",
+  "timestamp": "2026-12-27T13:48:30.793Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "apiSchemaComparison": {
+    "before": "12 raw relationships (including 8 LocalDateTable_*), fields: fromTable/fromColumn/toTable/toColumn/isActive only; no disconnectedTables",
+    "after": "12 total (4 user + 8 internal), enriched with cardinality, crossFilterDirection, securityFilteringBehavior, isInternalDateRel, and disconnectedTables (8)"
+  },
+  "liveRelationshipInventory": [
+    {
+      "name": "6a6b936e-7a34-4813-7a4f-2a4265340837",
+      "fromTable": "Storage_Gold",
+      "fromColumn": "date",
+      "toTable": "DateTable",
+      "toColumn": "Date",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "ae956d7c-f3d0-32fb-2d0c-2bf288b07cb2",
+      "fromTable": "Storage_Gold",
+      "fromColumn": "region",
+      "toTable": "RegionTable",
+      "toColumn": "region",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "512930f9-e1db-ff97-9ae0-377059dd6221",
+      "fromTable": "storage_12m_forecast",
+      "fromColumn": "region",
+      "toTable": "RegionTable",
+      "toColumn": "region",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "cardinality": "Many-to-One",
+      "isActive": true,
+      "crossFilterDirection": "Single",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    },
+    {
+      "name": "e8357a33-ddf9-5227-0b39-a211cc717d9a",
+      "fromTable": "Gold_final",
+      "fromColumn": "region",
+      "toTable": "compute_forecast_single",
+      "toColumn": "region",
+      "fromCardinality": "Many",
+      "toCardinality": "Many",
+      "cardinality": "Many-to-Many",
+      "isActive": true,
+      "crossFilterDirection": "Both",
+      "securityFilteringBehavior": "OneDirection",
+      "isInternalDateRel": false
+    }
+  ],
+  "disconnectedUserTables": [
+    "storage_model_comparison",
+    "model_comparison_all_models",
+    "model_comparison_rf_xgb",
+    "ModelList",
+    "YearMonth",
+    "Storage_Actual_2024",
+    "Storage_Combined",
+    "Storage_Forecast_Raw"
+  ],
+  "liveDaxResults": [
+    {
+      "id": "REL_01",
+      "scenario": "Connected dimension -> fact (RegionTable -> Storage_Gold)",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('RegionTable'[region], \"StorageTB\", SUM('Storage_Gold'[storage_tb]))",
+      "groundingValid": true,
+      "rowCount": 3,
+      "rows": [
+        {
+          "region": "East US",
+          "StorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "StorageTB": 1375834
+        },
+        {
+          "region": "Central India",
+          "StorageTB": 1371579
+        }
+      ],
+      "verificationNote": "3 regions summed to 4120965 (matches Gold_final total storage_tb)",
+      "status": "PASS"
+    },
+    {
+      "id": "REL_02",
+      "scenario": "Different connected path (DateTable -> Storage_Gold for 2024)",
+      "dax": "EVALUATE ROW(\"StorageTB_2024\", CALCULATE(SUM('Storage_Gold'[storage_tb]), YEAR('DateTable'[Date]) = 2024))",
+      "groundingValid": true,
+      "rowCount": 1,
+      "rows": [
+        {
+          "StorageTB_2024": 812245
+        }
+      ],
+      "verificationNote": "DateTable 2024 filter propagated to Storage_Gold: 812245",
+      "status": "PASS"
+    },
+    {
+      "id": "REL_03",
+      "scenario": "Many-to-Many Bidirectional (Gold_final <-> compute_forecast_single)",
+      "dax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"ForecastRows\", COUNTROWS('compute_forecast_single'), \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "groundingValid": true,
+      "rowCount": 3,
+      "rows": [
+        {
+          "region": "Central India",
+          "ForecastRows": 30,
+          "TotalUsage": 209469235
+        },
+        {
+          "region": "East US",
+          "ForecastRows": 30,
+          "TotalUsage": 209847261
+        },
+        {
+          "region": "West Europe",
+          "ForecastRows": 30,
+          "TotalUsage": 209783526
+        }
+      ],
+      "verificationNote": "All 3 regions matched exact expected TotalUsage (209469235/209847261/209783526) and ForecastRows (30 each)",
+      "status": "PASS"
+    },
+    {
+      "id": "REL_04",
+      "scenario": "Disconnected table (RegionTable filter does NOT propagate to Storage_Actual_2024)",
+      "dax": "EVALUATE ROW(\"UnfilteredRows\", COUNTROWS('Storage_Actual_2024'), \"WithRegionFilter\", CALCULATE(COUNTROWS('Storage_Actual_2024'), 'RegionTable'[region] = \"East US\"))",
+      "groundingValid": true,
+      "rowCount": 1,
+      "rows": [
+        {
+          "UnfilteredRows": 1098,
+          "WithRegionFilter": 1098
+        }
+      ],
+      "verificationNote": "Confirmed no automatic propagation: UnfilteredRows=1098 === WithRegionFilter=1098",
+      "status": "PASS"
+    }
+  ]
+}

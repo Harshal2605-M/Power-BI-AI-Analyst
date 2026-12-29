@@ -1,0 +1,263 @@
+{
+  "stage": "Phase 4 - Stage 1 Controlled Pilot",
+  "timestamp": "2026-12-27T17:27:21.750Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v1",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "preflight": {
+    "evaluationEnabled": true,
+    "mode": "live",
+    "budgetBefore": 0,
+    "budgetAfter": 5,
+    "maxGeminiCalls": 30,
+    "cachePrecheck": [
+      {
+        "id": "GD001",
+        "cached": false
+      },
+      {
+        "id": "GD004",
+        "cached": false
+      },
+      {
+        "id": "GD006",
+        "cached": false
+      },
+      {
+        "id": "GD008",
+        "cached": false
+      },
+      {
+        "id": "GD010",
+        "cached": false
+      }
+    ]
+  },
+  "safety": {
+    "geminiRequestsDispatched": 5,
+    "cacheHits": 0,
+    "http429Occurred": false,
+    "halted": false,
+    "haltedReason": null,
+    "stages2To5Evaluated": false
+  },
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "executionSuccess": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "semanticResultAccuracy": {
+      "numerator": 3,
+      "denominator": 5,
+      "rate": 0.6
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    }
+  },
+  "cases": [
+    {
+      "id": "GD001",
+      "originalDatasetCategory": "basic_analytics",
+      "phase4Category": "basic_dax_and_aggregation",
+      "question": "How many records are in the main table?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9387,
+        "completionTokens": 115,
+        "totalTokens": 9502
+      },
+      "generatedDax": "EVALUATE\nROW(\"Total Records\", COUNTROWS(Gold_final))",
+      "schemaGrounding": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Records": 10962
+        }
+      ],
+      "expectedResult": {
+        "TotalRows": 10962
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All expected values matched (alias-tolerant)",
+      "failureCategory": null
+    },
+    {
+      "id": "GD004",
+      "originalDatasetCategory": "basic_analytics",
+      "phase4Category": "basic_dax_and_aggregation",
+      "question": "What is the total usage across all records?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9359,
+        "completionTokens": 113,
+        "totalTokens": 9472
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Usage\", SUM(Gold_final[usage_units])\n)",
+      "schemaGrounding": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Usage": 629100022
+        }
+      ],
+      "expectedResult": {
+        "TotalUsage": 629100022
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All expected values matched (alias-tolerant)",
+      "failureCategory": null
+    },
+    {
+      "id": "GD006",
+      "originalDatasetCategory": "basic_analytics",
+      "phase4Category": "basic_dax_and_aggregation",
+      "question": "What is the average usage per record?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9358,
+        "completionTokens": 149,
+        "totalTokens": 9507
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"AvgUsagePerRecord\", \n    DIVIDE(\n        CALCULATE(SUM(Gold_final[usage_units]), Gold_final[service] = \"Compute\"), \n        COUNTROWS(Gold_final)\n    )\n)",
+      "schemaGrounding": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "AvgUsagePerRecord": 57389.1645685094
+        }
+      ],
+      "expectedResult": {
+        "AverageUsage": 57389.164569
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All expected values matched (alias-tolerant)",
+      "failureCategory": null
+    },
+    {
+      "id": "GD008",
+      "originalDatasetCategory": "basic_analytics",
+      "phase4Category": "basic_dax_and_aggregation",
+      "question": "What is the total downtime in minutes?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9358,
+        "completionTokens": 112,
+        "totalTokens": 9470
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", [Total Storage Downtime]\n)",
+      "schemaGrounding": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Downtime Minutes": 5505
+        }
+      ],
+      "expectedResult": {
+        "TotalDowntime": 10975
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Could not match expected TotalDowntime=10975 in actual row {\"Total Downtime Minutes\":5505}",
+      "failureCategory": "semantic_mismatch"
+    },
+    {
+      "id": "GD010",
+      "originalDatasetCategory": "basic_analytics",
+      "phase4Category": "date_intelligence",
+      "question": "What date range does this dataset cover?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9386,
+        "completionTokens": 124,
+        "totalTokens": 9510
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"MinDate\", MIN(DateTable[Date]),\n    \"MaxDate\", MAX(DateTable[Date])\n)",
+      "schemaGrounding": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "MinDate": "2019-01-01T00:00:00",
+          "MaxDate": "2025-12-31T00:00:00"
+        }
+      ],
+      "expectedResult": {
+        "FirstDate": "2020-01-01",
+        "LastDate": "2024-12-31"
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Could not match expected FirstDate=\"2020-01-01\" in actual row {\"MinDate\":\"2019-01-01T00:00:00\",\"MaxDate\":\"2025-12-31T00:00:00\"}",
+      "failureCategory": "semantic_mismatch"
+    }
+  ]
+}

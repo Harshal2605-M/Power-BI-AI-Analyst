@@ -1,0 +1,216 @@
+{
+  "auditMetadata": {
+    "project": "Power BI MCP AI Analyst",
+    "auditType": "Generalization Audit",
+    "dateUtc": "2026-12-27T20:05:00Z",
+    "referenceModelFixture": "demandforecastingazure.pbix",
+    "geminiCallsMade": 0,
+    "liveMcpCallsMade": 0,
+    "productionCodeModified": false,
+    "phase4BudgetVerified": {
+      "callsDispatched": 27,
+      "maxGeminiCalls": 30
+    }
+  },
+  "overallAssessment": {
+    "readiness": "GENERAL_PURPOSE_REMEDIATED_OFFLINE_VERIFIED",
+    "summary": "All seven Generalization Audit findings (GEN-001 through GEN-007) have been remediated and verified offline across 13 regression suites and 3 cross-model synthetic fixtures (Sales Analytics, Financial Analytics, Edge-Case Model). Remaining limitations: Fabric XMLA requires Entra ID/OAuth credentials in the MCP gateway, and non-English business concepts/months rely on optional schema.domainConcepts/localeMonths or Gemini + validateDaxAgainstSchema."
+  },
+  "findings": [
+    {
+      "id": "GEN-001",
+      "classification": "HARDCODED_MODEL_DEPENDENCY",
+      "remediationStatus": "FIXED_IN_PART_1",
+      "severity": "medium",
+      "scope": "production",
+      "file": "schemaPrompt.cjs",
+      "function": "buildSystemPrompt",
+      "lines": "129-132",
+      "logic": "Embeds concrete Azure Demand Forecasting table, column, and filter-value names ('Gold_final'[region], \"usage_units\", \"peak_usage_units\", \"service\", \"region\", \"East US\", \"Compute\") as examples in CRITICAL DAX DESIGN PRINCIPLES.",
+      "whyModelSpecific": "References exact identifiers from the demandforecastingazure.pbix evaluation fixture inside the production system prompt sent to Gemini for every connected model.",
+      "otherModelBehavior": "When connected to a Sales Analytics or Financial Analytics model, Gemini still receives Azure-specific column and value examples in its system instructions, which was confirmed in offline synthetic Scenario A.",
+      "recommendation": "Replace Azure-specific identifiers with generic placeholders (e.g., 'FactTable'[Category], 'FactTable'[Region], \"CategoryA\") or dynamically sample 1-2 examples from schema.tables."
+    },
+    {
+      "id": "GEN-002",
+      "classification": "HARDCODED_MODEL_DEPENDENCY",
+      "remediationStatus": "FIXED_IN_PART_1",
+      "severity": "high",
+      "scope": "production",
+      "file": "src/App.tsx",
+      "function": "handleConnectFabric / handleExecuteQuestion",
+      "lines": "413-446, 538-550",
+      "logic": "Constructs a hardcoded fallback tabular schema (${model}_Fact with ID, Category, Region, FiscalPeriod, Revenue, UnitsSold, Cost; Dim_Calendar; and 4 hardcoded measures) and passes it as customSchema to /api/ask when Fabric XMLA is used outside live desktop mode.",
+      "whyModelSpecific": "Assumes every Fabric XMLA semantic model conforms to a fixed Sales/Finance star schema.",
+      "otherModelBehavior": "Any HR, Inventory, Healthcare, or Forecasting model connected via Option B (Fabric XMLA) without live MCP schema discovery will be queried in simulated mode against a fabricated Revenue/Cost schema rather than its true model.",
+      "recommendation": "Retrieve the Fabric XMLA schema dynamically via /api/schema (fetchFullSchema) through the MCP bridge instead of constructing a hardcoded customSchema."
+    },
+    {
+      "id": "GEN-003",
+      "classification": "POTENTIAL_GENERALIZATION_RISK",
+      "remediationStatus": "FIXED_IN_PART_2",
+      "severity": "medium",
+      "scope": "production",
+      "file": "dateIntelligence.cjs",
+      "function": "classifyDateRole",
+      "lines": "58-61",
+      "logic": "Uses /\\b(calendar|datetable|dim_?date)\\b/i to detect calendar tables by name when DataCategory !== 'Time' and no Many-to-One relationship points to the table.",
+      "whyModelSpecific": "Leading word boundary \\b prevents matching compound calendar table names such as FiscalCalendar, MasterCalendar, or DateDim.",
+      "otherModelBehavior": "Verified in Scenario B: when FiscalCalendar was disconnected and lacked DataCategory='Time', it was not classified as dedicated_calendar (disconnectedFiscalCalendarDetectedAsCalendar=false).",
+      "recommendation": "Allow compound calendar names (e.g., /(calendar|datetable|dim_?date|date_?dim)/i) while retaining the columnCount <= 12 guard."
+    },
+    {
+      "id": "GEN-004",
+      "classification": "POTENTIAL_GENERALIZATION_RISK",
+      "remediationStatus": "FIXED_IN_PART_2",
+      "severity": "medium",
+      "scope": "production",
+      "file": "dateIntelligence.cjs",
+      "function": "assessDateIntelligenceReadiness",
+      "lines": "408-415",
+      "logic": "Matches mentioned date columns via stem tokens excluding 'date' (e.g., OrderDate -> 'order').",
+      "whyModelSpecific": "If a fact table and its date column share a domain noun (e.g., Orders table and OrderDate), mentioning the noun in a metric phrase ('monthly order amount') can falsely match OrderDate as an explicitly selected date role.",
+      "otherModelBehavior": "Verified in Scenario C: 'Show monthly order amount' on Orders (with OrderDate, ShipDate, CreatedAt) matched OrderDate and skipped multiple_date_columns clarification (ambiguousMultiDateClarification=false).",
+      "recommendation": "Require full column-name match or date-context phrasing (e.g., 'by order date', 'order date') before treating a shared entity noun as an explicit date-role selection."
+    },
+    {
+      "id": "GEN-005",
+      "classification": "POTENTIAL_GENERALIZATION_RISK",
+      "remediationStatus": "FIXED_IN_PART_3",
+      "severity": "low",
+      "scope": "production",
+      "file": "schemaGrounding.cjs",
+      "function": "detectUnsupportedConcepts / validateIntentToSchemaGrounding",
+      "lines": "17-37, 608-677",
+      "logic": "DOMAIN_BUSINESS_CONCEPTS defines 19 fixed English business terms; validateIntentToSchemaGrounding requires inline string filter literals to appear as whole words in the question or schema.synonyms.",
+      "whyModelSpecific": "Non-English models or domain concepts outside the 19-item list do not get deterministic pre-LLM concept blocking; paraphrased filter values without synonyms are blocked as unrequested_inline_filter.",
+      "otherModelBehavior": "Sales/Finance concepts in the 19-item list work dynamically when present in schema (verified in Scenarios A & B), while unrepresented concepts outside the list fall through to Gemini + validateDaxAgainstSchema.",
+      "recommendation": "Keep strict literal grounding for safety and support optional model-level schema.synonyms / businessGlossary configuration."
+    },
+    {
+      "id": "GEN-006",
+      "classification": "POTENTIAL_GENERALIZATION_RISK",
+      "remediationStatus": "FIXED_IN_PART_3",
+      "severity": "low",
+      "scope": "production",
+      "file": "schemaGrounding.cjs",
+      "function": "validateIntentToSchemaGrounding",
+      "lines": "758-790",
+      "logic": "Checks missing_requested_date_context using English month names (january-december) and 4-digit years (19xx/20xx).",
+      "whyModelSpecific": "Models using fiscal period labels (FY25, P01, Q1) or non-English month names will not trigger missing_requested_date_context.",
+      "otherModelBehavior": "Relative time-intelligence queries with fiscal period phrasing bypass this specific post-check and rely on DAX execution.",
+      "recommendation": "Extend period-context validation to recognize fiscal year/quarter/period patterns when present in the question."
+    },
+    {
+      "id": "GEN-007",
+      "classification": "POTENTIAL_GENERALIZATION_RISK",
+      "remediationStatus": "FIXED_IN_PART_4",
+      "severity": "low",
+      "scope": "production",
+      "file": "server.cjs",
+      "function": "fetchFullSchema",
+      "lines": "502-523",
+      "logic": "Runs sequential TOPN(26, DISTINCT(...)) DAX queries for every String/Text column across all user tables during cold schema fetch.",
+      "whyModelSpecific": "Assumes user tables have a modest number of String/Text columns.",
+      "otherModelBehavior": "On wide enterprise models with many text columns, cold schema discovery latency increases proportionally (errors per column are caught and ignored).",
+      "recommendation": "Consider bounding total distinct-value probes per schema fetch or running with a concurrency/time budget."
+    },
+    {
+      "id": "GEN-008",
+      "classification": "GENERIC_LOGIC",
+      "severity": "none",
+      "scope": "production",
+      "file": "measureDiscovery.cjs",
+      "function": "discoverMeasuresFromModel",
+      "lines": "159-270",
+      "logic": "Calls measure_operations(List) without tableName and enriches with INFO.MEASURES() + INFO.TABLES()."
+    },
+    {
+      "id": "GEN-009",
+      "classification": "GENERIC_LOGIC",
+      "severity": "none",
+      "scope": "production",
+      "file": "relationshipDiscovery.cjs",
+      "function": "discoverRelationshipsFromModel",
+      "lines": "68-319",
+      "logic": "Discovers all user relationships (1:M, M:1, M:M, 1:1, active/inactive, single/both) and disconnected user tables dynamically while filtering internal LocalDateTable_/DateTableTemplate_ objects."
+    },
+    {
+      "id": "GEN-010",
+      "classification": "GENERIC_LOGIC",
+      "severity": "none",
+      "scope": "production",
+      "file": "dateIntelligence.cjs",
+      "function": "discoverDateIntelligenceMetadata",
+      "lines": "106-269",
+      "logic": "Dynamically discovers Date/DateTime columns, profiles MIN/MAX/DistinctDays/gaps via DAX, and classifies date roles without assuming DateTable[Date]."
+    },
+    {
+      "id": "GEN-011",
+      "classification": "GENERIC_LOGIC",
+      "severity": "none",
+      "scope": "production",
+      "file": "schemaGrounding.cjs",
+      "function": "buildSchemaIndex / validateDaxAgainstSchema / evaluatePreExecutionGate",
+      "lines": "57-115, 297-382, 470-523",
+      "logic": "Builds a dynamic schema index from whatever tables, columns, measures, and synonyms are discovered and validates DAX identifiers, VARs, ORDER BY aliases, and TOPN sort scopes."
+    },
+    {
+      "id": "GEN-012",
+      "classification": "GENERIC_LOGIC",
+      "severity": "none",
+      "scope": "production",
+      "file": "evaluation/phase4/phase4_runner.cjs",
+      "function": "Phase4Runner / computePhase4Scores",
+      "lines": "1-559",
+      "logic": "Model-agnostic evaluation runner parameterized by schema, test cases, model, promptVersion, budget file, and response cache."
+    },
+    {
+      "id": "GEN-013",
+      "classification": "TEST_FIXTURE_ONLY",
+      "severity": "none",
+      "scope": "testing_only",
+      "file": "evaluation/golden_dataset/*, evaluation/phase1/*, evaluation/phase2/*, evaluation/phase3/*, evaluation/phase4/run_*.cjs",
+      "function": "Evaluation datasets, reference DAX, and pilot runner scripts",
+      "lines": "N/A",
+      "logic": "Contains demandforecastingazure.pbix table/column/measure names (Gold_final, Storage_Gold, DateTable, Total Storage Downtime, etc.) as reference evaluation fixtures."
+    }
+  ],
+  "syntheticFixtureResults": [
+    {
+      "scenario": "A_Sales_Analytics",
+      "measuresDiscovered": 2,
+      "relationshipsDiscovered": 3,
+      "disconnectedTables": [],
+      "revenueSupported": true,
+      "churnBlocked": true,
+      "promptContainsAzureExamples": false,
+      "validDaxAllowed": true,
+      "unrequestedMeasureFilterBlocked": true,
+      "dateReadinessStatus": "fully_supported",
+      "dateReadinessScenario": "dedicated_calendar_active"
+    },
+    {
+      "scenario": "B_Financial_Analytics",
+      "profitAndExpenseSupported": true,
+      "salaryBlocked": true,
+      "fiscalCalendarDetectedViaRel": true,
+      "disconnectedFiscalCalendarDetectedAsCalendar": true,
+      "dateReadinessStatus": "fully_supported",
+      "inheritedItFilterBlocked": true
+    },
+    {
+      "scenario": "C_Edge_Cases",
+      "measuresDiscovered": 0,
+      "m2mCardinality": "Many-to-Many",
+      "m2mCrossFilter": "Both",
+      "disconnectedTables": ["AuditLog", "ExchangeRates"],
+      "calendarTablesCount": 0,
+      "promptHandlesNoMeasures": true,
+      "promptIncludesM2M": true,
+      "ambiguousMultiDateClarification": true,
+      "explicitDateRoleSupported": true,
+      "daxWithoutMeasuresValid": true
+    }
+  ]
+}

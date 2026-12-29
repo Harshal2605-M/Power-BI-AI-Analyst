@@ -1,0 +1,1635 @@
+{
+  "maxGeminiCalls": null,
+  "callsDispatched": 109,
+  "halted": false,
+  "haltedReason": null,
+  "calls": [
+    {
+      "callId": "GD001-1-1798392422878",
+      "caseId": "GD001",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v1",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9387,
+        "completionTokens": 115,
+        "totalTokens": 9502
+      },
+      "reservedAt": "2026-12-27T17:27:02.878Z",
+      "completedAt": "2026-12-27T17:27:04.759Z",
+      "error": null
+    },
+    {
+      "callId": "GD004-2-1798392425034",
+      "caseId": "GD004",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v1",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9359,
+        "completionTokens": 113,
+        "totalTokens": 9472
+      },
+      "reservedAt": "2026-12-27T17:27:05.034Z",
+      "completedAt": "2026-12-27T17:27:10.786Z",
+      "error": null
+    },
+    {
+      "callId": "GD006-3-1798392431261",
+      "caseId": "GD006",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v1",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9358,
+        "completionTokens": 149,
+        "totalTokens": 9507
+      },
+      "reservedAt": "2026-12-27T17:27:11.261Z",
+      "completedAt": "2026-12-27T17:27:15.004Z",
+      "error": null
+    },
+    {
+      "callId": "GD008-4-1798392435480",
+      "caseId": "GD008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v1",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9358,
+        "completionTokens": 112,
+        "totalTokens": 9470
+      },
+      "reservedAt": "2026-12-27T17:27:15.480Z",
+      "completedAt": "2026-12-27T17:27:16.713Z",
+      "error": null
+    },
+    {
+      "callId": "GD010-5-1798392437616",
+      "caseId": "GD010",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v1",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9386,
+        "completionTokens": 124,
+        "totalTokens": 9510
+      },
+      "reservedAt": "2026-12-27T17:27:17.616Z",
+      "completedAt": "2026-12-27T17:27:20.410Z",
+      "error": null
+    },
+    {
+      "callId": "GD008-6-1798394109242",
+      "caseId": "GD008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v2",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9524,
+        "completionTokens": 137,
+        "totalTokens": 9661
+      },
+      "reservedAt": "2026-12-27T17:55:09.242Z",
+      "completedAt": "2026-12-27T17:55:12.441Z",
+      "error": null
+    },
+    {
+      "callId": "GD010-7-1798394113383",
+      "caseId": "GD010",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v2",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9517,
+        "completionTokens": 135,
+        "totalTokens": 9652
+      },
+      "reservedAt": "2026-12-27T17:55:13.383Z",
+      "completedAt": "2026-12-27T17:55:14.879Z",
+      "error": null
+    },
+    {
+      "callId": "GD008-8-1798394678334",
+      "caseId": "GD008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v3",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9592,
+        "completionTokens": 139,
+        "totalTokens": 9731
+      },
+      "reservedAt": "2026-12-27T18:04:38.334Z",
+      "completedAt": "2026-12-27T18:04:43.326Z",
+      "error": null
+    },
+    {
+      "callId": "GD008-9-1798395280996",
+      "caseId": "GD008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9592,
+        "completionTokens": 137,
+        "totalTokens": 9729
+      },
+      "reservedAt": "2026-12-27T18:14:40.996Z",
+      "completedAt": "2026-12-27T18:14:46.575Z",
+      "error": null
+    },
+    {
+      "callId": "GD011-10-1798398384839",
+      "caseId": "GD011",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9591,
+        "completionTokens": 122,
+        "totalTokens": 9713
+      },
+      "reservedAt": "2026-12-27T19:06:24.839Z",
+      "completedAt": "2026-12-27T19:06:26.370Z",
+      "error": null
+    },
+    {
+      "callId": "GD016-11-1798398386891",
+      "caseId": "GD016",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9593,
+        "completionTokens": 139,
+        "totalTokens": 9732
+      },
+      "reservedAt": "2026-12-27T19:06:26.891Z",
+      "completedAt": "2026-12-27T19:06:28.317Z",
+      "error": null
+    },
+    {
+      "callId": "GD053-12-1798398389030",
+      "caseId": "GD053",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9597,
+        "completionTokens": 159,
+        "totalTokens": 9756
+      },
+      "reservedAt": "2026-12-27T19:06:29.030Z",
+      "completedAt": "2026-12-27T19:06:30.241Z",
+      "error": null
+    },
+    {
+      "callId": "GD062-13-1798398391142",
+      "caseId": "GD062",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9607,
+        "completionTokens": 235,
+        "totalTokens": 9842
+      },
+      "reservedAt": "2026-12-27T19:06:31.142Z",
+      "completedAt": "2026-12-27T19:06:34.745Z",
+      "error": null
+    },
+    {
+      "callId": "GD064-14-1798398395333",
+      "caseId": "GD064",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9596,
+        "completionTokens": 143,
+        "totalTokens": 9739
+      },
+      "reservedAt": "2026-12-27T19:06:35.333Z",
+      "completedAt": "2026-12-27T19:06:36.895Z",
+      "error": null
+    },
+    {
+      "callId": "P4_001-15-1798398737608",
+      "caseId": "P4_001",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9598,
+        "completionTokens": 112,
+        "totalTokens": 9710
+      },
+      "reservedAt": "2026-12-27T19:12:17.608Z",
+      "completedAt": "2026-12-27T19:12:19.243Z",
+      "error": null
+    },
+    {
+      "callId": "P4_002-16-1798398739754",
+      "caseId": "P4_002",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9598,
+        "completionTokens": 130,
+        "totalTokens": 9728
+      },
+      "reservedAt": "2026-12-27T19:12:19.754Z",
+      "completedAt": "2026-12-27T19:12:21.172Z",
+      "error": null
+    },
+    {
+      "callId": "P4_003-17-1798398741761",
+      "caseId": "P4_003",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9597,
+        "completionTokens": 117,
+        "totalTokens": 9714
+      },
+      "reservedAt": "2026-12-27T19:12:21.762Z",
+      "completedAt": "2026-12-27T19:12:22.808Z",
+      "error": null
+    },
+    {
+      "callId": "P4_004-18-1798398743948",
+      "caseId": "P4_004",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9588,
+        "completionTokens": 142,
+        "totalTokens": 9730
+      },
+      "reservedAt": "2026-12-27T19:12:23.948Z",
+      "completedAt": "2026-12-27T19:12:25.268Z",
+      "error": null
+    },
+    {
+      "callId": "P4_005-19-1798398745963",
+      "caseId": "P4_005",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9595,
+        "completionTokens": 162,
+        "totalTokens": 9757
+      },
+      "reservedAt": "2026-12-27T19:12:25.963Z",
+      "completedAt": "2026-12-27T19:12:27.521Z",
+      "error": null
+    },
+    {
+      "callId": "P4_006-20-1798398748099",
+      "caseId": "P4_006",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9600,
+        "completionTokens": 159,
+        "totalTokens": 9759
+      },
+      "reservedAt": "2026-12-27T19:12:28.099Z",
+      "completedAt": "2026-12-27T19:12:30.898Z",
+      "error": null
+    },
+    {
+      "callId": "P4_007-21-1798398752254",
+      "caseId": "P4_007",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9612,
+        "completionTokens": 162,
+        "totalTokens": 9774
+      },
+      "reservedAt": "2026-12-27T19:12:32.254Z",
+      "completedAt": "2026-12-27T19:12:33.692Z",
+      "error": null
+    },
+    {
+      "callId": "P4_008-22-1798399432770",
+      "caseId": "P4_008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9602,
+        "completionTokens": 207,
+        "totalTokens": 9809
+      },
+      "reservedAt": "2026-12-27T19:23:52.770Z",
+      "completedAt": "2026-12-27T19:23:55.062Z",
+      "error": null
+    },
+    {
+      "callId": "P4_009-23-1798399436960",
+      "caseId": "P4_009",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9601,
+        "completionTokens": 270,
+        "totalTokens": 9871
+      },
+      "reservedAt": "2026-12-27T19:23:56.960Z",
+      "completedAt": "2026-12-27T19:23:58.729Z",
+      "error": null
+    },
+    {
+      "callId": "P4_010-24-1798399438754",
+      "caseId": "P4_010",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v4",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9601,
+        "completionTokens": 200,
+        "totalTokens": 9801
+      },
+      "reservedAt": "2026-12-27T19:23:58.754Z",
+      "completedAt": "2026-12-27T19:24:01.188Z",
+      "error": null
+    },
+    {
+      "callId": "GD008-25-1798401114876",
+      "caseId": "GD008",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 10442,
+        "completionTokens": 132,
+        "totalTokens": 10574
+      },
+      "reservedAt": "2026-12-27T19:51:54.876Z",
+      "completedAt": "2026-12-27T19:51:56.691Z",
+      "error": null
+    },
+    {
+      "callId": "P4_009-26-1798401116725",
+      "caseId": "P4_009",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 10451,
+        "completionTokens": 265,
+        "totalTokens": 10716
+      },
+      "reservedAt": "2026-12-27T19:51:56.725Z",
+      "completedAt": "2026-12-27T19:51:58.583Z",
+      "error": null
+    },
+    {
+      "callId": "P4_010-27-1798401118608",
+      "caseId": "P4_010",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 10451,
+        "completionTokens": 226,
+        "totalTokens": 10677
+      },
+      "reservedAt": "2026-12-27T19:51:58.608Z",
+      "completedAt": "2026-12-27T19:51:59.958Z",
+      "error": null
+    },
+    {
+      "callId": "GD001-28-1798404210760",
+      "caseId": "GD001",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3759,
+        "completionTokens": 165,
+        "totalTokens": 3924
+      },
+      "reservedAt": "2026-12-27T20:43:30.760Z",
+      "completedAt": "2026-12-27T20:43:32.673Z",
+      "error": null
+    },
+    {
+      "callId": "GD001-29-1798404689789",
+      "caseId": "GD001",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3759,
+        "completionTokens": 173,
+        "totalTokens": 3932
+      },
+      "reservedAt": "2026-12-27T20:51:29.789Z",
+      "completedAt": "2026-12-27T20:51:34.479Z",
+      "error": null
+    },
+    {
+      "callId": "GD002-30-1798404694504",
+      "caseId": "GD002",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3759,
+        "completionTokens": 127,
+        "totalTokens": 3886
+      },
+      "reservedAt": "2026-12-27T20:51:34.504Z",
+      "completedAt": "2026-12-27T20:51:36.012Z",
+      "error": null
+    },
+    {
+      "callId": "GD003-31-1798404696038",
+      "caseId": "GD003",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3775,
+        "completionTokens": 117,
+        "totalTokens": 3892
+      },
+      "reservedAt": "2026-12-27T20:51:36.038Z",
+      "completedAt": "2026-12-27T20:51:37.746Z",
+      "error": null
+    },
+    {
+      "callId": "GD004-32-1798404697759",
+      "caseId": "GD004",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 118,
+        "totalTokens": 3882
+      },
+      "reservedAt": "2026-12-27T20:51:37.759Z",
+      "completedAt": "2026-12-27T20:51:39.898Z",
+      "error": null
+    },
+    {
+      "callId": "GD005-33-1798404699915",
+      "caseId": "GD005",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3768,
+        "completionTokens": 119,
+        "totalTokens": 3887
+      },
+      "reservedAt": "2026-12-27T20:51:39.915Z",
+      "completedAt": "2026-12-27T20:51:44.506Z",
+      "error": null
+    },
+    {
+      "callId": "GD006-34-1798404704526",
+      "caseId": "GD006",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 131,
+        "totalTokens": 3894
+      },
+      "reservedAt": "2026-12-27T20:51:44.526Z",
+      "completedAt": "2026-12-27T20:51:48.296Z",
+      "error": null
+    },
+    {
+      "callId": "GD007-35-1798404708314",
+      "caseId": "GD007",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 123,
+        "totalTokens": 3886
+      },
+      "reservedAt": "2026-12-27T20:51:48.314Z",
+      "completedAt": "2026-12-27T20:51:50.033Z",
+      "error": null
+    },
+    {
+      "callId": "GD009-36-1798404710047",
+      "caseId": "GD009",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3785,
+        "completionTokens": 193,
+        "totalTokens": 3978
+      },
+      "reservedAt": "2026-12-27T20:51:50.047Z",
+      "completedAt": "2026-12-27T20:51:51.162Z",
+      "error": null
+    },
+    {
+      "callId": "GD010-37-1798404711174",
+      "caseId": "GD010",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3756,
+        "completionTokens": 138,
+        "totalTokens": 3894
+      },
+      "reservedAt": "2026-12-27T20:51:51.174Z",
+      "completedAt": "2026-12-27T20:51:54.132Z",
+      "error": null
+    },
+    {
+      "callId": "GD011-38-1798404714148",
+      "caseId": "GD011",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 126,
+        "totalTokens": 3888
+      },
+      "reservedAt": "2026-12-27T20:51:54.148Z",
+      "completedAt": "2026-12-27T20:52:03.655Z",
+      "error": null
+    },
+    {
+      "callId": "GD012-39-1798404723674",
+      "caseId": "GD012",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 129,
+        "totalTokens": 3891
+      },
+      "reservedAt": "2026-12-27T20:52:03.674Z",
+      "completedAt": "2026-12-27T20:52:07.616Z",
+      "error": null
+    },
+    {
+      "callId": "GD013-40-1798404727631",
+      "caseId": "GD013",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3766,
+        "completionTokens": 160,
+        "totalTokens": 3926
+      },
+      "reservedAt": "2026-12-27T20:52:07.631Z",
+      "completedAt": "2026-12-27T20:52:14.609Z",
+      "error": null
+    },
+    {
+      "callId": "GD014-41-1798404749801",
+      "caseId": "GD014",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 135,
+        "totalTokens": 3898
+      },
+      "reservedAt": "2026-12-27T20:52:29.801Z",
+      "completedAt": "2026-12-27T20:52:34.440Z",
+      "error": null
+    },
+    {
+      "callId": "GD015-42-1798404754519",
+      "caseId": "GD015",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 131,
+        "totalTokens": 3895
+      },
+      "reservedAt": "2026-12-27T20:52:34.519Z",
+      "completedAt": "2026-12-27T20:52:37.891Z",
+      "error": null
+    },
+    {
+      "callId": "GD016-43-1798404757908",
+      "caseId": "GD016",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 144,
+        "totalTokens": 3908
+      },
+      "reservedAt": "2026-12-27T20:52:37.908Z",
+      "completedAt": "2026-12-27T20:52:39.355Z",
+      "error": null
+    },
+    {
+      "callId": "GD017-44-1798404759368",
+      "caseId": "GD017",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 144,
+        "totalTokens": 3906
+      },
+      "reservedAt": "2026-12-27T20:52:39.368Z",
+      "completedAt": "2026-12-27T20:52:44.000Z",
+      "error": null
+    },
+    {
+      "callId": "GD018-45-1798404764016",
+      "caseId": "GD018",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 156,
+        "totalTokens": 3918
+      },
+      "reservedAt": "2026-12-27T20:52:44.016Z",
+      "completedAt": "2026-12-27T20:52:49.338Z",
+      "error": null
+    },
+    {
+      "callId": "GD019-46-1798404769351",
+      "caseId": "GD019",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3766,
+        "completionTokens": 169,
+        "totalTokens": 3935
+      },
+      "reservedAt": "2026-12-27T20:52:49.351Z",
+      "completedAt": "2026-12-27T20:52:50.771Z",
+      "error": null
+    },
+    {
+      "callId": "GD020-47-1798404770784",
+      "caseId": "GD020",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 150,
+        "totalTokens": 3912
+      },
+      "reservedAt": "2026-12-27T20:52:50.784Z",
+      "completedAt": "2026-12-27T20:52:53.525Z",
+      "error": null
+    },
+    {
+      "callId": "GD021-48-1798405576894",
+      "caseId": "GD021",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 168,
+        "totalTokens": 3931
+      },
+      "reservedAt": "2026-12-27T21:06:16.894Z",
+      "completedAt": "2026-12-27T21:06:19.274Z",
+      "error": null
+    },
+    {
+      "callId": "GD022-49-1798405579301",
+      "caseId": "GD022",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3765,
+        "completionTokens": 198,
+        "totalTokens": 3963
+      },
+      "reservedAt": "2026-12-27T21:06:19.301Z",
+      "completedAt": "2026-12-27T21:06:21.980Z",
+      "error": null
+    },
+    {
+      "callId": "GD023-50-1798405581998",
+      "caseId": "GD023",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 147,
+        "totalTokens": 3910
+      },
+      "reservedAt": "2026-12-27T21:06:21.998Z",
+      "completedAt": "2026-12-27T21:06:23.516Z",
+      "error": null
+    },
+    {
+      "callId": "GD024-51-1798405583531",
+      "caseId": "GD024",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3770,
+        "completionTokens": 151,
+        "totalTokens": 3921
+      },
+      "reservedAt": "2026-12-27T21:06:23.531Z",
+      "completedAt": "2026-12-27T21:06:25.974Z",
+      "error": null
+    },
+    {
+      "callId": "GD025-52-1798405585990",
+      "caseId": "GD025",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 148,
+        "totalTokens": 3911
+      },
+      "reservedAt": "2026-12-27T21:06:25.990Z",
+      "completedAt": "2026-12-27T21:06:29.149Z",
+      "error": null
+    },
+    {
+      "callId": "GD026-53-1798405589171",
+      "caseId": "GD026",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 119,
+        "totalTokens": 3883
+      },
+      "reservedAt": "2026-12-27T21:06:29.171Z",
+      "completedAt": "2026-12-27T21:06:30.378Z",
+      "error": null
+    },
+    {
+      "callId": "GD027-54-1798405590401",
+      "caseId": "GD027",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 153,
+        "totalTokens": 3917
+      },
+      "reservedAt": "2026-12-27T21:06:30.401Z",
+      "completedAt": "2026-12-27T21:06:33.657Z",
+      "error": null
+    },
+    {
+      "callId": "GD028-55-1798405593676",
+      "caseId": "GD028",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3766,
+        "completionTokens": 145,
+        "totalTokens": 3911
+      },
+      "reservedAt": "2026-12-27T21:06:33.676Z",
+      "completedAt": "2026-12-27T21:06:34.684Z",
+      "error": null
+    },
+    {
+      "callId": "GD029-56-1798405594703",
+      "caseId": "GD029",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3757,
+        "completionTokens": 134,
+        "totalTokens": 3891
+      },
+      "reservedAt": "2026-12-27T21:06:34.703Z",
+      "completedAt": "2026-12-27T21:06:36.115Z",
+      "error": null
+    },
+    {
+      "callId": "GD030-57-1798405596128",
+      "caseId": "GD030",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3767,
+        "completionTokens": 152,
+        "totalTokens": 3919
+      },
+      "reservedAt": "2026-12-27T21:06:36.128Z",
+      "completedAt": "2026-12-27T21:06:37.548Z",
+      "error": null
+    },
+    {
+      "callId": "GD031-58-1798405597564",
+      "caseId": "GD031",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 120,
+        "totalTokens": 3884
+      },
+      "reservedAt": "2026-12-27T21:06:37.564Z",
+      "completedAt": "2026-12-27T21:06:38.848Z",
+      "error": null
+    },
+    {
+      "callId": "GD032-59-1798405598864",
+      "caseId": "GD032",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 127,
+        "totalTokens": 3891
+      },
+      "reservedAt": "2026-12-27T21:06:38.864Z",
+      "completedAt": "2026-12-27T21:06:40.267Z",
+      "error": null
+    },
+    {
+      "callId": "GD033-60-1798405636899",
+      "caseId": "GD033",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 161,
+        "totalTokens": 3925
+      },
+      "reservedAt": "2026-12-27T21:07:16.899Z",
+      "completedAt": "2026-12-27T21:07:18.814Z",
+      "error": null
+    },
+    {
+      "callId": "GD034-61-1798405639305",
+      "caseId": "GD034",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 163,
+        "totalTokens": 3925
+      },
+      "reservedAt": "2026-12-27T21:07:19.305Z",
+      "completedAt": "2026-12-27T21:07:20.759Z",
+      "error": null
+    },
+    {
+      "callId": "GD035-62-1798405642015",
+      "caseId": "GD035",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 3760,
+        "completionTokens": 136,
+        "totalTokens": 3896
+      },
+      "reservedAt": "2026-12-27T21:07:22.015Z",
+      "completedAt": "2026-12-27T21:07:23.829Z",
+      "error": null
+    },
+    {
+      "callId": "GD046-63-1798477789057",
+      "caseId": "GD046",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 121,
+        "totalTokens": 9370
+      },
+      "reservedAt": "2026-12-28T17:09:49.057Z",
+      "completedAt": "2026-12-28T17:09:52.801Z",
+      "error": null
+    },
+    {
+      "callId": "GD047-64-1798477792828",
+      "caseId": "GD047",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9269,
+        "completionTokens": 149,
+        "totalTokens": 9418
+      },
+      "reservedAt": "2026-12-28T17:09:52.828Z",
+      "completedAt": "2026-12-28T17:09:54.530Z",
+      "error": null
+    },
+    {
+      "callId": "GD048-65-1798477794546",
+      "caseId": "GD048",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 135,
+        "totalTokens": 9383
+      },
+      "reservedAt": "2026-12-28T17:09:54.546Z",
+      "completedAt": "2026-12-28T17:09:55.815Z",
+      "error": null
+    },
+    {
+      "callId": "GD049-66-1798477795830",
+      "caseId": "GD049",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 131,
+        "totalTokens": 9381
+      },
+      "reservedAt": "2026-12-28T17:09:55.830Z",
+      "completedAt": "2026-12-28T17:09:58.050Z",
+      "error": null
+    },
+    {
+      "callId": "GD050-67-1798477798072",
+      "caseId": "GD050",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 196,
+        "totalTokens": 9454
+      },
+      "reservedAt": "2026-12-28T17:09:58.072Z",
+      "completedAt": "2026-12-28T17:10:01.495Z",
+      "error": null
+    },
+    {
+      "callId": "GD051-68-1798477801512",
+      "caseId": "GD051",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 139,
+        "totalTokens": 9390
+      },
+      "reservedAt": "2026-12-28T17:10:01.512Z",
+      "completedAt": "2026-12-28T17:10:08.450Z",
+      "error": null
+    },
+    {
+      "callId": "GD052-69-1798477808465",
+      "caseId": "GD052",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 169,
+        "totalTokens": 9418
+      },
+      "reservedAt": "2026-12-28T17:10:08.465Z",
+      "completedAt": "2026-12-28T17:10:18.551Z",
+      "error": null
+    },
+    {
+      "callId": "GD053-70-1798477818568",
+      "caseId": "GD053",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 160,
+        "totalTokens": 9411
+      },
+      "reservedAt": "2026-12-28T17:10:18.568Z",
+      "completedAt": "2026-12-28T17:10:22.578Z",
+      "error": null
+    },
+    {
+      "callId": "GD054-71-1798477822593",
+      "caseId": "GD054",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 156,
+        "totalTokens": 9405
+      },
+      "reservedAt": "2026-12-28T17:10:22.593Z",
+      "completedAt": "2026-12-28T17:10:24.738Z",
+      "error": null
+    },
+    {
+      "callId": "GD055-72-1798477824754",
+      "caseId": "GD055",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 165,
+        "totalTokens": 9416
+      },
+      "reservedAt": "2026-12-28T17:10:24.754Z",
+      "completedAt": "2026-12-28T17:10:26.710Z",
+      "error": null
+    },
+    {
+      "callId": "GD056-73-1798477826724",
+      "caseId": "GD056",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 149,
+        "totalTokens": 9400
+      },
+      "reservedAt": "2026-12-28T17:10:26.724Z",
+      "completedAt": "2026-12-28T17:10:35.902Z",
+      "error": null
+    },
+    {
+      "callId": "GD057-74-1798477835916",
+      "caseId": "GD057",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "quota_exhausted",
+      "tokenUsage": "unknown",
+      "reservedAt": "2026-12-28T17:10:35.916Z",
+      "completedAt": "2026-12-28T17:10:38.481Z",
+      "error": "429 status code (no body)"
+    },
+    {
+      "callId": "GD057-75-1798479500795",
+      "caseId": "GD057",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 165,
+        "totalTokens": 9415
+      },
+      "reservedAt": "2026-12-28T17:38:20.795Z",
+      "completedAt": "2026-12-28T17:38:26.906Z",
+      "error": null
+    },
+    {
+      "callId": "GD058-76-1798479745610",
+      "caseId": "GD058",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 170,
+        "totalTokens": 9422
+      },
+      "reservedAt": "2026-12-28T17:42:25.610Z",
+      "completedAt": "2026-12-28T17:42:29.906Z",
+      "error": null
+    },
+    {
+      "callId": "GD059-77-1798479755635",
+      "caseId": "GD059",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 154,
+        "totalTokens": 9403
+      },
+      "reservedAt": "2026-12-28T17:42:35.635Z",
+      "completedAt": "2026-12-28T17:42:40.535Z",
+      "error": null
+    },
+    {
+      "callId": "GD060-78-1798479765655",
+      "caseId": "GD060",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 162,
+        "totalTokens": 9412
+      },
+      "reservedAt": "2026-12-28T17:42:45.656Z",
+      "completedAt": "2026-12-28T17:42:52.723Z",
+      "error": null
+    },
+    {
+      "callId": "GD061-79-1798479775669",
+      "caseId": "GD061",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9256,
+        "completionTokens": 166,
+        "totalTokens": 9422
+      },
+      "reservedAt": "2026-12-28T17:42:55.669Z",
+      "completedAt": "2026-12-28T17:42:59.482Z",
+      "error": null
+    },
+    {
+      "callId": "GD062-80-1798479789505",
+      "caseId": "GD062",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 241,
+        "totalTokens": 9496
+      },
+      "reservedAt": "2026-12-28T17:43:09.505Z",
+      "completedAt": "2026-12-28T17:43:11.632Z",
+      "error": null
+    },
+    {
+      "callId": "GD063-81-1798479799528",
+      "caseId": "GD063",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9270,
+        "completionTokens": 246,
+        "totalTokens": 9516
+      },
+      "reservedAt": "2026-12-28T17:43:19.528Z",
+      "completedAt": "2026-12-28T17:43:21.806Z",
+      "error": null
+    },
+    {
+      "callId": "GD064-82-1798479809548",
+      "caseId": "GD064",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 144,
+        "totalTokens": 9394
+      },
+      "reservedAt": "2026-12-28T17:43:29.549Z",
+      "completedAt": "2026-12-28T17:43:31.430Z",
+      "error": null
+    },
+    {
+      "callId": "GD065-83-1798479819566",
+      "caseId": "GD065",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 196,
+        "totalTokens": 9459
+      },
+      "reservedAt": "2026-12-28T17:43:39.566Z",
+      "completedAt": "2026-12-28T17:43:50.177Z",
+      "error": null
+    },
+    {
+      "callId": "GD066-84-1798480143985",
+      "caseId": "GD066",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9265,
+        "completionTokens": 220,
+        "totalTokens": 9485
+      },
+      "reservedAt": "2026-12-28T17:49:03.985Z",
+      "completedAt": "2026-12-28T17:49:11.615Z",
+      "error": null
+    },
+    {
+      "callId": "GD067-85-1798480154013",
+      "caseId": "GD067",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 149,
+        "totalTokens": 9399
+      },
+      "reservedAt": "2026-12-28T17:49:14.013Z",
+      "completedAt": "2026-12-28T17:49:18.947Z",
+      "error": null
+    },
+    {
+      "callId": "GD068-86-1798480164024",
+      "caseId": "GD068",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 182,
+        "totalTokens": 9440
+      },
+      "reservedAt": "2026-12-28T17:49:24.024Z",
+      "completedAt": "2026-12-28T17:49:35.775Z",
+      "error": null
+    },
+    {
+      "callId": "GD069-87-1798480175795",
+      "caseId": "GD069",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 155,
+        "totalTokens": 9406
+      },
+      "reservedAt": "2026-12-28T17:49:35.795Z",
+      "completedAt": "2026-12-28T17:49:37.414Z",
+      "error": null
+    },
+    {
+      "callId": "GD070-88-1798480185817",
+      "caseId": "GD070",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9253,
+        "completionTokens": 160,
+        "totalTokens": 9413
+      },
+      "reservedAt": "2026-12-28T17:49:45.817Z",
+      "completedAt": "2026-12-28T17:49:52.465Z",
+      "error": null
+    },
+    {
+      "callId": "GD071-89-1798480202492",
+      "caseId": "GD071",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 171,
+        "totalTokens": 9422
+      },
+      "reservedAt": "2026-12-28T17:50:02.492Z",
+      "completedAt": "2026-12-28T17:50:11.002Z",
+      "error": null
+    },
+    {
+      "callId": "GD072-90-1798480212514",
+      "caseId": "GD072",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 161,
+        "totalTokens": 9409
+      },
+      "reservedAt": "2026-12-28T17:50:12.514Z",
+      "completedAt": "2026-12-28T17:50:15.504Z",
+      "error": null
+    },
+    {
+      "callId": "GD073-91-1798480222534",
+      "caseId": "GD073",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 183,
+        "totalTokens": 9435
+      },
+      "reservedAt": "2026-12-28T17:50:22.534Z",
+      "completedAt": "2026-12-28T17:50:30.371Z",
+      "error": null
+    },
+    {
+      "callId": "GD074-92-1798480232555",
+      "caseId": "GD074",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9254,
+        "completionTokens": 205,
+        "totalTokens": 9459
+      },
+      "reservedAt": "2026-12-28T17:50:32.555Z",
+      "completedAt": "2026-12-28T17:50:35.781Z",
+      "error": null
+    },
+    {
+      "callId": "GD075-93-1798480242570",
+      "caseId": "GD075",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9247,
+        "completionTokens": 180,
+        "totalTokens": 9427
+      },
+      "reservedAt": "2026-12-28T17:50:42.570Z",
+      "completedAt": "2026-12-28T17:50:44.690Z",
+      "error": null
+    },
+    {
+      "callId": "GD076-94-1798480254724",
+      "caseId": "GD076",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 185,
+        "totalTokens": 9440
+      },
+      "reservedAt": "2026-12-28T17:50:54.724Z",
+      "completedAt": "2026-12-28T17:50:58.717Z",
+      "error": null
+    },
+    {
+      "callId": "GD077-95-1798480264744",
+      "caseId": "GD077",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "error",
+      "tokenUsage": "unknown",
+      "reservedAt": "2026-12-28T17:51:04.744Z",
+      "completedAt": "2026-12-28T17:51:11.213Z",
+      "error": "503 status code (no body)"
+    },
+    {
+      "callId": "GD078-96-1798480274760",
+      "caseId": "GD078",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9253,
+        "completionTokens": 225,
+        "totalTokens": 9478
+      },
+      "reservedAt": "2026-12-28T17:51:14.760Z",
+      "completedAt": "2026-12-28T17:51:16.536Z",
+      "error": null
+    },
+    {
+      "callId": "GD079-97-1798480284785",
+      "caseId": "GD079",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9246,
+        "completionTokens": 189,
+        "totalTokens": 9435
+      },
+      "reservedAt": "2026-12-28T17:51:24.785Z",
+      "completedAt": "2026-12-28T17:51:26.879Z",
+      "error": null
+    },
+    {
+      "callId": "GD080-98-1798480294797",
+      "caseId": "GD080",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 242,
+        "totalTokens": 9497
+      },
+      "reservedAt": "2026-12-28T17:51:34.797Z",
+      "completedAt": "2026-12-28T17:51:38.288Z",
+      "error": null
+    },
+    {
+      "callId": "GD081-99-1798480308317",
+      "caseId": "GD081",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 138,
+        "totalTokens": 9390
+      },
+      "reservedAt": "2026-12-28T17:51:48.317Z",
+      "completedAt": "2026-12-28T17:51:49.920Z",
+      "error": null
+    },
+    {
+      "callId": "GD082-100-1798480318337",
+      "caseId": "GD082",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 207,
+        "totalTokens": 9470
+      },
+      "reservedAt": "2026-12-28T17:51:58.337Z",
+      "completedAt": "2026-12-28T17:52:05.074Z",
+      "error": null
+    },
+    {
+      "callId": "GD083-101-1798480328354",
+      "caseId": "GD083",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 213,
+        "totalTokens": 9476
+      },
+      "reservedAt": "2026-12-28T17:52:08.354Z",
+      "completedAt": "2026-12-28T17:52:18.284Z",
+      "error": null
+    },
+    {
+      "callId": "GD091-102-1798480338376",
+      "caseId": "GD091",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9244,
+        "completionTokens": 106,
+        "totalTokens": 9350
+      },
+      "reservedAt": "2026-12-28T17:52:18.376Z",
+      "completedAt": "2026-12-28T17:52:20.026Z",
+      "error": null
+    },
+    {
+      "callId": "GD092-103-1798480348401",
+      "caseId": "GD092",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 178,
+        "totalTokens": 9436
+      },
+      "reservedAt": "2026-12-28T17:52:28.401Z",
+      "completedAt": "2026-12-28T17:52:37.434Z",
+      "error": null
+    },
+    {
+      "callId": "GD084-104-1798481396706",
+      "caseId": "GD084",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 165,
+        "totalTokens": 9415
+      },
+      "reservedAt": "2026-12-28T18:09:56.706Z",
+      "completedAt": "2026-12-28T18:10:01.336Z",
+      "error": null
+    },
+    {
+      "callId": "GD088-105-1798481406732",
+      "caseId": "GD088",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9249,
+        "completionTokens": 166,
+        "totalTokens": 9415
+      },
+      "reservedAt": "2026-12-28T18:10:06.732Z",
+      "completedAt": "2026-12-28T18:10:13.810Z",
+      "error": null
+    },
+    {
+      "callId": "GD090-106-1798481416752",
+      "caseId": "GD090",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9267,
+        "completionTokens": 144,
+        "totalTokens": 9411
+      },
+      "reservedAt": "2026-12-28T18:10:16.752Z",
+      "completedAt": "2026-12-28T18:10:30.298Z",
+      "error": null
+    },
+    {
+      "callId": "GD093-107-1798481440330",
+      "caseId": "GD093",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 137,
+        "totalTokens": 9387
+      },
+      "reservedAt": "2026-12-28T18:10:40.330Z",
+      "completedAt": "2026-12-28T18:10:42.585Z",
+      "error": null
+    },
+    {
+      "callId": "GD094-108-1798481450352",
+      "caseId": "GD094",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 197,
+        "totalTokens": 9445
+      },
+      "reservedAt": "2026-12-28T18:10:50.352Z",
+      "completedAt": "2026-12-28T18:10:52.115Z",
+      "error": null
+    },
+    {
+      "callId": "GD095-109-1798481460366",
+      "caseId": "GD095",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "v5",
+      "status": "success",
+      "tokenUsage": {
+        "promptTokens": 9244,
+        "completionTokens": 131,
+        "totalTokens": 9375
+      },
+      "reservedAt": "2026-12-28T18:11:00.366Z",
+      "completedAt": "2026-12-28T18:11:05.935Z",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "remediationMetadata": {
+    "casesAddressed": ["GD075", "GD079", "GD080"],
+    "casePreservedUnchanged": ["GD076"],
+    "changedFiles": [
+      "schemaGrounding.cjs",
+      "evaluation/phase4/validator_remediation.test.cjs"
+    ],
+    "geminiCallsMade": 0,
+    "liveMcpCallsMade": 0,
+    "phase4Budget": {
+      "callsDispatched": 27,
+      "maxGeminiCalls": 30
+    }
+  },
+  "offlinePreflightRecheck": {
+    "daxBearingTotal": 78,
+    "daxObjectValidCount": 78,
+    "daxGateAllowedCount": 77,
+    "flaggedCases": ["GD076"]
+  },
+  "suiteResults": [
+    { "suite": "evaluation/phase4/validator_remediation.test.cjs", "passed": 10, "total": 10, "status": "PASS" },
+    { "suite": "evaluation/generalization/generalization_part1.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/generalization/generalization_part2.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/generalization/generalization_part3.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/generalization/generalization_part4.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase1/phase1_validation.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase1/phase1_1_grounding.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase2/phase2_validation.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase3/phase3_measure_discovery.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase3/phase3_relationship_discovery.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase3/phase3_date_discovery.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase3/phase3_integrated_discovery.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase3/phase3_schema_cache_refresh.test.cjs", "status": "PASS" },
+    { "suite": "evaluation/phase4/phase4_runner.test.cjs", "status": "PASS" }
+  ],
+  "buildAndLint": {
+    "nodeSyntaxCheck": "PASS",
+    "npmBuild": "PASS (exit 0, 2.30s)",
+    "npmLint": "Pre-existing 44 problems (41 errors, 3 warnings) in src/; 0 new issues introduced"
+  }
+}

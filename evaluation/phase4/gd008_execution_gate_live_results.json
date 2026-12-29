@@ -1,0 +1,122 @@
+{
+  "caseId": "GD008",
+  "phase4Category": "basic_dax_and_aggregation",
+  "timestamp": "2026-12-27T18:14:46.599Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v4",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 8,
+    "after": 9,
+    "dispatchedInRun": 1,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false
+  },
+  "cacheHitBefore": false,
+  "fromCache": false,
+  "tokenUsage": {
+    "promptTokens": 9592,
+    "completionTokens": 137,
+    "totalTokens": 9729
+  },
+  "question": "What is the total downtime in minutes?",
+  "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+  "objectValidity": {
+    "valid": true,
+    "status": "supported"
+  },
+  "intentToSchemaGrounding": {
+    "valid": false,
+    "status": "invalid",
+    "uncertain": false,
+    "issues": [
+      {
+        "type": "inherited_unrequested_measure_filter",
+        "column": "service",
+        "filterValue": "Storage",
+        "inheritedFromMeasure": "Total Storage TB",
+        "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      }
+    ]
+  },
+  "executionGateDecision": {
+    "allowed": false,
+    "blockStatus": "blocked_intent_grounding",
+    "failureCategory": "intent_grounding_failure",
+    "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+  },
+  "executionBlocked": true,
+  "mcpExecutionCount": 0,
+  "executionStatus": "BLOCKED_BY_GATE",
+  "actualRows": null,
+  "expectedResult": {
+    "TotalDowntime": 10975
+  },
+  "semanticMatch": false,
+  "outcomeType": "OUTCOME_B_SAFELY_BLOCKED",
+  "outcome": "FAIL",
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0
+    },
+    "executionSuccess": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0
+    },
+    "semanticResultAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "failureBreakdown": {
+      "generation_failure": 0,
+      "object_validation_failure": 0,
+      "intent_grounding_failure": 1,
+      "execution_blocked_by_validation": 1,
+      "execution_failure": 0,
+      "semantic_mismatch": 0
+    }
+  }
+}

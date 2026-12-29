@@ -1,0 +1,263 @@
+{
+  "timestampUtc": "2026-12-29T10:55:12.091Z",
+  "targetCount": 23,
+  "selectedCount": 23,
+  "previouslyExecutedCount": 40,
+  "selectedIds": [
+    "GD050",
+    "GD051",
+    "GD053",
+    "GD054",
+    "GD055",
+    "GD056",
+    "GD058",
+    "GD059",
+    "GD060",
+    "GD062",
+    "GD063",
+    "GD066",
+    "GD068",
+    "GD069",
+    "GD070",
+    "GD071",
+    "GD073",
+    "GD074",
+    "GD075",
+    "GD082",
+    "GD083",
+    "GD093",
+    "GD094"
+  ],
+  "cases": [
+    {
+      "id": "GD050",
+      "goldenDatasetOrder": 50,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD051",
+      "goldenDatasetOrder": 51,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD053",
+      "goldenDatasetOrder": 53,
+      "category": "multi_dimensional_grouping",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD054",
+      "goldenDatasetOrder": 54,
+      "category": "multi_dimensional_grouping",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD055",
+      "goldenDatasetOrder": 55,
+      "category": "multi_dimensional_grouping",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD056",
+      "goldenDatasetOrder": 56,
+      "category": "multi_dimensional_grouping",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD058",
+      "goldenDatasetOrder": 58,
+      "category": "multi_dimensional_grouping",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD059",
+      "goldenDatasetOrder": 59,
+      "category": "complex_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD060",
+      "goldenDatasetOrder": 60,
+      "category": "complex_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD062",
+      "goldenDatasetOrder": 62,
+      "category": "complex_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD063",
+      "goldenDatasetOrder": 63,
+      "category": "complex_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD066",
+      "goldenDatasetOrder": 66,
+      "category": "complex_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD068",
+      "goldenDatasetOrder": 68,
+      "category": "sorting_ranking_topn",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD069",
+      "goldenDatasetOrder": 69,
+      "category": "sorting_ranking_topn",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD070",
+      "goldenDatasetOrder": 70,
+      "category": "sorting_ranking_topn",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD071",
+      "goldenDatasetOrder": 71,
+      "category": "sorting_ranking_topn",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD073",
+      "goldenDatasetOrder": 73,
+      "category": "date_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD074",
+      "goldenDatasetOrder": 74,
+      "category": "date_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD075",
+      "goldenDatasetOrder": 75,
+      "category": "date_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD082",
+      "goldenDatasetOrder": 82,
+      "category": "boundary_empty_result",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD083",
+      "goldenDatasetOrder": 83,
+      "category": "boundary_empty_result",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD093",
+      "goldenDatasetOrder": 93,
+      "category": "language_robustness",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD094",
+      "goldenDatasetOrder": 94,
+      "category": "language_robustness",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "comparatorSupport": "supported",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    }
+  ]
+}

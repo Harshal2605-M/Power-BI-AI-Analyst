@@ -1,0 +1,158 @@
+{
+  "stage": "Phase 4 - Stage 1 Remediation Live Regression (GD008 & GD010)",
+  "timestamp": "2026-12-27T17:55:15.449Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v2",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 5,
+    "after": 7,
+    "dispatchedInRun": 2,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false
+  },
+  "cachePrecheck": [
+    {
+      "id": "GD008",
+      "cached": false
+    },
+    {
+      "id": "GD010",
+      "cached": false
+    }
+  ],
+  "cacheHits": 0,
+  "http429Occurred": false,
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1
+    },
+    "executionSuccess": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1
+    },
+    "semanticResultAccuracy": {
+      "numerator": 1,
+      "denominator": 2,
+      "rate": 0.5
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    }
+  },
+  "cases": [
+    {
+      "id": "GD008",
+      "phase4Category": "basic_dax_and_aggregation",
+      "question": "What is the total downtime in minutes?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9524,
+        "completionTokens": 137,
+        "totalTokens": 9661
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "issues": []
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Downtime Minutes": 5505
+        }
+      ],
+      "expectedResult": {
+        "TotalDowntime": 10975
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Could not match TotalDowntime=10975 in {\"Total Downtime Minutes\":5505}",
+      "failureDiagnosis": "Could not match TotalDowntime=10975 in {\"Total Downtime Minutes\":5505}"
+    },
+    {
+      "id": "GD010",
+      "phase4Category": "date_intelligence",
+      "question": "What date range does this dataset cover?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9517,
+        "completionTokens": 135,
+        "totalTokens": 9652
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Start Date\", MIN(Gold_final[date]),\n    \"End Date\", MAX(Gold_final[date])\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "issues": []
+      },
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Start Date": "2020-01-01T00:00:00",
+          "End Date": "2024-12-31T00:00:00"
+        }
+      ],
+      "expectedResult": {
+        "FirstDate": "2020-01-01",
+        "LastDate": "2024-12-31"
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All expected values matched (alias-tolerant)",
+      "failureDiagnosis": null
+    }
+  ]
+}

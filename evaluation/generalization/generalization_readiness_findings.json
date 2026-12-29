@@ -1,0 +1,98 @@
+{
+  "auditMetadata": {
+    "auditType": "Generalization Readiness Audit",
+    "dateUtc": "2026-12-27T20:26:00Z",
+    "readOnly": true,
+    "geminiCallsMade": 0,
+    "liveMcpCallsMade": 0,
+    "stage5Executed": false,
+    "phase4Budget": {
+      "callsDispatched": 27,
+      "maxGeminiCalls": 30,
+      "halted": false
+    }
+  },
+  "overallVerdict": "READY WITH LIMITATIONS",
+  "findings": [
+    {
+      "findingId": "GR-001",
+      "fileAndFunction": "schemaPrompt.cjs — buildSystemPrompt(), buildDynamicPromptExamples(); server.cjs; src/App.tsx",
+      "evidence": "Select-String across schemaPrompt.cjs, schemaGrounding.cjs, measureDiscovery.cjs, relationshipDiscovery.cjs, dateIntelligence.cjs, schemaValueDiscovery.cjs, server.cjs, and src/ returned 0 occurrences of Gold_final, Storage_Gold, Compute_Gold, usage_units, demand_actual, peak_usage_units, East US, West Europe, Central India, Compute, Storage, or demandforecastingazure. (Only schemaPrompt.cjs:211 matched the English verb 'compute'.) Fabricated Fabric customSchema and defaultFabricTables were removed from src/App.tsx.",
+      "status": "PASS",
+      "explanation": "Production code contains no Azure Demand Forecasting identifiers or fabricated fallback schemas.",
+      "recommendedNextAction": "None required for production hardcoding removal."
+    },
+    {
+      "findingId": "GR-002",
+      "fileAndFunction": "measureDiscovery.cjs — discoverMeasuresFromModel(); relationshipDiscovery.cjs — discoverRelationshipsFromModel(); server.cjs — fetchFullSchema(); schemaPrompt.cjs — buildSystemPrompt()",
+      "evidence": "Measures are discovered dynamically via measure_operations(List) without tableName + INFO.MEASURES() + INFO.TABLES(). Relationships (1:M, M:1, M:M, 1:1, active/inactive, Single/Both) and disconnectedUserTables are computed dynamically. Prompts inject discovered tables, measures (with Scope Notes), relationships, date intelligence, and dynamic examples.",
+      "status": "PASS",
+      "explanation": "Dynamic schema discovery and prompt construction adapt to arbitrary models without assuming evaluation-fixture structure.",
+      "recommendedNextAction": "None required; verify against live Power BI Desktop when authorized."
+    },
+    {
+      "findingId": "GR-003",
+      "fileAndFunction": "dateIntelligence.cjs — hasCalendarAttributeColumns(), classifyDateRole(), assessDateIntelligenceReadiness()",
+      "evidence": "Compound calendar names (FiscalCalendar, AccountingCalendar, ReportingCalendar) are classified via DataCategory='Time', One-side relationships, or naming + calendar-attribute/column-count evidence while guarding against fact/event/sub-daily tables. Multiple connected calendars prefer the calendar matching question tokens.",
+      "status": "PASS",
+      "explanation": "GEN-003 compound calendar detection works for both connected and disconnected calendars.",
+      "recommendedNextAction": "None required."
+    },
+    {
+      "findingId": "GR-004",
+      "fileAndFunction": "dateIntelligence.cjs — isExplicitDateRoleMention(), assessDateIntelligenceReadiness()",
+      "evidence": "isExplicitDateRoleMention() requires exact column name, spaced identifier, or stem + date/time context. isTimeIntelQuestion includes monthly/quarterly/yearly/weekly. Verified in generalization_part2.test.cjs: 'Show monthly order amount' -> requires_clarification; 'Show orders by order date' -> OrderDate; 'invoice date' -> InvoiceDate; 'delivery date' -> DeliveryDate.",
+      "status": "PASS",
+      "explanation": "GEN-004 cleanly separates business subject nouns from explicit date-role selection.",
+      "recommendedNextAction": "None required."
+    },
+    {
+      "findingId": "GR-005",
+      "fileAndFunction": "schemaGrounding.cjs — DOMAIN_BUSINESS_CONCEPTS, buildSchemaIndex(), detectUnsupportedConcepts(), classifyConceptGrounding()",
+      "evidence": "DOMAIN_BUSINESS_CONCEPTS (lines 17-43) is a fixed 25-item English list. Concepts inside it (or schema.domainConcepts) are checked against index.allTokens (tables, columns, descriptions, measure names/descriptions) and synonyms. However: (1) unfamiliar concepts outside the 25-item list (e.g., 'hospital readmission', 'SLA breach') are not deterministically pre-checked against model metadata and fall through to Gemini + validateDaxAgainstSchema; (2) buildSchemaIndex() does not index measure formulas (m.expression) into allTokens; (3) classifyConceptGrounding() is exported and tested but not yet wired into executeGroundedAsk() or /api/ask.",
+      "status": "PARTIAL",
+      "explanation": "Expanded hardcoded vocabulary plus schema.domainConcepts is not full dynamic concept grounding for arbitrary unseen metrics, even though concepts inside the list are dynamically matched against discovered schema tokens.",
+      "recommendedNextAction": "Wire classifyConceptGrounding() (or metric-noun extraction against index.allTokens + measure formulas) into executeGroundedAsk() if deterministic pre-LLM refusal for arbitrary domain KPIs is required."
+    },
+    {
+      "findingId": "GR-006",
+      "fileAndFunction": "schemaGrounding.cjs — validateIntentToSchemaGrounding()",
+      "evidence": "Supports full/abbreviated English months, extensible schema.localeMonths, numeric YYYY-MM / MM/YYYY / YYYYMM, and fiscal periods (FY2024, Fiscal Q1 2024) checked against fiscal columns/fiscalConfig, returning uncertain/clarification_needed when fiscal metadata is absent. Output aliases and comments remain stripped via stripDaxCommentsAndStrings().",
+      "status": "PASS",
+      "explanation": "GEN-006 generalizes date-expression and fiscal-period grounding without assuming fiscal years equal calendar years.",
+      "recommendedNextAction": "None required."
+    },
+    {
+      "findingId": "GR-007",
+      "fileAndFunction": "schemaValueDiscovery.cjs — discoverBoundedColumnValues(); server.cjs — fetchFullSchema()",
+      "evidence": "Replaces unbounded sequential TOPN(26, DISTINCT(...)) with bounded worker pool (concurrency=3, maxQueries=15, queryTimeoutMs=2500), skips hidden/high-cardinality/ID/free-text columns, sets distinctValuesExhaustive=false on truncated/skipped/failed/timeout columns, and deduplicates concurrent cold fetches via _inFlightBySource. Verified by 9 synthetic tests and 6 cache-refresh tests.",
+      "status": "PASS",
+      "explanation": "GEN-007 bounds MCP query load and preserves cache/forceRefresh safety.",
+      "recommendedNextAction": "None required."
+    },
+    {
+      "findingId": "GR-008",
+      "fileAndFunction": "server.cjs — /api/connect-fabric; src/App.tsx — handleConnectFabric()",
+      "evidence": "Code enforces parseMcpToolJson() + fetchFullSchema(true) and returns HTTP 502 on failure without fabricated fallback. Live XMLA authentication (Entra ID / OAuth) against a cloud Fabric workspace could not be executed in this offline audit.",
+      "status": "NOT_VERIFIED",
+      "explanation": "Fabric XMLA non-fallback contract is verified statically, while live cloud XMLA authentication remains unverified offline.",
+      "recommendedNextAction": "Test against a live Fabric XMLA workspace with Entra ID / OAuth credentials when available."
+    },
+    {
+      "findingId": "GR-009",
+      "fileAndFunction": "evaluation/generalization/generalization_part1..4.test.cjs & scratch/test_synthetic_generalization.cjs",
+      "evidence": "Synthetic fixtures test Sales Analytics (SalesFact, Customer, Product, Calendar), Financial Analytics (Transactions, Accounts, CostCenter, FiscalCalendar), Telecom (Customer Churn Rate, Network Utilization), Shipments (ShipmentDate, DeliveryDate), and Edge-Case (Orders, TagBridge M2M Both, AuditLog, ExchangeRates, 0 measures, no calendar).",
+      "status": "PASS",
+      "explanation": "Fixtures represent genuinely distinct domains and structural topologies rather than renamed Azure Demand Forecasting tables.",
+      "recommendedNextAction": "None required."
+    },
+    {
+      "findingId": "GR-010",
+      "fileAndFunction": "evaluation/phase4/phase4_budget.json, evaluation/phase4/remediation_live_retest.json, evaluation/phase4/stage2_results.json, evaluation/golden_dataset/*",
+      "evidence": "phase4_budget.json records callsDispatched=27, maxGeminiCalls=30, halted=false. No stage5* files exist. GD008, P4_009, and P4_010 remain outcome='FAIL' in remediation_live_retest.json; GD064 remains outcome='FAIL' in stage2_results.json. Golden Datasets and historical Phase 1-4 reports are untouched.",
+      "status": "PASS",
+      "explanation": "Historical evaluation integrity, unresolved case statuses, and Gemini budget (27/30) are completely preserved.",
+      "recommendedNextAction": "Await user authorization before any live Demand Forecasting validation or Stage 5."
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "timestampUtc": "2026-12-29T10:49:07.929Z",
+  "targetCount": 30,
+  "selectedCount": 30,
+  "excludedPilot1Ids": [
+    "GD004",
+    "GD016",
+    "GD034",
+    "GD057",
+    "GD022",
+    "GD091",
+    "GD078",
+    "GD081",
+    "GD032",
+    "GD064"
+  ],
+  "selectedIds": [
+    "GD002",
+    "GD003",
+    "GD005",
+    "GD006",
+    "GD007",
+    "GD010",
+    "GD011",
+    "GD012",
+    "GD013",
+    "GD014",
+    "GD015",
+    "GD017",
+    "GD018",
+    "GD019",
+    "GD020",
+    "GD021",
+    "GD023",
+    "GD024",
+    "GD025",
+    "GD026",
+    "GD027",
+    "GD028",
+    "GD029",
+    "GD030",
+    "GD031",
+    "GD035",
+    "GD046",
+    "GD047",
+    "GD048",
+    "GD049"
+  ],
+  "cases": [
+    {
+      "id": "GD002",
+      "goldenDatasetOrder": 2,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD003",
+      "goldenDatasetOrder": 3,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD005",
+      "goldenDatasetOrder": 5,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD006",
+      "goldenDatasetOrder": 6,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD007",
+      "goldenDatasetOrder": 7,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD010",
+      "goldenDatasetOrder": 10,
+      "category": "basic_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD011",
+      "goldenDatasetOrder": 11,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD012",
+      "goldenDatasetOrder": 12,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD013",
+      "goldenDatasetOrder": 13,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD014",
+      "goldenDatasetOrder": 14,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD015",
+      "goldenDatasetOrder": 15,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD017",
+      "goldenDatasetOrder": 17,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD018",
+      "goldenDatasetOrder": 18,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD019",
+      "goldenDatasetOrder": 19,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD020",
+      "goldenDatasetOrder": 20,
+      "category": "grouping_filtering",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD021",
+      "goldenDatasetOrder": 21,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD023",
+      "goldenDatasetOrder": 23,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD024",
+      "goldenDatasetOrder": 24,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD025",
+      "goldenDatasetOrder": 25,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD026",
+      "goldenDatasetOrder": 26,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD027",
+      "goldenDatasetOrder": 27,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD028",
+      "goldenDatasetOrder": 28,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD029",
+      "goldenDatasetOrder": 29,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD030",
+      "goldenDatasetOrder": 30,
+      "category": "advanced_analytics",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD031",
+      "goldenDatasetOrder": 31,
+      "category": "language_robustness",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD035",
+      "goldenDatasetOrder": 35,
+      "category": "language_robustness",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD046",
+      "goldenDatasetOrder": 46,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD047",
+      "goldenDatasetOrder": 47,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD048",
+      "goldenDatasetOrder": 48,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    },
+    {
+      "id": "GD049",
+      "goldenDatasetOrder": 49,
+      "category": "aggregation_statistical",
+      "frozenDaxAvailable": true,
+      "expectedResultProvenance": "INDEPENDENTLY_VERIFIED",
+      "currentGateStatus": "allowed",
+      "previousExecutionStatus": "NOT_EXECUTED"
+    }
+  ]
+}

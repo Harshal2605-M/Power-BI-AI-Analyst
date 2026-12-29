@@ -1,0 +1,558 @@
+{
+  "extractedAt": "2026-12-20T17:05:03.251Z",
+  "modelIdentity": "PBIDesktop-demandforecastingazure-60593",
+  "dataSource": "localhost:60593",
+  "tables": [
+    {
+      "tableName": "Gold_final",
+      "rowCount": 10962,
+      "columns": [
+        {
+          "name": "date",
+          "dataType": "DateTime",
+          "nullOrBlankCount": 0,
+          "distinctCount": 1827,
+          "min": "2020-01-01T00:00:00",
+          "max": "2024-12-31T00:00:00",
+          "sum": null,
+          "average": null,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 3,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "region": "East US",
+              "Count": 3654
+            },
+            {
+              "region": "West Europe",
+              "Count": 3654
+            },
+            {
+              "region": "Central India",
+              "Count": 3654
+            }
+          ],
+          "topFrequentValues": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 2,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "service": "Compute",
+              "Count": 5481
+            },
+            {
+              "service": "Storage",
+              "Count": 5481
+            }
+          ],
+          "topFrequentValues": null
+        },
+        {
+          "name": "usage_units",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5366,
+          "min": 0,
+          "max": 179972,
+          "sum": 629100022,
+          "average": 57389.1645685094,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "peak_usage_units",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5387,
+          "min": 0,
+          "max": 222219,
+          "sum": 724079344,
+          "average": 66053.58000364897,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "vm_count",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 4399,
+          "min": 0,
+          "max": 14999,
+          "sum": 49562531,
+          "average": 4521.303685458858,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "storage_tb",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 897,
+          "min": 0,
+          "max": 1199,
+          "sum": 4120965,
+          "average": 375.93185550082103,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "season",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 4,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "season": "Spring",
+              "Count": 2760
+            },
+            {
+              "season": "Summer",
+              "Count": 2760
+            },
+            {
+              "season": "Autumn",
+              "Count": 2730
+            },
+            {
+              "season": "Winter",
+              "Count": 2712
+            }
+          ],
+          "topFrequentValues": null
+        },
+        {
+          "name": "econ_index",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 30,
+          "min": 80,
+          "max": 109,
+          "sum": 1037448,
+          "average": 94.64039408866995,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "downtime_min",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 4,
+          "min": 0,
+          "max": 3,
+          "sum": 10975,
+          "average": 1.0011859149790183,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "usage_lag_1",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5363,
+          "min": 0,
+          "max": 179972,
+          "sum": 628745330,
+          "average": 57356.808064221856,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "usage_lag_7",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5347,
+          "min": 0,
+          "max": 179972,
+          "sum": 626469457,
+          "average": 57149.19330414158,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "week_over_week_growth",
+          "dataType": "Double",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5461,
+          "min": -71.38281104350627,
+          "max": 249.88077088464092,
+          "sum": 72971.76809111456,
+          "average": 6.6567932942085895,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "seasonality_factor",
+          "dataType": "Double",
+          "nullOrBlankCount": 0,
+          "distinctCount": 10962,
+          "min": 1.050009030013368,
+          "max": 1.1999945822581977,
+          "sum": 12335.615554675656,
+          "average": 1.1253070201309667,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "demand_actual",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 5366,
+          "min": 0,
+          "max": 179972,
+          "sum": 629100022,
+          "average": 57389.1645685094,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "cloud_demand_index",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 60,
+          "min": 60,
+          "max": 119,
+          "sum": 983202,
+          "average": 89.69184455391353,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "gdp_growth",
+          "dataType": "Double",
+          "nullOrBlankCount": 0,
+          "distinctCount": 1827,
+          "min": 2.000589370076901,
+          "max": 5.999557441266141,
+          "sum": 44180.26096303534,
+          "average": 4.030310250231285,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "inflation",
+          "dataType": "Double",
+          "nullOrBlankCount": 0,
+          "distinctCount": 1827,
+          "min": 3.002784528941366,
+          "max": 7.999813732281812,
+          "sum": 59906.619831044816,
+          "average": 5.464935215384493,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "competitor_price_index",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 40,
+          "min": 90,
+          "max": 129,
+          "sum": 1199472,
+          "average": 109.42090859332238,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "MonthYear",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 60,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": null,
+          "topFrequentValues": [
+            {
+              "MonthYear": "Oct 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Mar 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Oct 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "May 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Oct 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "May 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Oct 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Mar 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Oct 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "May 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Mar 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Mar 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "May 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "May 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Mar 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jan 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Dec 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Dec 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jan 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Dec 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Dec 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jan 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jan 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Dec 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jan 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Aug 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jul 2021",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jul 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jul 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Aug 2024",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Aug 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jul 2020",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Aug 2023",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Jul 2022",
+              "Count": 186
+            },
+            {
+              "MonthYear": "Aug 2020",
+              "Count": 186
+            }
+          ]
+        },
+        {
+          "name": "MonthYearSort",
+          "dataType": "Int64",
+          "nullOrBlankCount": 0,
+          "distinctCount": 60,
+          "min": 202001,
+          "max": 202412,
+          "sum": 2216587884,
+          "average": 202206.52107279692,
+          "distinctValues": null,
+          "topFrequentValues": null
+        }
+      ]
+    },
+    {
+      "tableName": "Query1",
+      "rowCount": 3,
+      "columns": [
+        {
+          "name": "Name",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 3,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "Name": "00000000000000000000.crc",
+              "Count": 1
+            },
+            {
+              "Name": "00000000000000000000.json",
+              "Count": 1
+            },
+            {
+              "Name": "part-00000-827c4370-4fad-4d9f-b5c8-659cd8e8fb4c.c000.snappy.parquet",
+              "Count": 1
+            }
+          ],
+          "topFrequentValues": null
+        },
+        {
+          "name": "Extension",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 3,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "Extension": ".crc",
+              "Count": 1
+            },
+            {
+              "Extension": ".json",
+              "Count": 1
+            },
+            {
+              "Extension": ".parquet",
+              "Count": 1
+            }
+          ],
+          "topFrequentValues": null
+        },
+        {
+          "name": "Date accessed",
+          "dataType": "DateTime",
+          "nullOrBlankCount": 3,
+          "distinctCount": 1,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "Date modified",
+          "dataType": "DateTime",
+          "nullOrBlankCount": 0,
+          "distinctCount": 1,
+          "min": "2025-11-22T16:37:14",
+          "max": "2025-11-22T16:37:14",
+          "sum": null,
+          "average": null,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "Date created",
+          "dataType": "DateTime",
+          "nullOrBlankCount": 3,
+          "distinctCount": 1,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": null,
+          "topFrequentValues": null
+        },
+        {
+          "name": "Folder Path",
+          "dataType": "String",
+          "nullOrBlankCount": 0,
+          "distinctCount": 2,
+          "min": null,
+          "max": null,
+          "sum": null,
+          "average": null,
+          "distinctValues": [
+            {
+              "Folder Path": "https://azuresupply2605.dfs.core.windows.net/gold/export_single/storage_model_comparison/_delta_log/",
+              "Count": 2
+            },
+            {
+              "Folder Path": "https://azuresupply2605.dfs.core.windows.net/gold/export_single/storage_model_comparison/",
+              "Count": 1
+            }
+          ],
+          "topFrequentValues": null
+        }
+      ]
+    }
+  ]
+}

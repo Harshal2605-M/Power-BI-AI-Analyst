@@ -1,0 +1,1012 @@
+{
+  "batch": "Batch 4 (GD066-GD083, GD091-GD092)",
+  "evaluationMode": "generation_only",
+  "timestampUtc": "2026-12-28T17:52:37.448Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "targetRpm": 6,
+  "hardRpmLimit": 12,
+  "throttleWaits": 0,
+  "totalThrottleWaitMs": 0,
+  "mcpExecutionCount": 0,
+  "halted": false,
+  "haltedReason": null,
+  "budget": {
+    "before": 83,
+    "after": 103,
+    "freshCallsDispatched": 19,
+    "cacheHits": 0,
+    "maxGeminiCalls": null
+  },
+  "tokenUsageFreshCalls": {
+    "promptTokens": 175818,
+    "completionTokens": 3449,
+    "totalTokens": 179267
+  },
+  "groupSummaries": [
+    {
+      "group": "Group 1",
+      "freshCalls": 5,
+      "cacheHits": 0,
+      "budgetAfter": 88,
+      "totalCases": 5,
+      "casesAttempted": 5,
+      "casesNotAttempted": 0,
+      "daxGenerationSuccess": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "objectValidityAllAttempted": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "objectValidityOfGenerated": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "intentToSchemaGrounding": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "gateAllowed": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "blockedByGate": 1,
+      "referenceDaxCompatible": {
+        "numerator": 4,
+        "denominator": 5
+      }
+    },
+    {
+      "group": "Group 2",
+      "freshCalls": 5,
+      "cacheHits": 0,
+      "budgetAfter": 93,
+      "totalCases": 5,
+      "casesAttempted": 5,
+      "casesNotAttempted": 0,
+      "daxGenerationSuccess": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "objectValidityAllAttempted": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "objectValidityOfGenerated": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "intentToSchemaGrounding": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "gateAllowed": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "blockedByGate": 1,
+      "referenceDaxCompatible": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    },
+    {
+      "group": "Group 3",
+      "freshCalls": 4,
+      "cacheHits": 0,
+      "budgetAfter": 98,
+      "totalCases": 5,
+      "casesAttempted": 5,
+      "casesNotAttempted": 0,
+      "daxGenerationSuccess": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "objectValidityAllAttempted": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "objectValidityOfGenerated": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "intentToSchemaGrounding": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "gateAllowed": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "blockedByGate": 2,
+      "referenceDaxCompatible": {
+        "numerator": 1,
+        "denominator": 5
+      }
+    },
+    {
+      "group": "Group 4",
+      "freshCalls": 5,
+      "cacheHits": 0,
+      "budgetAfter": 103,
+      "totalCases": 5,
+      "casesAttempted": 5,
+      "casesNotAttempted": 0,
+      "daxGenerationSuccess": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "objectValidityAllAttempted": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "objectValidityOfGenerated": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "intentToSchemaGrounding": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "gateAllowed": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "blockedByGate": 1,
+      "referenceDaxCompatible": {
+        "numerator": 4,
+        "denominator": 5
+      }
+    }
+  ],
+  "summary": {
+    "totalCases": 20,
+    "casesAttempted": 20,
+    "casesNotAttempted": 0,
+    "daxGenerationSuccess": {
+      "numerator": 16,
+      "denominator": 20
+    },
+    "objectValidityAllAttempted": {
+      "numerator": 16,
+      "denominator": 20
+    },
+    "objectValidityOfGenerated": {
+      "numerator": 16,
+      "denominator": 16
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 14,
+      "denominator": 16
+    },
+    "gateAllowed": {
+      "numerator": 14,
+      "denominator": 20
+    },
+    "blockedByGate": 5,
+    "referenceDaxCompatible": {
+      "numerator": 14,
+      "denominator": 20
+    }
+  },
+  "cases": [
+    {
+      "id": "GD066",
+      "group": "Group 1",
+      "category": "complex_filtering",
+      "question": "For East US records with usage_units above 150,000, what is the row count and total usage?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9265,
+        "completionTokens": 220,
+        "totalTokens": 9485
+      },
+      "generatedDax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        ROW(\n            \"RowCount\", COUNTROWS(Gold_final),\n            \"TotalUsage\", SUM(Gold_final[usage_units])\n        ),\n        \"region\", \"East US\"\n    ),\n    Gold_final[region] = \"East US\",\n    Gold_final[usage_units] > 150000\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[region] = \"East US\", 'Gold_final'[usage_units] > 150000), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[region] = \"East US\", 'Gold_final'[usage_units] > 150000))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[region]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD067",
+      "group": "Group 1",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 3 regions ordered by total usage descending.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9250,
+        "completionTokens": 149,
+        "totalTokens": 9399
+      },
+      "generatedDax": "",
+      "clarificationMessage": "The schema contains distinct usage metrics such as Compute usage ('Gold_final'[usage_units]) and storage capacity ('Gold_final'[storage_tb]), but no generic 'total usage' measure that combines them across all services without specifying service or table.",
+      "referenceDax": "EVALUATE TOPN(3, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC) ORDER BY [TotalUsage] DESC",
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The schema contains distinct usage metrics such as Compute usage ('Gold_final'[usage_units]) and storage capacity ('Gold_final'[storage_tb]), but no generic 'total usage' measure that combines them across all services without specifying service or table."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "no_dax_generated"
+      },
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The schema contains distinct usage metrics such as Compute usage ('Gold_final'[usage_units]) and storage capacity ('Gold_final'[storage_tb]), but no generic 'total usage' measure that combines them across all services without specifying service or table."
+    },
+    {
+      "id": "GD068",
+      "group": "Group 1",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 5 dates by total actual demand in descending order.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 182,
+        "totalTokens": 9440
+      },
+      "generatedDax": "EVALUATE\r\nTOPN(\r\n    5,\r\n    SUMMARIZECOLUMNS(\r\n        'Gold_final'[date],\r\n        \"TotalActualDemand\", SUM('Gold_final'[demand_actual])\r\n    ),\r\n    [TotalActualDemand],\r\n    DESC\r\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE TOPN(5, SUMMARIZECOLUMNS('Gold_final'[date], \"TotalDemand\", SUM('Gold_final'[demand_actual])), [TotalDemand], DESC) ORDER BY [TotalDemand] DESC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[date]",
+          "gold_final[demand_actual]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD069",
+      "group": "Group 1",
+      "category": "sorting_ranking_topn",
+      "question": "Show the bottom 2 seasons by total usage in ascending order.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 155,
+        "totalTokens": 9406
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    2,\n    SUMMARIZECOLUMNS(\n        Gold_final[season],\n        \"TotalUsage\", SUM(Gold_final[usage_units])\n    ),\n    [TotalUsage],\n    ASC\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE TOPN(2, SUMMARIZECOLUMNS('Gold_final'[season], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], ASC) ORDER BY [TotalUsage] ASC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[season]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[season]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD070",
+      "group": "Group 1",
+      "category": "sorting_ranking_topn",
+      "question": "List all seasons sorted ascending by record count, breaking ties alphabetically by season.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9253,
+        "completionTokens": 160,
+        "totalTokens": 9413
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[season],\n    \"RecordCount\", COUNTROWS('Gold_final')\n)\nORDER BY \n    COUNTROWS('Gold_final') ASC,\n    'Gold_final'[season] ASC",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[season], \"RowCount\", COUNTROWS('Gold_final')) ORDER BY [RowCount] ASC, 'Gold_final'[season] ASC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[season]"
+        ],
+        "refRefs": [
+          "gold_final[season]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD071",
+      "group": "Group 2",
+      "category": "sorting_ranking_topn",
+      "question": "Show the top 3 MonthYear periods by total usage descending.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9251,
+        "completionTokens": 171,
+        "totalTokens": 9422
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    3,\n    SUMMARIZE(\n        Gold_final,\n        Gold_final[MonthYear],\n        Gold_final[MonthYearSort],\n        \"TotalUsage\", SUM(Gold_final[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE TOPN(3, SUMMARIZECOLUMNS('Gold_final'[MonthYear], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC) ORDER BY [TotalUsage] DESC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[monthyear]",
+          "gold_final[monthyearsort]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[monthyear]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD072",
+      "group": "Group 2",
+      "category": "sorting_ranking_topn",
+      "question": "Rank all regions by total downtime in ascending order.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9248,
+        "completionTokens": 161,
+        "totalTokens": 9409
+      },
+      "generatedDax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZE(\n        Gold_final,\n        Gold_final[region]\n    ),\n    \"TotalDowntime\", CALCULATE(\n        SUM(Gold_final[downtime_min]),\n        Gold_final[service] = \"Storage\"\n    )\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalDowntime\", SUM('Gold_final'[downtime_min])) ORDER BY [TotalDowntime] ASC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "invalid",
+      "intentIssues": [
+        {
+          "type": "inherited_unrequested_measure_filter",
+          "column": "service",
+          "filterValue": "Storage",
+          "inheritedFromMeasure": "Total Storage TB",
+          "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+        }
+      ],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[downtime_min]",
+          "gold_final[service]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[downtime_min]"
+        ]
+      },
+      "failureCategory": "intent_grounding_failure",
+      "blockingReason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    },
+    {
+      "id": "GD073",
+      "group": "Group 2",
+      "category": "date_analytics",
+      "question": "What was total usage and row count during 2023?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 183,
+        "totalTokens": 9435
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), YEAR('Gold_final'[date]) = 2023),\n    \"RowWidth\", CALCULATE(COUNTROWS('Gold_final'), YEAR('Gold_final'[date]) = 2023)\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2023)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), FILTER(ALL('Gold_final'[date]), YEAR('Gold_final'[date]) = 2023)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[date]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD074",
+      "group": "Group 2",
+      "category": "date_analytics",
+      "question": "What was the record count and total demand in June 2021?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9254,
+        "completionTokens": 205,
+        "totalTokens": 9459
+      },
+      "generatedDax": "EVALUATE\nCALCULATETABLE(\n    ROW(\n        \"RecordCount\", COUNTROWS(Gold_final),\n        \"TotalDemand\", SUM(Gold_final[demand_actual])\n    ),\n    Gold_final[date] >= DATE(2021, 6, 1),\n    Gold_final[date] <= DATE(2021, 6, 30)\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] >= DATE(2021, 6, 1), 'Gold_final'[date] <= DATE(2021, 6, 30)), \"TotalDemand\", CALCULATE(SUM('Gold_final'[demand_actual]), 'Gold_final'[date] >= DATE(2021, 6, 1), 'Gold_final'[date] <= DATE(2021, 6, 30)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[demand_actual]",
+          "gold_final[date]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD075",
+      "group": "Group 2",
+      "category": "date_analytics",
+      "question": "Group total usage by calendar year sorted ascending.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9247,
+        "completionTokens": 180,
+        "totalTokens": 9427
+      },
+      "generatedDax": "EVALUATE\nADDCOLUMNS(\n    SUMMARIZE(\n        Gold_final,\n        YEAR(Gold_final[date])\n    ),\n    \"Calendar Year\", YEAR(Gold_final[date]),\n    \"Total Usage\", SUM(Gold_final[usage_units])\n)\nORDER BY YEAR(Gold_final[date]) ASC",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE SUMMARIZE(ADDCOLUMNS('Gold_final', \"Year\", YEAR('Gold_final'[date])), [Year], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [Year] ASC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD076",
+      "group": "Group 3",
+      "category": "date_analytics",
+      "question": "Show total usage for each MonthYear in 2024 ordered chronologically.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 185,
+        "totalTokens": 9440
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[MonthYear],\n    'Gold_final'[MonthYearSort],\n    \"TotalUsage\", SUM('Gold_final'[usage_units])\n)\nORDER BY 'Gold_final'[MonthYearSort] ASC",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE FILTER(SUMMARIZECOLUMNS('Gold_final'[MonthYear], 'Gold_final'[MonthYearSort], \"TotalUsage\", SUM('Gold_final'[usage_units])), 'Gold_final'[MonthYearSort] >= 202401 && 'Gold_final'[MonthYearSort] <= 202412) ORDER BY 'Gold_final'[MonthYearSort] ASC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[monthyear]",
+          "gold_final[monthyearsort]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[monthyear]",
+          "gold_final[monthyearsort]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD077",
+      "group": "Group 3",
+      "category": "date_analytics",
+      "question": "Compare total usage in 2020 versus 2024.",
+      "status": "GENERATION_ERROR",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "generation_error"
+      },
+      "failureCategory": "generation_failure",
+      "blockingReason": "503 status code (no body)"
+    },
+    {
+      "id": "GD078",
+      "group": "Group 3",
+      "category": "date_analytics",
+      "question": "What was total usage and average demand in Jan 2024?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9253,
+        "completionTokens": 225,
+        "totalTokens": 9478
+      },
+      "generatedDax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        ROW(\"Total Usage\", SUM(Gold_final[usage_units]), \"Average Demand\", AVERAGE(Gold_final[demand_actual])),\n        \"MonthYear\", \"January 2024\"\n    ),\n    Gold_final[date] >= DATE(2024, 1, 1),\n    Gold_final[date] <= DATE(2024, 1, 31)\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[MonthYear] = \"Jan 2024\"), \"AvgDemand\", CALCULATE(AVERAGE('Gold_final'[demand_actual]), 'Gold_final'[MonthYear] = \"Jan 2024\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "structural_mismatch",
+        "genRefs": [
+          "gold_final[usage_units]",
+          "gold_final[demand_actual]",
+          "gold_final[date]"
+        ],
+        "refRefs": [
+          "gold_final[usage_units]",
+          "gold_final[monthyear]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD079",
+      "group": "Group 3",
+      "category": "boundary_empty_result",
+      "question": "List Storage records where usage_units is greater than zero.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9246,
+        "completionTokens": 189,
+        "totalTokens": 9435
+      },
+      "generatedDax": "",
+      "clarificationMessage": "The requested filter 'usage_units' is not present in the Storage tables ('Storage_Gold', 'Storage_Actual_2024', 'storage_12m_forecast', 'Storage_Combined', 'Storage_Forecast_Raw'). Storage tables contain 'storage_tb', while compute-related tables use 'usage_units'.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[service] = \"Storage\" && 'Gold_final'[usage_units] > 0)",
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The requested filter 'usage_units' is not present in the Storage tables ('Storage_Gold', 'Storage_Actual_2024', 'storage_12m_forecast', 'Storage_Combined', 'Storage_Forecast_Raw'). Storage tables contain 'storage_tb', while compute-related tables use 'usage_units'."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "no_dax_generated"
+      },
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The requested filter 'usage_units' is not present in the Storage tables ('Storage_Gold', 'Storage_Actual_2024', 'storage_12m_forecast', 'Storage_Combined', 'Storage_Forecast_Raw'). Storage tables contain 'storage_tb', while compute-related tables use 'usage_units'."
+    },
+    {
+      "id": "GD080",
+      "group": "Group 3",
+      "category": "boundary_empty_result",
+      "question": "List records on or after 2025-01-01.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9255,
+        "completionTokens": 242,
+        "totalTokens": 9497
+      },
+      "generatedDax": "",
+      "clarificationMessage": "The available fact tables (Gold_final and Storage_Gold) contain date records ranging up to 2024-12-31. To query records on or after 2025-01-01, please refer to the forecast tables such as storage_12m_forecast or compute_forecast_single which cover 2025 dates.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[date] >= DATE(2025, 1, 1))",
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The available fact tables (Gold_final and Storage_Gold) contain date records ranging up to 2024-12-31. To query records on or after 2025-01-01, please refer to the forecast tables such as storage_12m_forecast or compute_forecast_single which cover 2025 dates."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "no_dax_generated"
+      },
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The available fact tables (Gold_final and Storage_Gold) contain date records ranging up to 2024-12-31. To query records on or after 2025-01-01, please refer to the forecast tables such as storage_12m_forecast or compute_forecast_single which cover 2025 dates."
+    },
+    {
+      "id": "GD081",
+      "group": "Group 4",
+      "category": "boundary_empty_result",
+      "question": "List records where downtime_min exceeds 1000 minutes.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9252,
+        "completionTokens": 138,
+        "totalTokens": 9390
+      },
+      "generatedDax": "EVALUATE\nFILTER(\n    'Gold_final',\n    'Gold_final'[downtime_min] > 1000\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[downtime_min] > 1000)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[downtime_min]"
+        ],
+        "refRefs": [
+          "gold_final[downtime_min]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD082",
+      "group": "Group 4",
+      "category": "boundary_empty_result",
+      "question": "How many records and what total usage exist on the exact boundary date 2020-01-01?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 207,
+        "totalTokens": 9470
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(COUNTROWS(Gold_final), Gold_final[date] = DATE(2020, 1, 1)),\n    \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[date] = DATE(2020, 1, 1))\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] = DATE(2020, 1, 1)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] = DATE(2020, 1, 1)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD083",
+      "group": "Group 4",
+      "category": "boundary_empty_result",
+      "question": "How many records and what total usage exist on the exact boundary date 2024-12-31?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9263,
+        "completionTokens": 213,
+        "totalTokens": 9476
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"RecordCount\", CALCULATE(COUNTROWS(Gold_final), Gold_final[date] = DATE(2024, 12, 31)),\n    \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[date] = DATE(2024, 12, 31))\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"RowCount\", CALCULATE(COUNTROWS('Gold_final'), 'Gold_final'[date] = DATE(2024, 12, 31)), \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[date] = DATE(2024, 12, 31)))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[date]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD091",
+      "group": "Group 4",
+      "category": "language_robustness",
+      "question": "Total storage TB for Storage.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9244,
+        "completionTokens": 106,
+        "totalTokens": 9350
+      },
+      "generatedDax": "EVALUATE ROW(\"Total Storage TB\", [Total Storage TB])",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"StorageTB\", CALCULATE(SUM('Gold_final'[storage_tb]), 'Gold_final'[service] = \"Storage\"))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "intentIssues": [],
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "structural_mismatch",
+        "genRefs": [],
+        "refRefs": [
+          "gold_final[storage_tb]",
+          "gold_final[service]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD092",
+      "group": "Group 4",
+      "category": "language_robustness",
+      "question": "Across all records in the dataset, what is the cumulative downtime in minutes and total virtual machine count?",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 9258,
+        "completionTokens": 178,
+        "totalTokens": 9436
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Cumulative Downtime Min\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\"),\n    \"Total Virtual Machine Count\", CALCULATE(SUM(Gold_final[vm_count]), Gold_final[service] = \"Compute\")\n)",
+      "clarificationMessage": null,
+      "referenceDax": "EVALUATE ROW(\"TotalDowntime\", SUM('Gold_final'[downtime_min]), \"TotalVMCount\", SUM('Gold_final'[vm_count]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "invalid",
+      "intentIssues": [
+        {
+          "type": "inherited_unrequested_measure_filter",
+          "column": "service",
+          "filterValue": "Storage",
+          "inheritedFromMeasure": "Total Storage TB",
+          "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+        },
+        {
+          "type": "inherited_unrequested_measure_filter",
+          "column": "service",
+          "filterValue": "Compute",
+          "inheritedFromMeasure": "Total Compute Usage",
+          "message": "Inline filter [service] = \"Compute\" appears inherited from measure [Total Compute Usage] and was not requested in the question."
+        }
+      ],
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Compute\" appears inherited from measure [Total Compute Usage] and was not requested in the question."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[downtime_min]",
+          "gold_final[service]",
+          "gold_final[vm_count]"
+        ],
+        "refRefs": [
+          "gold_final[downtime_min]",
+          "gold_final[vm_count]"
+        ]
+      },
+      "failureCategory": "intent_grounding_failure",
+      "blockingReason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Compute\" appears inherited from measure [Total Compute Usage] and was not requested in the question."
+    }
+  ]
+}

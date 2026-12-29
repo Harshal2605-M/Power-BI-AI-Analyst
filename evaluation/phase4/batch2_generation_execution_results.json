@@ -1,0 +1,633 @@
+{
+  "batch": "Batch 2 (GD021-GD035)",
+  "evaluationMode": "generation_only",
+  "timestampUtc": "2026-12-27T21:07:23.839Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "maxRequestsPerMinute": 12,
+  "throttleWaits": 3,
+  "totalThrottleWaitMs": 38310,
+  "mcpExecutionCount": 0,
+  "halted": false,
+  "haltedReason": null,
+  "budget": {
+    "before": 47,
+    "after": 62,
+    "freshCallsDispatched": 15,
+    "cacheHits": 0,
+    "maxGeminiCalls": null
+  },
+  "tokenUsageFreshCalls": {
+    "promptTokens": 56456,
+    "completionTokens": 2222,
+    "totalTokens": 58678
+  },
+  "summary": {
+    "totalCases": 15,
+    "casesAttempted": 15,
+    "casesNotAttempted": 0,
+    "daxGenerationSuccess": {
+      "numerator": 14,
+      "denominator": 15
+    },
+    "objectValidity": {
+      "numerator": 14,
+      "denominator": 15
+    },
+    "intentToSchemaGrounding": {
+      "numerator": 14,
+      "denominator": 14
+    },
+    "gateAllowed": {
+      "numerator": 14,
+      "denominator": 15
+    },
+    "blockedByGate": 1,
+    "referenceDaxCompatible": {
+      "numerator": 13,
+      "denominator": 15
+    }
+  },
+  "cases": [
+    {
+      "id": "GD021",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Which region has the highest total usage?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 168,
+        "totalTokens": 3931
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD022",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Rank all regions from highest to lowest total usage.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3765,
+        "completionTokens": 198,
+        "totalTokens": 3963
+      },
+      "generatedDax": "EVALUATE\nADDCOLUMNS(\n    VALUES('Gold_final'[region]),\n    \"TotalUsage\", CALCULATE(SUM('Gold_final'[usage_units])),\n    \"Rank\", RANKX(\n        ALL('Gold_final'[region]),\n        CALCULATE(SUM('Gold_final'[usage_units])),\n        ,\n        DESC,\n        Dense\n    )\n)\nORDER BY [TotalUsage] DESC",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [TotalUsage] DESC",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD023",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Which service has the highest total usage?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 147,
+        "totalTokens": 3910
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[service],\n        \"TotalUsage\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsage],\n    DESC\n)",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD024",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Show the top two regions by total demand.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3770,
+        "completionTokens": 151,
+        "totalTokens": 3921
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    2,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalDemand\", SUM('Gold_final'[demand_actual])\n    ),\n    [TotalDemand],\n    DESC\n)",
+      "referenceDax": "EVALUATE TOPN(2, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalDemand\", SUM('Gold_final'[demand_actual])), [TotalDemand], DESC)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[demand_actual]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD025",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Compare total usage and demand by service.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3763,
+        "completionTokens": 148,
+        "totalTokens": 3911
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsage\", SUM('Gold_final'[usage_units]),\n    \"TotalDemand\", SUM('Gold_final'[demand_actual])\n)",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]), \"TotalDemand\", SUM('Gold_final'[demand_actual]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]",
+          "gold_final[demand_actual]"
+        ],
+        "refRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]",
+          "gold_final[demand_actual]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD026",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "What is the average GDP growth by region?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 119,
+        "totalTokens": 3883
+      },
+      "generatedDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"AvgGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"AverageGDPGrowth\", AVERAGE('Gold_final'[gdp_growth]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[gdp_growth]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[gdp_growth]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD027",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "Which season has the highest average seasonality factor?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 153,
+        "totalTokens": 3917
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[season],\n        \"AvgSeasonalityFactor\", AVERAGE('Gold_final'[seasonality_factor])\n    ),\n    [AvgSeasonalityFactor],\n    DESC\n)",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[season], \"AvgSeasonality\", AVERAGE('Gold_final'[seasonality_factor])), [AvgSeasonality], DESC)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[season]",
+          "gold_final[seasonality_factor]"
+        ],
+        "refRefs": [
+          "gold_final[season]",
+          "gold_final[seasonality_factor]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD028",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "What are the minimum and maximum competitor price index values?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3766,
+        "completionTokens": 145,
+        "totalTokens": 3911
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Min Competitor Price Index\", MIN('Gold_final'[competitor_price_index]),\n    \"Max Competitor Price Index\", MAX('Gold_final'[competitor_price_index])\n)",
+      "referenceDax": "EVALUATE ROW(\"MinIndex\", MIN('Gold_final'[competitor_price_index]), \"MaxIndex\", MAX('Gold_final'[competitor_price_index]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[competitor_price_index]"
+        ],
+        "refRefs": [
+          "gold_final[competitor_price_index]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD029",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "How many distinct months are represented?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3757,
+        "completionTokens": 134,
+        "totalTokens": 3891
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"DistinctMonthsCount\",\n    DISTINCTCOUNT('Gold_final'[MonthYear])\n)",
+      "referenceDax": "EVALUATE ROW(\"DistinctMonths\", DISTINCTCOUNT('Gold_final'[MonthYear]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[monthyear]"
+        ],
+        "refRefs": [
+          "gold_final[monthyear]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD030",
+      "subBatch": "Batch 2A",
+      "category": "advanced_analytics",
+      "question": "What is the average downtime when downtime is greater than zero?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3767,
+        "completionTokens": 152,
+        "totalTokens": 3919
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"AverageDowntime\",\n    CALCULATE(\n        AVERAGE('Gold_final'[downtime_min]),\n        'Gold_final'[downtime_min] > 0\n    )\n)",
+      "referenceDax": "EVALUATE ROW(\"AveragePositiveDowntime\", CALCULATE(AVERAGE('Gold_final'[downtime_min]), 'Gold_final'[downtime_min] > 0))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[downtime_min]"
+        ],
+        "refRefs": [
+          "gold_final[downtime_min]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD031",
+      "subBatch": "Batch 2A",
+      "category": "language_robustness",
+      "question": "How many rows does Gold_final contain?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 120,
+        "totalTokens": 3884
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Row Count\", COUNTROWS('Gold_final')\n)",
+      "referenceDax": "EVALUATE ROW(\"TotalRows\", COUNTROWS('Gold_final'))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_equivalent_countrows",
+        "genRefs": [],
+        "refRefs": []
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD032",
+      "subBatch": "Batch 2A",
+      "category": "language_robustness",
+      "question": "Give me the number of unique geographic regions.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 127,
+        "totalTokens": 3891
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"UniqueRegionsCount\", \n    DISTINCTCOUNT('RegionTable'[region])\n)",
+      "referenceDax": "EVALUATE ROW(\"RegionCount\", DISTINCTCOUNT('Gold_final'[region]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "structural_mismatch",
+        "genRefs": [
+          "regiontable[region]"
+        ],
+        "refRefs": [
+          "gold_final[region]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD033",
+      "subBatch": "Batch 2B",
+      "category": "language_robustness",
+      "question": "Calculate aggregate usage units across the entire dataset.",
+      "status": "BLOCKED_BY_GATE",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3764,
+        "completionTokens": 161,
+        "totalTokens": 3925
+      },
+      "generatedDax": "",
+      "referenceDax": "EVALUATE ROW(\"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "daxGenerationSuccess": false,
+      "objectValidity": false,
+      "intentToSchemaGrounding": null,
+      "preExecutionGate": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "The query is ambiguous because multiple tables contain the [usage_units] column ('Gold_final', 'Storage_Gold', and 'Storage_Actual_2024'). Please specify which table you would like to calculate the aggregate usage units from."
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": false,
+        "matchType": "no_dax_generated"
+      },
+      "failureCategory": "object_validation_failure",
+      "blockingReason": "The query is ambiguous because multiple tables contain the [usage_units] column ('Gold_final', 'Storage_Gold', and 'Storage_Actual_2024'). Please specify which table you would like to calculate the aggregate usage units from."
+    },
+    {
+      "id": "GD034",
+      "subBatch": "Batch 2B",
+      "category": "language_robustness",
+      "question": "Which region leads in usage volume?",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3762,
+        "completionTokens": 163,
+        "totalTokens": 3925
+      },
+      "generatedDax": "EVALUATE\nTOPN(\n    1,\n    SUMMARIZECOLUMNS(\n        'Gold_final'[region],\n        \"TotalUsageUnits\", SUM('Gold_final'[usage_units])\n    ),\n    [TotalUsageUnits],\n    DESC\n)",
+      "referenceDax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])), [TotalUsage], DESC)",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[region]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    },
+    {
+      "id": "GD035",
+      "subBatch": "Batch 2B",
+      "category": "language_robustness",
+      "question": "Show the usage split for Compute versus Storage.",
+      "status": "GENERATED_AND_VALIDATED",
+      "fromCache": false,
+      "geminiCalled": true,
+      "mcpExecuted": false,
+      "tokenUsage": {
+        "promptTokens": 3760,
+        "completionTokens": 136,
+        "totalTokens": 3896
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[service],\n    \"TotalUsageUnits\", SUM('Gold_final'[usage_units])\n)",
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[service], \"TotalUsage\", SUM('Gold_final'[usage_units]))",
+      "daxGenerationSuccess": true,
+      "objectValidity": true,
+      "intentToSchemaGrounding": "valid",
+      "preExecutionGate": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "referenceDaxComparison": {
+        "equivalentOrCompatible": true,
+        "matchType": "structural_column_aligned",
+        "genRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ],
+        "refRefs": [
+          "gold_final[service]",
+          "gold_final[usage_units]"
+        ]
+      },
+      "failureCategory": null,
+      "blockingReason": null
+    }
+  ]
+}

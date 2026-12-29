@@ -1,0 +1,63 @@
+{
+  "investigationMetadata": {
+    "cases": ["GD075", "GD076", "GD079", "GD080"],
+    "readOnly": true,
+    "geminiCallsMade": 0,
+    "liveMcpCallsMade": 0,
+    "productionCodeModified": false,
+    "phase4Budget": {
+      "callsDispatched": 27,
+      "maxGeminiCalls": 30
+    }
+  },
+  "findings": [
+    {
+      "id": "GD075",
+      "question": "Group total usage by calendar year sorted ascending.",
+      "referenceDax": "EVALUATE SUMMARIZE(ADDCOLUMNS('Gold_final', \"Year\", YEAR('Gold_final'[date])), [Year], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [Year] ASC",
+      "expectedResultCount": 5,
+      "validatorFile": "schemaGrounding.cjs",
+      "validatorFunction": "validateDaxAgainstSchema (lines 340-430)",
+      "ruleTriggered": "Unknown measure(s)/column(s): [Year]",
+      "classification": "False positive",
+      "explanation": "ADDCOLUMNS('Gold_final', \"Year\", YEAR('Gold_final'[date])) declares output column alias \"Year\". The enclosing SUMMARIZE(..., [Year], ...) groups by that computed column before ORDER BY. validateDaxAgainstSchema() collects \"year\" in queryOutputAliases, but only permits output aliases inside ORDER BY (pos >= orderByStart) or TOPN sort arguments, so [Year] inside SUMMARIZE is falsely flagged as an unknown measure.",
+      "minimalCorrection": "Add extractSummarizeGroupAliasScopes() to recognize aliases declared in the first table-expression argument of SUMMARIZE(...) when referenced in SUMMARIZE's non-definition groupBy arguments, without weakening ROW(\"Fake\", [Fake]) or TOPN/ORDER BY protections."
+    },
+    {
+      "id": "GD076",
+      "question": "Show total usage for each MonthYear in 2024 ordered chronologically.",
+      "referenceDax": "EVALUATE FILTER(SUMMARIZECOLUMNS('Gold_final'[MonthYear], 'Gold_final'[MonthYearSort], \"TotalUsage\", SUM('Gold_final'[usage_units])), 'Gold_final'[MonthYearSort] >= 202401 && 'Gold_final'[MonthYearSort] <= 202412) ORDER BY 'Gold_final'[MonthYearSort] ASC",
+      "expectedResultCount": 12,
+      "validatorFile": "schemaGrounding.cjs",
+      "validatorFunction": "validateIntentToSchemaGrounding (lines 699-713)",
+      "ruleTriggered": "uncertain_inline_filter",
+      "classification": "Conservative but justified block",
+      "explanation": "Top-level EVALUATE FILTER(...) (not inside CALCULATE, no inherited measure filter). The hasFilterFn check extracts numeric literals 202401 and 202412, which do not literally appear in \"in 2024\". Holding unrecognized numeric range bounds inside FILTER() for review is conservative and justified unless YYYY01..YYYY12 year-range semantics are explicitly recognized.",
+      "minimalCorrection": "Optional: in hasFilterFn, recognize YYYY01..YYYY12 bounds when YYYY appears in the question; otherwise keep conservative uncertain status."
+    },
+    {
+      "id": "GD079",
+      "question": "List Storage records where usage_units is greater than zero.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[service] = \"Storage\" && 'Gold_final'[usage_units] > 0)",
+      "expectedResultCount": 0,
+      "validatorFile": "schemaGrounding.cjs",
+      "validatorFunction": "validateIntentToSchemaGrounding / isLiteralRequestedInQuestion (lines 586-599, 699-713)",
+      "ruleTriggered": "uncertain_inline_filter",
+      "classification": "False positive",
+      "explanation": "Top-level EVALUATE FILTER(...) with zero inherited measure filters. Both predicates ('Storage' and '> 0') were explicitly requested in the question ('List Storage records where usage_units is greater than zero'). isLiteralRequestedInQuestion('Storage') passed, but isLiteralRequestedInQuestion('0') failed because the question used the English word 'zero' instead of the digit '0'.",
+      "minimalCorrection": "Map basic English number words (e.g., 'zero' -> '0', 'one' -> '1') in isLiteralRequestedInQuestion() when checking numeric filter literals."
+    },
+    {
+      "id": "GD080",
+      "question": "List records on or after 2025-01-01.",
+      "referenceDax": "EVALUATE FILTER('Gold_final', 'Gold_final'[date] >= DATE(2025, 1, 1))",
+      "expectedResultCount": 0,
+      "validatorFile": "schemaGrounding.cjs",
+      "validatorFunction": "validateIntentToSchemaGrounding (lines 699-713)",
+      "ruleTriggered": "uncertain_inline_filter",
+      "classification": "False positive",
+      "explanation": "Top-level EVALUATE FILTER(...) with zero inherited measure filters. The regex /(?:[><=]+\\s*(\\d+(?:\\.\\d+)?)|=\\s*\"([^\"]+)\")/g only extracts bare numbers or quoted strings, so it extracts [] from DATE(2025, 1, 1) and fails filterNumsOrStrings.length > 0 even though '2025-01-01' is explicitly in the question.",
+      "minimalCorrection": "In hasFilterFn, also extract DATE(YYYY, M, D) literals and check whether YYYY-MM-DD (zero-padded) appears in the question."
+    }
+  ]
+}

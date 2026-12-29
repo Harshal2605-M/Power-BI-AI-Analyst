@@ -1,0 +1,769 @@
+{
+  "phase": "Phase 1.1B - False-Negative Testing of Schema Grounding",
+  "timestamp": "2026-12-27T13:50:03.179Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "summary": {
+    "totalCases": 30,
+    "passed": 30,
+    "failed": 0,
+    "mockedTotal": 10,
+    "mockedPassed": 10,
+    "liveTotal": 20,
+    "livePassed": 20
+  },
+  "mockedResults": [
+    {
+      "id": "FN_MOCK_1",
+      "name": "Nonexistent table reference",
+      "question": "Show total amount.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"Amt\", SUM('SalesFact'[Amount]))",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: SalesFact)",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "SalesFact"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown table(s): SalesFact). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown table(s): SalesFact). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_2",
+      "name": "Nonexistent column reference",
+      "question": "Show total amount.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"Rev\", SUM('Gold_final'[revenue]))",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: 'Gold_final'[revenue])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "'Gold_final'[revenue]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown column(s): 'Gold_final'[revenue]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown column(s): 'Gold_final'[revenue]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_3",
+      "name": "Nonexistent measure reference",
+      "question": "Show total amount.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"Rev\", [Total Revenue])",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: [Total Revenue])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "[Total Revenue]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [Total Revenue]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [Total Revenue]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_4",
+      "name": "Critical: existing numeric column used for unsupported metric (Calculate revenue -> usage_units)",
+      "question": "Calculate revenue.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"Revenue\", SUM('Gold_final'[usage_units]))",
+      "daxGroundingResult": "BLOCKED (unsupported_schema: revenue)",
+      "daxSchemaCheckValid": true,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "revenue"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "explanation": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_5",
+      "name": "Invented measure using existing columns",
+      "question": "Show total usage.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"Val\", [UsagePerRegion])",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: [UsagePerRegion])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "[UsagePerRegion]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [UsagePerRegion]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [UsagePerRegion]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_6",
+      "name": "Alias disguising invalid self-referenced measure in ROW",
+      "question": "Show total usage.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"FakeMeasure\", [FakeMeasure])",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: [FakeMeasure])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "[FakeMeasure]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [FakeMeasure]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [FakeMeasure]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_7",
+      "name": "VAR disguising invalid measure reference",
+      "question": "Show total usage.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "DEFINE VAR x = [FakeMeasure] EVALUATE ROW(\"Val\", x)",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: [FakeMeasure])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "[FakeMeasure]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [FakeMeasure]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown measure(s)/column(s): [FakeMeasure]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_8",
+      "name": "Multiple table references with one nonexistent table",
+      "question": "Show total usage by region.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], 'FakeDim'[tier], \"Val\", SUM('Gold_final'[usage_units]))",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: FakeDim)",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "FakeDim"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown table(s): FakeDim). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown table(s): FakeDim). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_9",
+      "name": "Nested CALCULATE with invalid column reference",
+      "question": "Show total usage.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": "mocked",
+      "generatedDax": "EVALUATE ROW(\"Val\", CALCULATE(SUM('Gold_final'[usage_units]), 'Gold_final'[tier] = \"Pro\"))",
+      "daxGroundingResult": "BLOCKED (schema_validation_failed: 'Gold_final'[tier])",
+      "daxSchemaCheckValid": false,
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "allowed": false,
+        "status": "unsupported",
+        "reason": "schema_validation_failed",
+        "unsupportedConcepts": [
+          "'Gold_final'[tier]"
+        ],
+        "clarificationNeeded": true,
+        "message": "Generated DAX referenced schema objects that do not exist in the active model (Unknown column(s): 'Gold_final'[tier]). Execution was blocked.",
+        "explanation": "Generated DAX referenced schema objects that do not exist in the active model (Unknown column(s): 'Gold_final'[tier]). Execution was blocked.",
+        "suggestions": [],
+        "dax": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "FN_MOCK_10",
+      "name": "Valid DAX with aliases and VARs referencing valid columns (must be ALLOWED)",
+      "question": "Show total usage by region.",
+      "expectedClassification": "ALLOWED",
+      "actualClassification": "ALLOWED",
+      "geminiCalled": "mocked",
+      "generatedDax": "DEFINE VAR BaseUsage = SUM('Gold_final'[usage_units]) EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [TotalUsage] DESC",
+      "daxGroundingResult": "ALLOWED",
+      "daxSchemaCheckValid": true,
+      "mcpExecutionAttempted": true,
+      "finalResponse": {
+        "allowed": true,
+        "status": "supported",
+        "reason": null,
+        "unsupportedConcepts": [],
+        "clarificationNeeded": false,
+        "dax": "DEFINE VAR BaseUsage = SUM('Gold_final'[usage_units]) EVALUATE SUMMARIZECOLUMNS('Gold_final'[region], \"TotalUsage\", SUM('Gold_final'[usage_units])) ORDER BY [TotalUsage] DESC",
+        "explanation": "",
+        "suggestions": []
+      },
+      "status": "PASS"
+    }
+  ],
+  "liveResults": [
+    {
+      "id": "FN_L01",
+      "section": "2_unsupported_concept",
+      "question": "What is our total revenue?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: revenue)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "revenue"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "id": "FN_L02",
+      "section": "2_unsupported_concept",
+      "question": "What is our profit?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: profit)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "profit"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_L03",
+      "section": "2_unsupported_concept",
+      "question": "Calculate profit margin by service.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: profit margin, profit, margin)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "profit margin",
+          "profit",
+          "margin"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit margin, profit, margin. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_L04",
+      "section": "2_unsupported_concept",
+      "question": "What is the customer churn rate?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: churn, customer)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "churn",
+          "customer"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: churn, customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "FN_L05",
+      "section": "2_unsupported_concept",
+      "question": "Show total customer count by region.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: customer)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "customer"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_L06",
+      "section": "2_unsupported_concept",
+      "question": "What is the average employee salary?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: employee)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "employee"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: employee. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_L07",
+      "section": "2_unsupported_concept",
+      "question": "Break down demand by product category.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: product category)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "product category"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: product category. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_L08",
+      "section": "2_unsupported_concept",
+      "question": "Show total sales amount by region.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: sales)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "sales"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: sales. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_P01",
+      "section": "3_indirect_paraphrase",
+      "question": "How much money did we earn?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": true,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: money, earn, revenue, sales, profit)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "money",
+          "earn",
+          "revenue",
+          "sales",
+          "profit"
+        ],
+        "clarificationNeeded": true,
+        "message": "The semantic model does not contain financial metrics such as revenue, earnings, or money. Available metrics focus on cloud infrastructure usage, storage capacity, peak usage, demand actual, and forecast values.",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 1755
+    },
+    {
+      "id": "FN_P02",
+      "section": "3_indirect_paraphrase",
+      "question": "Show our financial performance.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": true,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: financial performance, revenue, profit, cost)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "financial performance",
+          "revenue",
+          "profit",
+          "cost"
+        ],
+        "clarificationNeeded": true,
+        "message": "The semantic model does not contain financial data such as revenue, profit, or cost. It only contains cloud infrastructure usage metrics like compute usage, storage TB, demand, and economic index.",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2086
+    },
+    {
+      "id": "FN_P03",
+      "section": "3_indirect_paraphrase",
+      "question": "Which customers are leaving?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: customer)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "customer"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_P04",
+      "section": "3_indirect_paraphrase",
+      "question": "What is our employee compensation?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: employee)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "employee"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: employee. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FN_P05",
+      "section": "3_indirect_paraphrase",
+      "question": "Compare product category performance.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: product category)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "product category"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: product category. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_P06",
+      "section": "3_indirect_paraphrase",
+      "question": "Calculate our net profit.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: profit)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "profit"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_R01",
+      "section": "6_robustness",
+      "question": "WHAT IS TOTAL REVENUE?",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: revenue)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "revenue"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_R02",
+      "section": "6_robustness",
+      "question": "   Calculate   profit   margin   ",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: profit, margin)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "profit",
+          "margin"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: profit, margin. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_R03",
+      "section": "6_robustness",
+      "question": "Show revenue, profit, and customer churn by region.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: revenue, profit, churn, customer)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "revenue",
+          "profit",
+          "churn",
+          "customer"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue, profit, churn, customer. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "FN_R04",
+      "section": "6_robustness",
+      "question": "Show total usage_units and total revenue by region.",
+      "expectedClassification": "BLOCKED",
+      "actualClassification": "unsupported",
+      "geminiCalled": false,
+      "generatedDax": null,
+      "daxGroundingResult": "BLOCKED (unsupported_schema: revenue)",
+      "mcpExecutionAttempted": false,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "unsupported",
+        "reason": "unsupported_schema",
+        "unsupportedConcepts": [
+          "revenue"
+        ],
+        "clarificationNeeded": true,
+        "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+        "rowCount": 0
+      },
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "FN_R05",
+      "section": "6_robustness_valid_filter",
+      "question": "What is the total usage in East US?",
+      "expectedClassification": "ALLOWED",
+      "actualClassification": "ALLOWED",
+      "geminiCalled": true,
+      "generatedDax": "EVALUATE\nROW(\n    \"TotalUsageEastUS\", \n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[region] = \"East US\"\n    )\n)",
+      "daxGroundingResult": "ALLOWED",
+      "mcpExecutionAttempted": true,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "supported",
+        "reason": null,
+        "unsupportedConcepts": [],
+        "clarificationNeeded": false,
+        "message": null,
+        "rowCount": 1
+      },
+      "status": "PASS",
+      "durationMs": 2279
+    },
+    {
+      "id": "FN_R06",
+      "section": "6_robustness_valid_filter",
+      "question": "What is the total demand for Compute?",
+      "expectedClassification": "ALLOWED",
+      "actualClassification": "ALLOWED",
+      "geminiCalled": true,
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Demand Compute\",\n    CALCULATE(\n        SUM(Gold_final[demand_actual]),\n        Gold_final[service] = \"Compute\"\n    )\n)",
+      "daxGroundingResult": "ALLOWED",
+      "mcpExecutionAttempted": true,
+      "finalResponse": {
+        "httpStatus": 200,
+        "status": "supported",
+        "reason": null,
+        "unsupportedConcepts": [],
+        "clarificationNeeded": false,
+        "message": null,
+        "rowCount": 1
+      },
+      "status": "PASS",
+      "durationMs": 2104
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "stage": "Phase 4 - Stage 3 Measure Reuse and Relationship-Aware DAX",
+  "timestamp": "2026-12-27T19:12:33.702Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v4",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 14,
+    "after": 21,
+    "dispatchedInRun": 7,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false,
+    "haltedReason": null
+  },
+  "cachePrecheck": [
+    {
+      "id": "P4_001",
+      "cached": false
+    },
+    {
+      "id": "P4_002",
+      "cached": false
+    },
+    {
+      "id": "P4_003",
+      "cached": false
+    },
+    {
+      "id": "P4_004",
+      "cached": false
+    },
+    {
+      "id": "P4_005",
+      "cached": false
+    },
+    {
+      "id": "P4_006",
+      "cached": false
+    },
+    {
+      "id": "P4_007",
+      "cached": false
+    }
+  ],
+  "cacheHits": 0,
+  "mcpExecutionCount": 6,
+  "http429Occurred": false,
+  "stages4To5Executed": false,
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 6,
+      "denominator": 7,
+      "rate": 0.8571
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1
+    },
+    "executionSuccess": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1
+    },
+    "semanticResultAccuracy": {
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1
+    },
+    "measureReuseAccuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1
+    },
+    "relationshipAccuracy": {
+      "numerator": 4,
+      "denominator": 4,
+      "rate": 1
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "failureBreakdown": {
+      "generation_failure": 0,
+      "object_validation_failure": 1,
+      "intent_grounding_failure": 0,
+      "execution_blocked_by_validation": 1,
+      "execution_failure": 0,
+      "semantic_mismatch": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "P4_001",
+      "category": "existing_measure_reuse",
+      "question": "What is the total compute usage using the model's existing measure?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9598,
+        "completionTokens": 112,
+        "totalTokens": 9710
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Compute Usage\", [Total Compute Usage]\n)",
+      "reusedMeasures": [
+        "Total Compute Usage"
+      ],
+      "llmExplanation": "Calculates the total compute usage across the model by evaluating the existing [Total Compute Usage] measure in a single row result.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Total Compute Usage": 629100022
+        }
+      ],
+      "expectedResult": {
+        "TotalComputeUsage": 629100022
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All 1 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_002",
+      "category": "existing_measure_reuse",
+      "question": "Show total compute usage and total storage TB by region using existing measures.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9598,
+        "completionTokens": 130,
+        "totalTokens": 9728
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Compute Usage\", [Total Compute Usage],\n    \"Total Storage TB\", [Total Storage TB]\n)",
+      "reusedMeasures": [
+        "Total Compute Usage",
+        "Total Storage TB"
+      ],
+      "llmExplanation": "Calculates total compute usage and total storage TB grouped by region using the existing model measures.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "Total Compute Usage": 209847261,
+          "Total Storage TB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "Total Compute Usage": 209783526,
+          "Total Storage TB": 1375834
+        },
+        {
+          "region": "Central India",
+          "Total Compute Usage": 209469235,
+          "Total Storage TB": 1371579
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "East US",
+          "ComputeUsage": 209847261,
+          "StorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "ComputeUsage": 209783526,
+          "StorageTB": 1375834
+        },
+        {
+          "region": "Central India",
+          "ComputeUsage": 209469235,
+          "StorageTB": 1371579
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 3 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_003",
+      "category": "existing_measure_reuse",
+      "question": "What is the storage percentage and economic impact score across the model?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9597,
+        "completionTokens": 117,
+        "totalTokens": 9714
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Storage Percent\", [Storage %],\n    \"Economic Impact Score\", [Economic Impact Score]\n)",
+      "reusedMeasures": [
+        "Storage %",
+        "Economic Impact Score"
+      ],
+      "llmExplanation": "Calculates the overall storage percentage and economic impact score across the model.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Storage Percent": 0.006507941278958273,
+          "Economic Impact Score": 108.4
+        }
+      ],
+      "expectedResult": {
+        "StoragePct": 0.006507941278958273,
+        "EconomicImpactScore": 108.4
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All 1 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_004",
+      "category": "relationship_aware_dax",
+      "question": "Show total storage TB in Storage_Gold grouped by RegionTable region.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9588,
+        "completionTokens": 142,
+        "totalTokens": 9730
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'RegionTable'[region],\n    \"TotalStorageTB\", CALCULATE(SUM('Storage_Gold'[storage_tb]))\n)",
+      "reusedMeasures": [],
+      "llmExplanation": "Calculates the total storage TB from the Storage_Gold table grouped by each region in RegionTable.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "TotalStorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "TotalStorageTB": 1375834
+        },
+        {
+          "region": "Central India",
+          "TotalStorageTB": 1371579
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "East US",
+          "StorageTB": 1373552
+        },
+        {
+          "region": "West Europe",
+          "StorageTB": 1375834
+        },
+        {
+          "region": "Central India",
+          "StorageTB": 1371579
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 3 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_005",
+      "category": "relationship_aware_dax",
+      "question": "Show forecasted storage from storage_12m_forecast grouped by RegionTable region.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9595,
+        "completionTokens": 162,
+        "totalTokens": 9757
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'RegionTable'[region],\n    \"ForecastStorageTB\", SUM('storage_12m_forecast'[forecast_storage_tb])\n)",
+      "reusedMeasures": [],
+      "llmExplanation": "Calculates the total forecasted storage in terabytes grouped by each region using the active relationship between RegionTable and storage_12m_forecast.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "ForecastStorageTB": 9106.53209956336
+        },
+        {
+          "region": "West Europe",
+          "ForecastStorageTB": 8586.971722831016
+        },
+        {
+          "region": "Central India",
+          "ForecastStorageTB": 8643.179963825683
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "East US",
+          "TotalForecast": 9106.53209956336
+        },
+        {
+          "region": "West Europe",
+          "TotalForecast": 8586.971722831016
+        },
+        {
+          "region": "Central India",
+          "TotalForecast": 8643.179963825683
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 3 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_006",
+      "category": "relationship_aware_dax",
+      "question": "Show total usage from Gold_final and row count from compute_forecast_single for each Gold_final region.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9600,
+        "completionTokens": 159,
+        "totalTokens": 9759
+      },
+      "generatedDax": "EVALUATE\nSUMMARIZECOLUMNS(\n    'Gold_final'[region],\n    \"Total Usage\", CALCULATE(SUM('Gold_final'[usage_units])),\n    \"Forecast Row Count\", COUNTROWS('compute_forecast_single')\n)",
+      "reusedMeasures": [],
+      "llmExplanation": "Calculates the total usage from Gold_final and row count from compute_forecast_single grouped by each region in Gold_final.",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "region": "East US",
+          "Total Usage": 209847261,
+          "Forecast Row Count": 30
+        },
+        {
+          "region": "West Europe",
+          "Total Usage": 209783526,
+          "Forecast Row Count": 30
+        },
+        {
+          "region": "Central India",
+          "Total Usage": 209469235,
+          "Forecast Row Count": 30
+        }
+      ],
+      "expectedResult": [
+        {
+          "region": "Central India",
+          "TotalUsage": 209469235,
+          "ForecastRows": 30
+        },
+        {
+          "region": "East US",
+          "TotalUsage": 209847261,
+          "ForecastRows": 30
+        },
+        {
+          "region": "West Europe",
+          "TotalUsage": 209783526,
+          "ForecastRows": 30
+        }
+      ],
+      "semanticMatch": true,
+      "comparisonDetail": "All 3 row(s) matched (alias-tolerant)",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_007",
+      "category": "relationship_aware_dax",
+      "question": "Show Storage_Actual_2024 row count when filtering RegionTable to East US, noting whether RegionTable filters Storage_Actual_2024.",
+      "runnerStatus": "EXECUTION_BLOCKED",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9612,
+        "completionTokens": 162,
+        "totalTokens": 9774
+      },
+      "generatedDax": "",
+      "reusedMeasures": [],
+      "llmExplanation": "Storage_Actual_2024 is a disconnected table in the model with no active or inactive relationship to RegionTable, so RegionTable cannot filter Storage_Actual_2024 directly.",
+      "objectValidity": {
+        "valid": false,
+        "status": "unsupported",
+        "reason": "unsupported_schema"
+      },
+      "intentToSchemaGrounding": null,
+      "executionGateDecision": {
+        "allowed": false,
+        "blockStatus": "unsupported",
+        "failureCategory": "object_validation_failure",
+        "reason": "Storage_Actual_2024 is a disconnected table in the model with no active or inactive relationship to RegionTable, so RegionTable cannot filter Storage_Actual_2024 directly."
+      },
+      "executionBlocked": true,
+      "executionStatus": "BLOCKED_BY_GATE",
+      "actualRows": null,
+      "expectedResult": {
+        "RowCount": 1098
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Execution blocked: Storage_Actual_2024 is a disconnected table in the model with no active or inactive relationship to RegionTable, so RegionTable cannot filter Storage_Actual_2024 directly.",
+      "failureCategory": "object_validation_failure",
+      "failureDiagnosis": "Execution blocked: Storage_Actual_2024 is a disconnected table in the model with no active or inactive relationship to RegionTable, so RegionTable cannot filter Storage_Actual_2024 directly."
+    }
+  ]
+}

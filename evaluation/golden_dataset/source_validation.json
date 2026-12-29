@@ -1,0 +1,27 @@
+{
+  "source_file": "Gold_final.csv",
+  "rows": 10962,
+  "columns": 21,
+  "null_cells": 0,
+  "duplicate_complete_rows": 0,
+  "regions": {
+    "Central India": 3654,
+    "East US": 3654,
+    "West Europe": 3654
+  },
+  "services": {
+    "Storage": 5481,
+    "Compute": 5481
+  },
+  "date_min": "2020-01-01",
+  "date_max": "2024-12-31",
+  "usage_equals_demand_all_rows": true,
+  "total_usage": 629100022,
+  "total_demand": 629100022,
+  "query1_assessment": "Query1.csv is a 3-row Azure storage file listing, not a business-fact table; excluded from business analytics.",
+  "limitations": [
+    "Expected numeric values were recomputed from exported CSV; they have not yet been re-executed against live Power BI in this turn.",
+    "Measure-specific tests for the 44 explicit measures are deferred until model_schema.json and reference_queries.json are available.",
+    "Conversational cases are included as future capability tests but excluded from initial scoring until context-history support is verified."
+  ]
+}

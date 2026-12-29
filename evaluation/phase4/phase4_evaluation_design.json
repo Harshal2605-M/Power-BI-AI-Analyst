@@ -1,0 +1,142 @@
+{
+  "phase": "Phase 4 - Gemini DAX-Generation Accuracy",
+  "status": "DESIGN_ONLY",
+  "geminiCallsMade": 0,
+  "projectApiCallBudgetMax": 30,
+  "plannedMaxApiCalls": 28,
+  "existingAssets": {
+    "phase1Jsonl": "evaluation/golden_dataset/golden_dataset.jsonl",
+    "phase1Count": 45,
+    "phase2Jsonl": "evaluation/golden_dataset/golden_dataset_v2.jsonl",
+    "phase2Count": 95,
+    "eligibleDaxCases": 78,
+    "eligibleUnsupportedCases": 12,
+    "excludedConversationalCases": ["GD041", "GD042", "GD043", "GD044", "GD045"]
+  },
+  "protocol": {
+    "maxGeminiRequests": 30,
+    "autoRetryOn429": false,
+    "stopOnHttp429OrResourceExhausted": true,
+    "cacheResponses": true,
+    "recordTokenUsage": true
+  },
+  "proposedAdditionalCases": [
+    {
+      "id": "P4_001",
+      "category": "existing_measure_reuse",
+      "question": "What is the total compute usage using the model's existing measure?",
+      "targetObjects": ["[Total Compute Usage]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "M_01 (629100022)"
+    },
+    {
+      "id": "P4_002",
+      "category": "existing_measure_reuse",
+      "question": "Show total compute usage and total storage TB by region using existing measures.",
+      "targetObjects": ["[Total Compute Usage]", "[Total Storage TB]", "'Gold_final'[region]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "M_04 (East US: 209847261/1373552, West Europe: 209783526/1375834, Central India: 209469235/1371579)"
+    },
+    {
+      "id": "P4_003",
+      "category": "existing_measure_reuse",
+      "question": "What is the storage percentage and economic impact score across the model?",
+      "targetObjects": ["[Storage %]", "[Economic Impact Score]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_4_PREP",
+      "verifiedReference": "p4_reference_validation.json (StoragePct=0.006507941278958273, EconomicImpactScore=108.4)"
+    },
+    {
+      "id": "P4_004",
+      "category": "relationship_aware_dax",
+      "question": "Show total storage TB in Storage_Gold grouped by RegionTable region.",
+      "targetObjects": ["'RegionTable'[region]", "'Storage_Gold'[storage_tb]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "REL_01 (3 regions summing to 4120965)"
+    },
+    {
+      "id": "P4_005",
+      "category": "relationship_aware_dax",
+      "question": "Show forecasted storage from storage_12m_forecast grouped by RegionTable region.",
+      "targetObjects": ["'RegionTable'[region]", "'storage_12m_forecast'[forecast_storage_tb]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_4_PREP",
+      "verifiedReference": "p4_reference_validation.json (East US=9106.53209956336, West Europe=8586.971722831016, Central India=8643.179963825683)"
+    },
+    {
+      "id": "P4_006",
+      "category": "relationship_aware_dax",
+      "question": "Show total usage from Gold_final and row count from compute_forecast_single for each Gold_final region.",
+      "targetObjects": ["'Gold_final'[region]", "'Gold_final'[usage_units]", "'compute_forecast_single'"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "REL_03 (Central India: 209469235/30, East US: 209847261/30, West Europe: 209783526/30)"
+    },
+    {
+      "id": "P4_007",
+      "category": "relationship_aware_dax",
+      "question": "Show Storage_Actual_2024 row count when filtering RegionTable to East US, noting whether RegionTable filters Storage_Actual_2024.",
+      "targetObjects": ["'Storage_Actual_2024'", "'RegionTable'[region]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "REL_04 (UnfilteredRows=1098 === WithRegionFilter=1098)"
+    },
+    {
+      "id": "P4_008",
+      "category": "date_intelligence",
+      "question": "Show year-to-date storage_tb in Storage_Gold for 2024 using DateTable.",
+      "targetObjects": ["'Storage_Gold'[storage_tb]", "'DateTable'[Date]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "DI_02 (812245)"
+    },
+    {
+      "id": "P4_009",
+      "category": "date_intelligence",
+      "question": "Compare 2024 Storage_Gold storage_tb with the same period last year using DateTable.",
+      "targetObjects": ["'Storage_Gold'[storage_tb]", "'DateTable'[Date]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "DI_01 (PriorYear 2023 = 818598)"
+    },
+    {
+      "id": "P4_010",
+      "category": "date_intelligence",
+      "question": "What was the previous month Storage_Gold storage_tb for February 2024 using DateTable?",
+      "targetObjects": ["'Storage_Gold'[storage_tb]", "'DateTable'[Date]"],
+      "expectedResultStatus": "VERIFIED_IN_PHASE_3",
+      "verifiedReference": "DI_03 (Jan 2024 = 68459)"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Basic DAX",
+      "caseIds": ["GD001", "GD004", "GD006", "GD008", "GD010"],
+      "maxApiCalls": 5,
+      "offlineCases": 0
+    },
+    {
+      "stage": 2,
+      "name": "Filtering and Grouping",
+      "caseIds": ["GD011", "GD016", "GD053", "GD062", "GD064"],
+      "maxApiCalls": 5,
+      "offlineCases": 0
+    },
+    {
+      "stage": 3,
+      "name": "Measure Reuse and Relationship-Aware DAX",
+      "caseIds": ["P4_001", "P4_002", "P4_003", "P4_004", "P4_005", "P4_006", "P4_007"],
+      "maxApiCalls": 7,
+      "offlineCases": 0
+    },
+    {
+      "stage": 4,
+      "name": "Date Intelligence",
+      "caseIds": ["P4_008", "P4_009", "P4_010", "GD075"],
+      "maxApiCalls": 4,
+      "offlineCases": 0
+    },
+    {
+      "stage": 5,
+      "name": "Ranking, Complex DAX, and Unsupported Questions",
+      "caseIds": ["GD021", "GD024", "GD068", "GD070", "GD036", "GD038", "GD085", "GD086", "GD088"],
+      "maxApiCalls": 7,
+      "offlineCases": 2
+    }
+  ]
+}

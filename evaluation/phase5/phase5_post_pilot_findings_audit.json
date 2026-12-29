@@ -1,0 +1,37 @@
+{
+  "timestampUtc": "2026-12-29T10:42:00.000Z",
+  "mode": "offline_post_pilot_findings_audit",
+  "geminiCalls": 0,
+  "liveMcpCalls": 0,
+  "livePowerBiQueries": 0,
+  "task1_gd022_ranking_validation": {
+    "caseId": "GD022",
+    "question": "Rank all regions from highest to lowest total usage.",
+    "actualColumns": ["region", "TotalUsage", "Rank"],
+    "expectedColumns": ["region", "TotalUsage"],
+    "comparatorStatus": "PASS",
+    "comparatorWarning": "Extra actual column(s) ignored for value comparison: [Rank]",
+    "rankingVerificationStatus": "DERIVABLE_FROM_TRUSTED_PROVENANCE_NOT_AUTOMATICALLY_ASSERTED",
+    "trustedProvenance": "Gold_final.csv + Phase 2 live reference-DAX PASS (strictly distinct region totals: 209847261 > 209783526 > 209469235 -> Rank 1, 2, 3)",
+    "originalPassPreserved": true,
+    "goldenDatasetModified": false
+  },
+  "task2_execution_duration_investigation": {
+    "observedPilotDurationMs": 0,
+    "rootCauses": [
+      "server.cjs executeDax() reads payload.executionMetrics?.durationMs ?? 0 without measuring wall-clock duration around bridge.callTool('dax_query_operations'); when MCP omits executionMetrics.durationMs, server.cjs returns executionTimeMs: 0.",
+      "evaluation/phase5/run_phase5_live_pilot.cjs assigned durationMs: body.executionTimeMs ?? durationMs; because 0 is non-nullish, 0 overwrote the measured wall-clock elapsed time.",
+      "evaluation/phase5/phase5_runner.cjs runBatch() previously did not record wall-clock executionDurationMs around executeQueryFn()."
+    ],
+    "remediationImplemented": "Added wall-clock Date.now() timing in Phase5Runner.runBatch() preferring positive reported executionTimeMs or falling back to wall-clock elapsed ms, plus deterministic offline unit test (Test 31).",
+    "historicalLatencyRecoverable": false,
+    "historicalPilotFilesModified": false
+  },
+  "baselineIntegrity": {
+    "goldenDatasetV2Sha256": "f0ae829f47ca7e8d2a42fa569e263ed3e633f880c8f0de49024ef1489d095d08",
+    "phase4BudgetCallsDispatched": 109,
+    "phase4BudgetHalted": false,
+    "frozenV5Unchanged": true,
+    "promptV6Inactive": true
+  }
+}

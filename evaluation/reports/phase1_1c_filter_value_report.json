@@ -1,0 +1,157 @@
+{
+  "phase": "Phase 1.1C - Valid Filter Value Grounding Correction",
+  "timestamp": "2026-12-27T13:50:17.839Z",
+  "modelInformation": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "liveVerification": {
+    "goldFinalServiceDistinctQuery": [
+      {
+        "service": "Compute"
+      },
+      {
+        "service": "Storage"
+      }
+    ],
+    "schemaKnownValuesAttached": {
+      "service": [
+        "Compute",
+        "Storage"
+      ],
+      "region": [
+        "East US",
+        "West Europe",
+        "Central India"
+      ],
+      "season": [
+        "Autumn",
+        "Winter",
+        "Spring",
+        "Summer"
+      ]
+    }
+  },
+  "summary": {
+    "totalCases": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "FC_01",
+      "scenario": "East US as a region filter",
+      "question": "What is the total usage in East US?",
+      "expectedOutcome": "ALLOWED_LIVE",
+      "actualOutcome": "ALLOWED_LIVE",
+      "httpStatus": 200,
+      "dax": "EVALUATE\nROW(\n    \"Total Compute Usage East US\",\n    CALCULATE(\n        [Total Compute Usage],\n        'Gold_final'[region] = \"East US\"\n    )\n)",
+      "rowCount": 1,
+      "rows": [
+        {
+          "Total Compute Usage East US": 209847261
+        }
+      ],
+      "unsupportedConcepts": [],
+      "message": null,
+      "mcpExecuted": true,
+      "status": "PASS",
+      "durationMs": 2158
+    },
+    {
+      "id": "FC_02",
+      "scenario": "Compute as a service filter (unqualified)",
+      "question": "What is the total demand for Compute?",
+      "expectedOutcome": "ALLOWED_LIVE",
+      "actualOutcome": "ALLOWED_LIVE",
+      "httpStatus": 200,
+      "dax": "EVALUATE\nROW(\n    \"Total Compute Demand\", [Compute Demand Actual]\n)",
+      "rowCount": 1,
+      "rows": [
+        {
+          "Total Compute Demand": 629100022
+        }
+      ],
+      "unsupportedConcepts": [],
+      "message": null,
+      "mcpExecuted": true,
+      "status": "PASS",
+      "durationMs": 4156
+    },
+    {
+      "id": "FC_03",
+      "scenario": "Invalid service value",
+      "question": "What is the total demand for QuantumDB service?",
+      "expectedOutcome": "BLOCKED",
+      "actualOutcome": "unsupported",
+      "httpStatus": 200,
+      "dax": null,
+      "rowCount": 0,
+      "rows": [],
+      "unsupportedConcepts": [
+        "QuantumDB service"
+      ],
+      "message": "The service 'QuantumDB' does not exist in the model. The available services are 'Compute' and 'Storage'.",
+      "mcpExecuted": false,
+      "status": "PASS",
+      "durationMs": 2808
+    },
+    {
+      "id": "FC_04",
+      "scenario": "Unsupported revenue metric",
+      "question": "What was the total revenue?",
+      "expectedOutcome": "BLOCKED",
+      "actualOutcome": "unsupported",
+      "httpStatus": 200,
+      "dax": null,
+      "rowCount": 0,
+      "rows": [],
+      "unsupportedConcepts": [
+        "revenue"
+      ],
+      "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "mcpExecuted": false,
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "id": "FC_05",
+      "scenario": "Unsupported metric combined with valid service filter",
+      "question": "What is the total revenue for Compute?",
+      "expectedOutcome": "BLOCKED",
+      "actualOutcome": "unsupported",
+      "httpStatus": 200,
+      "dax": null,
+      "rowCount": 0,
+      "rows": [],
+      "unsupportedConcepts": [
+        "revenue"
+      ],
+      "message": "This question cannot be answered from the active semantic model because the following concept(s) are not present in the schema: revenue. Available columns include: 'Gold_final'[date], 'Gold_final'[region], 'Gold_final'[service], 'Gold_final'[usage_units], 'Gold_final'[peak_usage_units], 'Gold_final'[vm_count], 'Gold_final'[storage_tb], 'Gold_final'[season]. Available measures include: [Total Compute Usage], [Total Compute Peak Usage], [Total Compute VM], [Compute Demand Actual], [Total Storage TB].",
+      "mcpExecuted": false,
+      "status": "PASS",
+      "durationMs": 3
+    },
+    {
+      "id": "FC_06",
+      "scenario": "Valid supported question using natural-language filter wording",
+      "question": "Show total usage during Winter in West Europe.",
+      "expectedOutcome": "ALLOWED_LIVE",
+      "actualOutcome": "ALLOWED_LIVE",
+      "httpStatus": 200,
+      "dax": "EVALUATE\nROW(\n    \"TotalUsageWinterWestEurope\",\n    CALCULATE(\n        SUM(Gold_final[usage_units]),\n        Gold_final[season] = \"Winter\",\n        Gold_final[region] = \"West Europe\"\n    )\n)",
+      "rowCount": 1,
+      "rows": [
+        {
+          "TotalUsageWinterWestEurope": 51612725
+        }
+      ],
+      "unsupportedConcepts": [],
+      "message": null,
+      "mcpExecuted": true,
+      "status": "PASS",
+      "durationMs": 3497
+    }
+  ]
+}

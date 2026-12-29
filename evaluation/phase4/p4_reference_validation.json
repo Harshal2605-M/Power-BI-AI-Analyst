@@ -1,0 +1,64 @@
+{
+  "validationDate": "2026-12-27",
+  "model": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "controls": {
+    "mcpQueryCount": 6,
+    "geminiApiCalls": 0,
+    "apiAskCalls": 0,
+    "phase4EvaluationEnabled": false
+  },
+  "cases": {
+    "P4_003": {
+      "id": "P4_003",
+      "category": "existing_measure_reuse",
+      "question": "What is the storage percentage and economic impact score across the model?",
+      "status": "PASS",
+      "measures": [
+        {
+          "name": "Storage %",
+          "tableName": "Gold_final",
+          "isHidden": false,
+          "expression": "DIVIDE([Storage TB], [Total Compute Storage])"
+        },
+        {
+          "name": "Economic Impact Score",
+          "tableName": "Gold_final",
+          "isHidden": false,
+          "expression": "VAR Econ = AVERAGE(Gold_final[econ_index])\nVAR GDP = AVERAGE(Gold_final[gdp_growth]) * 10\nVAR Inflation = (100 - AVERAGE(Gold_final[inflation])) * 2\nVAR Competitor = AVERAGE(Gold_final[competitor_price_index])\nRETURN\nROUND( (Econ + GDP + Inflation + Competitor) / 4, 1)"
+        }
+      ],
+      "referenceDax": "EVALUATE ROW(\"StoragePct\", [Storage %], \"EconomicImpactScore\", [Economic Impact Score])",
+      "expectedResult": {
+        "StoragePct": 0.006507941278958273,
+        "EconomicImpactScore": 108.4
+      },
+      "tolerance": 0.00001
+    },
+    "P4_005": {
+      "id": "P4_005",
+      "category": "relationship_aware_dax",
+      "question": "Show forecasted storage from storage_12m_forecast grouped by RegionTable region.",
+      "status": "PASS",
+      "relationship": {
+        "fromTable": "storage_12m_forecast",
+        "fromColumn": "region",
+        "toTable": "RegionTable",
+        "toColumn": "region",
+        "cardinality": "Many-to-One",
+        "isActive": true,
+        "crossFilterDirection": "Single",
+        "securityFilteringBehavior": "OneDirection"
+      },
+      "referenceDax": "EVALUATE SUMMARIZECOLUMNS('RegionTable'[region], \"TotalForecast\", SUM('storage_12m_forecast'[forecast_storage_tb]))",
+      "expectedResult": [
+        { "region": "East US", "TotalForecast": 9106.53209956336 },
+        { "region": "West Europe", "TotalForecast": 8586.971722831016 },
+        { "region": "Central India", "TotalForecast": 8643.179963825683 }
+      ],
+      "tolerance": 0.00001
+    }
+  }
+}

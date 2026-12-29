@@ -1,4 +1,5 @@
 import type { DaxResult } from '../db/daxEngine';
+import type { DaxPlanSummary, QueryUnderstandingSummary } from './llmService';
 
 export interface GroundedQuery {
   question: string;
@@ -6,6 +7,8 @@ export interface GroundedQuery {
   category: 'general' | 'trend' | 'ranking' | 'distribution' | 'comparison' | 'summary';
   chartType: 'bar' | 'line' | 'donut' | 'table' | 'decomposition' | 'comparison';
   description: string;
+  queryUnderstanding?: QueryUnderstandingSummary | null;
+  daxPlan?: DaxPlanSummary | null;
 }
 
 // Generic starter repository - queries can also be generated dynamically

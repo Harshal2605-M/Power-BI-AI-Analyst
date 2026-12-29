@@ -1,0 +1,710 @@
+{
+  "extractedAt": "2026-12-20T17:05:03.246Z",
+  "connection": {
+    "modelIdentity": "PBIDesktop-demandforecastingazure-60593",
+    "dataSource": "localhost:60593",
+    "instances": [
+      {
+        "port": 60593,
+        "name": "demandforecastingazure",
+        "parentWindowTitle": "demandforecastingazure"
+      }
+    ]
+  },
+  "summary": {
+    "userTableCount": 2,
+    "userColumnCount": 27,
+    "userMeasureCount": 44,
+    "internalDateTableCount": 5,
+    "totalInfoMeasuresCount": 44,
+    "relationshipCount": 4
+  },
+  "userTables": [
+    {
+      "name": "Gold_final",
+      "tableId": 13,
+      "rowCount": 10962,
+      "isHidden": false,
+      "dataCategory": null,
+      "description": null,
+      "columnCount": 21,
+      "columns": [
+        {
+          "name": "date",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "description": null,
+          "formatString": "Long Date"
+        },
+        {
+          "name": "region",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "service",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "peak_usage_units",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "vm_count",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "storage_tb",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "season",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "econ_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "downtime_min",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "usage_lag_1",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "usage_lag_7",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "week_over_week_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "seasonality_factor",
+          "dataType": "Double",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "demand_actual",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "cloud_demand_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "gdp_growth",
+          "dataType": "Double",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "inflation",
+          "dataType": "Double",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "competitor_price_index",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        },
+        {
+          "name": "MonthYear",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "MonthYearSort",
+          "dataType": "Int64",
+          "isHidden": false,
+          "description": null,
+          "formatString": "0"
+        }
+      ]
+    },
+    {
+      "name": "Query1",
+      "tableId": 8979,
+      "rowCount": 3,
+      "isHidden": false,
+      "dataCategory": null,
+      "description": null,
+      "columnCount": 6,
+      "columns": [
+        {
+          "name": "Name",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "Extension",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        },
+        {
+          "name": "Date accessed",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "description": null,
+          "formatString": "General Date"
+        },
+        {
+          "name": "Date modified",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "description": null,
+          "formatString": "General Date"
+        },
+        {
+          "name": "Date created",
+          "dataType": "DateTime",
+          "isHidden": false,
+          "description": null,
+          "formatString": "General Date"
+        },
+        {
+          "name": "Folder Path",
+          "dataType": "String",
+          "isHidden": false,
+          "description": null,
+          "formatString": null
+        }
+      ]
+    }
+  ],
+  "userMeasures": [
+    {
+      "name": "Total Compute Usage",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Total Compute Peak Usage",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[peak_usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Total Compute VM",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[vm_count]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Compute Demand Actual",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[demand_actual]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Total Storage TB",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Total Storage Downtime",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[downtime_min]),\n    Gold_final[service] = \"Storage\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Avg Cloud Demand Index",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nAVERAGE(Gold_final[cloud_demand_index])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Region Demand Growth %",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nAVERAGE(Gold_final[week_over_week_growth])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Latest Demand",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[demand_actual]),\n    Gold_final[date] = MAX(Gold_final[date])\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Growth Label",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR Growth = [Region Demand Growth %]   -- your existing measure\nRETURN\nIF (\n    Growth >= 0,\n    \"▲ \" & FORMAT(Growth, \"0.0\") & \"%\",\n    \"▼ \" & FORMAT(ABS(Growth), \"0.0\") & \"%\"\n)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Economic Impact Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR Econ = AVERAGE(Gold_final[econ_index])\nVAR GDP = AVERAGE(Gold_final[gdp_growth]) * 10\nVAR Inflation = (100 - AVERAGE(Gold_final[inflation])) * 2\nVAR Competitor = AVERAGE(Gold_final[competitor_price_index])\nRETURN\nROUND( (Econ + GDP + Inflation + Competitor) / 4, 1)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Economic Impact Target",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "100\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Top Compute Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalUsage\", CALCULATE(SUM(Gold_final[usage_units]), Gold_final[service] = \"Compute\")\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalUsage], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Regional Peak Usage",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[peak_usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Top Storage Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalStorageTB\",\n            CALCULATE(\n                SUM(Gold_final[storage_tb]),\n                Gold_final[service] = \"Storage\"\n            )\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalStorageTB], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Top Demand Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalDemand\", SUM(Gold_final[demand_actual])\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalDemand], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Top Peak Usage Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"TotalPeakUsage\",\n            CALCULATE(\n                SUM(Gold_final[peak_usage_units]),\n                Gold_final[service] = \"Compute\"\n            )\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [TotalPeakUsage], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Top Cloud Demand Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"AvgCloudDemand\", AVERAGE(Gold_final[cloud_demand_index])\n    )\nVAR TopRow =\n    TOPN(1, SummaryTable, [AvgCloudDemand], DESC)\nRETURN\nCONCATENATEX(TopRow, Gold_final[region], \", \")\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 2
+    },
+    {
+      "name": "Top Cloud Demand Value",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR SummaryTable =\n    ADDCOLUMNS(\n        SUMMARIZE(Gold_final, Gold_final[region]),\n        \"AvgCloudDemand\", AVERAGE(Gold_final[cloud_demand_index])\n    )\nVAR TopRow = TOPN(1, SummaryTable, [AvgCloudDemand], DESC)\nRETURN\nMAXX(TopRow, [AvgCloudDemand])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Usage Storage Combined Value",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nIF (\n    SELECTEDVALUE(Gold_final[service]) = \"Compute\",\n    SUM(Gold_final[usage_units]),\n    SUM(Gold_final[storage_tb])\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Compute Usage",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Storage Capacity (TB)",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Compute Usage 2",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Storage TB",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Total Compute Storage",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\n[Compute Usage 2] + [Storage TB]\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Storage %",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE([Storage TB], [Total Compute Storage])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Compute Scaled",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR MaxCompute = CALCULATE(MAX(Gold_final[usage_units]), ALL(Gold_final))\nRETURN DIVIDE(SUM(Gold_final[usage_units]), MaxCompute)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Storage Scaled",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nVAR MaxStorage = CALCULATE(MAX(Gold_final[storage_tb]), ALL(Gold_final))\nRETURN DIVIDE(SUM(Gold_final[storage_tb]), MaxStorage)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Combined Normalized Total",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\n[Compute Scaled] + [Storage Scaled]\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Compute1 %",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE([Compute Scaled], [Combined Normalized Total])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Storage1 %",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE([Storage Scaled], [Combined Normalized Total])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Compute Usage by Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[usage_units]),\n    Gold_final[service] = \"Compute\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Storage TB by Region",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    SUM(Gold_final[storage_tb]),\n    Gold_final[service] = \"Storage\"\n)\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Regional Growth %",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nCALCULATE(\n    AVERAGE(Gold_final[week_over_week_growth])\n)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Region Performance Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\n([Compute Usage by Region] * 0.5) +\n([Storage TB by Region] * 0.3) +\n([Regional Growth %] * 0.2)\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Region Performance Target",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "100\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Compute Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE([Compute Usage by Region], CALCULATE(MAX(Gold_final[usage_units]), ALL(Gold_final))) * 100\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Storage Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE([Storage TB by Region], CALCULATE(MAX(Gold_final[storage_tb]), ALL(Gold_final))) * 100\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Growth Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nAVERAGE(Gold_final[week_over_week_growth])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Measure",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": null,
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Region Performance Score2",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\n[Compute Score] * 0.5 +\n[Storage Score] * 0.3 +\n[Growth Score] * 0.2\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Total Demand",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "SUM(Gold_final[demand_actual])\n",
+      "description": null,
+      "formatString": "0",
+      "isHidden": false,
+      "dataType": 6
+    },
+    {
+      "name": "Avg Cloud Index",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "AVERAGE(Gold_final[cloud_demand_index])\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    },
+    {
+      "name": "Demand Score",
+      "tableName": "Gold_final",
+      "isInternalDateTableMeasure": false,
+      "expression": "\nDIVIDE(\n    [Total Demand],\n    CALCULATE(\n        MAXX(ALL(Gold_final[region]), [Total Demand])\n    )\n) * 100\n",
+      "description": null,
+      "formatString": null,
+      "isHidden": false,
+      "dataType": 8
+    }
+  ],
+  "internalDateTables": [
+    {
+      "name": "DateTableTemplate_4ef39fed-cc38-43ac-b196-be93ad3abdcf",
+      "rowCount": 1,
+      "isHidden": true,
+      "columnCount": 7
+    },
+    {
+      "name": "LocalDateTable_8affabef-27da-4999-8aeb-c528d3f2a790",
+      "rowCount": 1827,
+      "isHidden": true,
+      "columnCount": 7
+    },
+    {
+      "name": "LocalDateTable_e37f5cb1-f83e-4d68-8f61-11f092bb87a3",
+      "rowCount": 366,
+      "isHidden": true,
+      "columnCount": 7
+    },
+    {
+      "name": "LocalDateTable_e30a620a-c49c-428a-b88c-e8fa80aa9bbf",
+      "rowCount": 365,
+      "isHidden": true,
+      "columnCount": 7
+    },
+    {
+      "name": "LocalDateTable_62d2f13e-0a24-412d-b44a-f465b7723003",
+      "rowCount": 366,
+      "isHidden": true,
+      "columnCount": 7
+    }
+  ],
+  "internalDateMeasuresNote": "0 measures exist inside internal LocalDateTable_/DateTableTemplate_ tables (omitted from userMeasures; 44 user measures found)."
+}

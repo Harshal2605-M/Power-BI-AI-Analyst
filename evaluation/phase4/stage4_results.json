@@ -1,0 +1,1729 @@
+{
+  "stage": "Phase 4 - Stage 4 Date Intelligence Pilot",
+  "timestamp": "2026-12-27T19:24:01.204Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v4",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 21,
+    "after": 24,
+    "dispatchedInRun": 3,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false,
+    "haltedReason": null
+  },
+  "cachePrecheck": [
+    {
+      "id": "P4_008",
+      "cached": false
+    },
+    {
+      "id": "P4_009",
+      "cached": false
+    },
+    {
+      "id": "P4_010",
+      "cached": false
+    }
+  ],
+  "cacheHits": 0,
+  "mcpExecutionCount": 1,
+  "http429Occurred": false,
+  "stage5Executed": false,
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "executionSuccess": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "semanticResultAccuracy": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "failureBreakdown": {
+      "generation_failure": 0,
+      "object_validation_failure": 0,
+      "intent_grounding_failure": 2,
+      "execution_blocked_by_validation": 2,
+      "execution_failure": 0,
+      "semantic_mismatch": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "P4_008",
+      "category": "date_intelligence",
+      "question": "Show year-to-date storage_tb in Storage_Gold for 2024 using DateTable.",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "PASS",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9602,
+        "completionTokens": 207,
+        "totalTokens": 9809
+      },
+      "generatedDax": "EVALUATE\nCALCULATETABLE(\n    ADDCOLUMNS(\n        SUMMARIZE('Storage_Gold', 'DateTable'[Date]),\n        \"YTD Storage TB\", TOTALYTD(SUM('Storage_Gold'[storage_tb]), 'DateTable'[Date])\n    ),\n    YEAR('DateTable'[Date]) = 2024\n)",
+      "dateInspection": {
+        "usesDateTable": true,
+        "usesExpectedTimeIntelFn": true,
+        "connectedToStorageGold": true
+      },
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "Date": "2024-01-01T00:00:00",
+          "YTD Storage TB": 2533
+        },
+        {
+          "Date": "2024-01-02T00:00:00",
+          "YTD Storage TB": 4426
+        },
+        {
+          "Date": "2024-01-03T00:00:00",
+          "YTD Storage TB": 6692
+        },
+        {
+          "Date": "2024-01-04T00:00:00",
+          "YTD Storage TB": 9126
+        },
+        {
+          "Date": "2024-01-05T00:00:00",
+          "YTD Storage TB": 11551
+        },
+        {
+          "Date": "2024-01-06T00:00:00",
+          "YTD Storage TB": 13749
+        },
+        {
+          "Date": "2024-01-07T00:00:00",
+          "YTD Storage TB": 15804
+        },
+        {
+          "Date": "2024-01-08T00:00:00",
+          "YTD Storage TB": 17415
+        },
+        {
+          "Date": "2024-01-09T00:00:00",
+          "YTD Storage TB": 19827
+        },
+        {
+          "Date": "2024-01-10T00:00:00",
+          "YTD Storage TB": 22099
+        },
+        {
+          "Date": "2024-01-11T00:00:00",
+          "YTD Storage TB": 23770
+        },
+        {
+          "Date": "2024-01-12T00:00:00",
+          "YTD Storage TB": 26679
+        },
+        {
+          "Date": "2024-01-13T00:00:00",
+          "YTD Storage TB": 28993
+        },
+        {
+          "Date": "2024-01-14T00:00:00",
+          "YTD Storage TB": 31303
+        },
+        {
+          "Date": "2024-01-15T00:00:00",
+          "YTD Storage TB": 33895
+        },
+        {
+          "Date": "2024-01-16T00:00:00",
+          "YTD Storage TB": 35516
+        },
+        {
+          "Date": "2024-01-17T00:00:00",
+          "YTD Storage TB": 37274
+        },
+        {
+          "Date": "2024-01-18T00:00:00",
+          "YTD Storage TB": 39653
+        },
+        {
+          "Date": "2024-01-19T00:00:00",
+          "YTD Storage TB": 42682
+        },
+        {
+          "Date": "2024-01-20T00:00:00",
+          "YTD Storage TB": 44380
+        },
+        {
+          "Date": "2024-01-21T00:00:00",
+          "YTD Storage TB": 46561
+        },
+        {
+          "Date": "2024-01-22T00:00:00",
+          "YTD Storage TB": 49569
+        },
+        {
+          "Date": "2024-01-23T00:00:00",
+          "YTD Storage TB": 51727
+        },
+        {
+          "Date": "2024-01-24T00:00:00",
+          "YTD Storage TB": 53408
+        },
+        {
+          "Date": "2024-01-25T00:00:00",
+          "YTD Storage TB": 54651
+        },
+        {
+          "Date": "2024-01-26T00:00:00",
+          "YTD Storage TB": 56830
+        },
+        {
+          "Date": "2024-01-27T00:00:00",
+          "YTD Storage TB": 59625
+        },
+        {
+          "Date": "2024-01-28T00:00:00",
+          "YTD Storage TB": 61424
+        },
+        {
+          "Date": "2024-01-29T00:00:00",
+          "YTD Storage TB": 63583
+        },
+        {
+          "Date": "2024-01-30T00:00:00",
+          "YTD Storage TB": 65968
+        },
+        {
+          "Date": "2024-01-31T00:00:00",
+          "YTD Storage TB": 68459
+        },
+        {
+          "Date": "2024-02-01T00:00:00",
+          "YTD Storage TB": 71251
+        },
+        {
+          "Date": "2024-02-02T00:00:00",
+          "YTD Storage TB": 73676
+        },
+        {
+          "Date": "2024-02-03T00:00:00",
+          "YTD Storage TB": 76150
+        },
+        {
+          "Date": "2024-02-04T00:00:00",
+          "YTD Storage TB": 78053
+        },
+        {
+          "Date": "2024-02-05T00:00:00",
+          "YTD Storage TB": 80387
+        },
+        {
+          "Date": "2024-02-06T00:00:00",
+          "YTD Storage TB": 82489
+        },
+        {
+          "Date": "2024-02-07T00:00:00",
+          "YTD Storage TB": 84632
+        },
+        {
+          "Date": "2024-02-08T00:00:00",
+          "YTD Storage TB": 87304
+        },
+        {
+          "Date": "2024-02-09T00:00:00",
+          "YTD Storage TB": 89704
+        },
+        {
+          "Date": "2024-02-10T00:00:00",
+          "YTD Storage TB": 91572
+        },
+        {
+          "Date": "2024-02-11T00:00:00",
+          "YTD Storage TB": 93242
+        },
+        {
+          "Date": "2024-02-12T00:00:00",
+          "YTD Storage TB": 95809
+        },
+        {
+          "Date": "2024-02-13T00:00:00",
+          "YTD Storage TB": 97662
+        },
+        {
+          "Date": "2024-02-14T00:00:00",
+          "YTD Storage TB": 100406
+        },
+        {
+          "Date": "2024-02-15T00:00:00",
+          "YTD Storage TB": 102791
+        },
+        {
+          "Date": "2024-02-16T00:00:00",
+          "YTD Storage TB": 104436
+        },
+        {
+          "Date": "2024-02-17T00:00:00",
+          "YTD Storage TB": 107080
+        },
+        {
+          "Date": "2024-02-18T00:00:00",
+          "YTD Storage TB": 109342
+        },
+        {
+          "Date": "2024-02-19T00:00:00",
+          "YTD Storage TB": 111873
+        },
+        {
+          "Date": "2024-02-20T00:00:00",
+          "YTD Storage TB": 114268
+        },
+        {
+          "Date": "2024-02-21T00:00:00",
+          "YTD Storage TB": 116463
+        },
+        {
+          "Date": "2024-02-22T00:00:00",
+          "YTD Storage TB": 117666
+        },
+        {
+          "Date": "2024-02-23T00:00:00",
+          "YTD Storage TB": 120472
+        },
+        {
+          "Date": "2024-02-24T00:00:00",
+          "YTD Storage TB": 122393
+        },
+        {
+          "Date": "2024-02-25T00:00:00",
+          "YTD Storage TB": 124890
+        },
+        {
+          "Date": "2024-02-26T00:00:00",
+          "YTD Storage TB": 127318
+        },
+        {
+          "Date": "2024-02-27T00:00:00",
+          "YTD Storage TB": 129152
+        },
+        {
+          "Date": "2024-02-28T00:00:00",
+          "YTD Storage TB": 130924
+        },
+        {
+          "Date": "2024-02-29T00:00:00",
+          "YTD Storage TB": 133059
+        },
+        {
+          "Date": "2024-03-01T00:00:00",
+          "YTD Storage TB": 135293
+        },
+        {
+          "Date": "2024-03-02T00:00:00",
+          "YTD Storage TB": 137669
+        },
+        {
+          "Date": "2024-03-03T00:00:00",
+          "YTD Storage TB": 139024
+        },
+        {
+          "Date": "2024-03-04T00:00:00",
+          "YTD Storage TB": 140511
+        },
+        {
+          "Date": "2024-03-05T00:00:00",
+          "YTD Storage TB": 143222
+        },
+        {
+          "Date": "2024-03-06T00:00:00",
+          "YTD Storage TB": 144858
+        },
+        {
+          "Date": "2024-03-07T00:00:00",
+          "YTD Storage TB": 146542
+        },
+        {
+          "Date": "2024-03-08T00:00:00",
+          "YTD Storage TB": 149192
+        },
+        {
+          "Date": "2024-03-09T00:00:00",
+          "YTD Storage TB": 151677
+        },
+        {
+          "Date": "2024-03-10T00:00:00",
+          "YTD Storage TB": 154279
+        },
+        {
+          "Date": "2024-03-11T00:00:00",
+          "YTD Storage TB": 156895
+        },
+        {
+          "Date": "2024-03-12T00:00:00",
+          "YTD Storage TB": 158828
+        },
+        {
+          "Date": "2024-03-13T00:00:00",
+          "YTD Storage TB": 161352
+        },
+        {
+          "Date": "2024-03-14T00:00:00",
+          "YTD Storage TB": 164008
+        },
+        {
+          "Date": "2024-03-15T00:00:00",
+          "YTD Storage TB": 166535
+        },
+        {
+          "Date": "2024-03-16T00:00:00",
+          "YTD Storage TB": 168771
+        },
+        {
+          "Date": "2024-03-17T00:00:00",
+          "YTD Storage TB": 171099
+        },
+        {
+          "Date": "2024-03-18T00:00:00",
+          "YTD Storage TB": 173417
+        },
+        {
+          "Date": "2024-03-19T00:00:00",
+          "YTD Storage TB": 175921
+        },
+        {
+          "Date": "2024-03-20T00:00:00",
+          "YTD Storage TB": 178569
+        },
+        {
+          "Date": "2024-03-21T00:00:00",
+          "YTD Storage TB": 180822
+        },
+        {
+          "Date": "2024-03-22T00:00:00",
+          "YTD Storage TB": 182231
+        },
+        {
+          "Date": "2024-03-23T00:00:00",
+          "YTD Storage TB": 184626
+        },
+        {
+          "Date": "2024-03-24T00:00:00",
+          "YTD Storage TB": 186825
+        },
+        {
+          "Date": "2024-03-25T00:00:00",
+          "YTD Storage TB": 188312
+        },
+        {
+          "Date": "2024-03-26T00:00:00",
+          "YTD Storage TB": 190492
+        },
+        {
+          "Date": "2024-03-27T00:00:00",
+          "YTD Storage TB": 192621
+        },
+        {
+          "Date": "2024-03-28T00:00:00",
+          "YTD Storage TB": 194903
+        },
+        {
+          "Date": "2024-03-29T00:00:00",
+          "YTD Storage TB": 196935
+        },
+        {
+          "Date": "2024-03-30T00:00:00",
+          "YTD Storage TB": 199963
+        },
+        {
+          "Date": "2024-03-31T00:00:00",
+          "YTD Storage TB": 202203
+        },
+        {
+          "Date": "2024-04-01T00:00:00",
+          "YTD Storage TB": 204269
+        },
+        {
+          "Date": "2024-04-02T00:00:00",
+          "YTD Storage TB": 206305
+        },
+        {
+          "Date": "2024-04-03T00:00:00",
+          "YTD Storage TB": 208899
+        },
+        {
+          "Date": "2024-04-04T00:00:00",
+          "YTD Storage TB": 210732
+        },
+        {
+          "Date": "2024-04-05T00:00:00",
+          "YTD Storage TB": 213179
+        },
+        {
+          "Date": "2024-04-06T00:00:00",
+          "YTD Storage TB": 215136
+        },
+        {
+          "Date": "2024-04-07T00:00:00",
+          "YTD Storage TB": 217677
+        },
+        {
+          "Date": "2024-04-08T00:00:00",
+          "YTD Storage TB": 220138
+        },
+        {
+          "Date": "2024-04-09T00:00:00",
+          "YTD Storage TB": 222608
+        },
+        {
+          "Date": "2024-04-10T00:00:00",
+          "YTD Storage TB": 225193
+        },
+        {
+          "Date": "2024-04-11T00:00:00",
+          "YTD Storage TB": 226702
+        },
+        {
+          "Date": "2024-04-12T00:00:00",
+          "YTD Storage TB": 229107
+        },
+        {
+          "Date": "2024-04-13T00:00:00",
+          "YTD Storage TB": 231022
+        },
+        {
+          "Date": "2024-04-14T00:00:00",
+          "YTD Storage TB": 233552
+        },
+        {
+          "Date": "2024-04-15T00:00:00",
+          "YTD Storage TB": 235538
+        },
+        {
+          "Date": "2024-04-16T00:00:00",
+          "YTD Storage TB": 237985
+        },
+        {
+          "Date": "2024-04-17T00:00:00",
+          "YTD Storage TB": 240407
+        },
+        {
+          "Date": "2024-04-18T00:00:00",
+          "YTD Storage TB": 242211
+        },
+        {
+          "Date": "2024-04-19T00:00:00",
+          "YTD Storage TB": 245187
+        },
+        {
+          "Date": "2024-04-20T00:00:00",
+          "YTD Storage TB": 247296
+        },
+        {
+          "Date": "2024-04-21T00:00:00",
+          "YTD Storage TB": 249184
+        },
+        {
+          "Date": "2024-04-22T00:00:00",
+          "YTD Storage TB": 250971
+        },
+        {
+          "Date": "2024-04-23T00:00:00",
+          "YTD Storage TB": 253351
+        },
+        {
+          "Date": "2024-04-24T00:00:00",
+          "YTD Storage TB": 255321
+        },
+        {
+          "Date": "2024-04-25T00:00:00",
+          "YTD Storage TB": 257469
+        },
+        {
+          "Date": "2024-04-26T00:00:00",
+          "YTD Storage TB": 259298
+        },
+        {
+          "Date": "2024-04-27T00:00:00",
+          "YTD Storage TB": 261980
+        },
+        {
+          "Date": "2024-04-28T00:00:00",
+          "YTD Storage TB": 263895
+        },
+        {
+          "Date": "2024-04-29T00:00:00",
+          "YTD Storage TB": 265682
+        },
+        {
+          "Date": "2024-04-30T00:00:00",
+          "YTD Storage TB": 267836
+        },
+        {
+          "Date": "2024-05-01T00:00:00",
+          "YTD Storage TB": 270297
+        },
+        {
+          "Date": "2024-05-02T00:00:00",
+          "YTD Storage TB": 272350
+        },
+        {
+          "Date": "2024-05-03T00:00:00",
+          "YTD Storage TB": 274720
+        },
+        {
+          "Date": "2024-05-04T00:00:00",
+          "YTD Storage TB": 277076
+        },
+        {
+          "Date": "2024-05-05T00:00:00",
+          "YTD Storage TB": 279047
+        },
+        {
+          "Date": "2024-05-06T00:00:00",
+          "YTD Storage TB": 281452
+        },
+        {
+          "Date": "2024-05-07T00:00:00",
+          "YTD Storage TB": 283267
+        },
+        {
+          "Date": "2024-05-08T00:00:00",
+          "YTD Storage TB": 285026
+        },
+        {
+          "Date": "2024-05-09T00:00:00",
+          "YTD Storage TB": 287790
+        },
+        {
+          "Date": "2024-05-10T00:00:00",
+          "YTD Storage TB": 288901
+        },
+        {
+          "Date": "2024-05-11T00:00:00",
+          "YTD Storage TB": 291680
+        },
+        {
+          "Date": "2024-05-12T00:00:00",
+          "YTD Storage TB": 293346
+        },
+        {
+          "Date": "2024-05-13T00:00:00",
+          "YTD Storage TB": 296582
+        },
+        {
+          "Date": "2024-05-14T00:00:00",
+          "YTD Storage TB": 299001
+        },
+        {
+          "Date": "2024-05-15T00:00:00",
+          "YTD Storage TB": 301504
+        },
+        {
+          "Date": "2024-05-16T00:00:00",
+          "YTD Storage TB": 304096
+        },
+        {
+          "Date": "2024-05-17T00:00:00",
+          "YTD Storage TB": 305888
+        },
+        {
+          "Date": "2024-05-18T00:00:00",
+          "YTD Storage TB": 307330
+        },
+        {
+          "Date": "2024-05-19T00:00:00",
+          "YTD Storage TB": 309929
+        },
+        {
+          "Date": "2024-05-20T00:00:00",
+          "YTD Storage TB": 312256
+        },
+        {
+          "Date": "2024-05-21T00:00:00",
+          "YTD Storage TB": 314872
+        },
+        {
+          "Date": "2024-05-22T00:00:00",
+          "YTD Storage TB": 316686
+        },
+        {
+          "Date": "2024-05-23T00:00:00",
+          "YTD Storage TB": 319262
+        },
+        {
+          "Date": "2024-05-24T00:00:00",
+          "YTD Storage TB": 321542
+        },
+        {
+          "Date": "2024-05-25T00:00:00",
+          "YTD Storage TB": 323661
+        },
+        {
+          "Date": "2024-05-26T00:00:00",
+          "YTD Storage TB": 326303
+        },
+        {
+          "Date": "2024-05-27T00:00:00",
+          "YTD Storage TB": 328020
+        },
+        {
+          "Date": "2024-05-28T00:00:00",
+          "YTD Storage TB": 330902
+        },
+        {
+          "Date": "2024-05-29T00:00:00",
+          "YTD Storage TB": 332717
+        },
+        {
+          "Date": "2024-05-30T00:00:00",
+          "YTD Storage TB": 335147
+        },
+        {
+          "Date": "2024-05-31T00:00:00",
+          "YTD Storage TB": 336891
+        },
+        {
+          "Date": "2024-06-01T00:00:00",
+          "YTD Storage TB": 339418
+        },
+        {
+          "Date": "2024-06-02T00:00:00",
+          "YTD Storage TB": 342217
+        },
+        {
+          "Date": "2024-06-03T00:00:00",
+          "YTD Storage TB": 344862
+        },
+        {
+          "Date": "2024-06-04T00:00:00",
+          "YTD Storage TB": 346402
+        },
+        {
+          "Date": "2024-06-05T00:00:00",
+          "YTD Storage TB": 348325
+        },
+        {
+          "Date": "2024-06-06T00:00:00",
+          "YTD Storage TB": 350783
+        },
+        {
+          "Date": "2024-06-07T00:00:00",
+          "YTD Storage TB": 352767
+        },
+        {
+          "Date": "2024-06-08T00:00:00",
+          "YTD Storage TB": 355325
+        },
+        {
+          "Date": "2024-06-09T00:00:00",
+          "YTD Storage TB": 357866
+        },
+        {
+          "Date": "2024-06-10T00:00:00",
+          "YTD Storage TB": 360392
+        },
+        {
+          "Date": "2024-06-11T00:00:00",
+          "YTD Storage TB": 362660
+        },
+        {
+          "Date": "2024-06-12T00:00:00",
+          "YTD Storage TB": 364535
+        },
+        {
+          "Date": "2024-06-13T00:00:00",
+          "YTD Storage TB": 367820
+        },
+        {
+          "Date": "2024-06-14T00:00:00",
+          "YTD Storage TB": 370222
+        },
+        {
+          "Date": "2024-06-15T00:00:00",
+          "YTD Storage TB": 372785
+        },
+        {
+          "Date": "2024-06-16T00:00:00",
+          "YTD Storage TB": 375565
+        },
+        {
+          "Date": "2024-06-17T00:00:00",
+          "YTD Storage TB": 378498
+        },
+        {
+          "Date": "2024-06-18T00:00:00",
+          "YTD Storage TB": 380895
+        },
+        {
+          "Date": "2024-06-19T00:00:00",
+          "YTD Storage TB": 383680
+        },
+        {
+          "Date": "2024-06-20T00:00:00",
+          "YTD Storage TB": 385662
+        },
+        {
+          "Date": "2024-06-21T00:00:00",
+          "YTD Storage TB": 388927
+        },
+        {
+          "Date": "2024-06-22T00:00:00",
+          "YTD Storage TB": 390787
+        },
+        {
+          "Date": "2024-06-23T00:00:00",
+          "YTD Storage TB": 392230
+        },
+        {
+          "Date": "2024-06-24T00:00:00",
+          "YTD Storage TB": 394168
+        },
+        {
+          "Date": "2024-06-25T00:00:00",
+          "YTD Storage TB": 396367
+        },
+        {
+          "Date": "2024-06-26T00:00:00",
+          "YTD Storage TB": 398236
+        },
+        {
+          "Date": "2024-06-27T00:00:00",
+          "YTD Storage TB": 400674
+        },
+        {
+          "Date": "2024-06-28T00:00:00",
+          "YTD Storage TB": 402017
+        },
+        {
+          "Date": "2024-06-29T00:00:00",
+          "YTD Storage TB": 403859
+        },
+        {
+          "Date": "2024-06-30T00:00:00",
+          "YTD Storage TB": 406202
+        },
+        {
+          "Date": "2024-07-01T00:00:00",
+          "YTD Storage TB": 407995
+        },
+        {
+          "Date": "2024-07-02T00:00:00",
+          "YTD Storage TB": 409590
+        },
+        {
+          "Date": "2024-07-03T00:00:00",
+          "YTD Storage TB": 411940
+        },
+        {
+          "Date": "2024-07-04T00:00:00",
+          "YTD Storage TB": 414386
+        },
+        {
+          "Date": "2024-07-05T00:00:00",
+          "YTD Storage TB": 415949
+        },
+        {
+          "Date": "2024-07-06T00:00:00",
+          "YTD Storage TB": 417682
+        },
+        {
+          "Date": "2024-07-07T00:00:00",
+          "YTD Storage TB": 419904
+        },
+        {
+          "Date": "2024-07-08T00:00:00",
+          "YTD Storage TB": 421354
+        },
+        {
+          "Date": "2024-07-09T00:00:00",
+          "YTD Storage TB": 423249
+        },
+        {
+          "Date": "2024-07-10T00:00:00",
+          "YTD Storage TB": 425309
+        },
+        {
+          "Date": "2024-07-11T00:00:00",
+          "YTD Storage TB": 427081
+        },
+        {
+          "Date": "2024-07-12T00:00:00",
+          "YTD Storage TB": 429078
+        },
+        {
+          "Date": "2024-07-13T00:00:00",
+          "YTD Storage TB": 431433
+        },
+        {
+          "Date": "2024-07-14T00:00:00",
+          "YTD Storage TB": 434067
+        },
+        {
+          "Date": "2024-07-15T00:00:00",
+          "YTD Storage TB": 435458
+        },
+        {
+          "Date": "2024-07-16T00:00:00",
+          "YTD Storage TB": 437144
+        },
+        {
+          "Date": "2024-07-17T00:00:00",
+          "YTD Storage TB": 440228
+        },
+        {
+          "Date": "2024-07-18T00:00:00",
+          "YTD Storage TB": 443190
+        },
+        {
+          "Date": "2024-07-19T00:00:00",
+          "YTD Storage TB": 445125
+        },
+        {
+          "Date": "2024-07-20T00:00:00",
+          "YTD Storage TB": 447688
+        },
+        {
+          "Date": "2024-07-21T00:00:00",
+          "YTD Storage TB": 449958
+        },
+        {
+          "Date": "2024-07-22T00:00:00",
+          "YTD Storage TB": 451658
+        },
+        {
+          "Date": "2024-07-23T00:00:00",
+          "YTD Storage TB": 453693
+        },
+        {
+          "Date": "2024-07-24T00:00:00",
+          "YTD Storage TB": 455780
+        },
+        {
+          "Date": "2024-07-25T00:00:00",
+          "YTD Storage TB": 457943
+        },
+        {
+          "Date": "2024-07-26T00:00:00",
+          "YTD Storage TB": 460052
+        },
+        {
+          "Date": "2024-07-27T00:00:00",
+          "YTD Storage TB": 462354
+        },
+        {
+          "Date": "2024-07-28T00:00:00",
+          "YTD Storage TB": 464638
+        },
+        {
+          "Date": "2024-07-29T00:00:00",
+          "YTD Storage TB": 467902
+        },
+        {
+          "Date": "2024-07-30T00:00:00",
+          "YTD Storage TB": 470428
+        },
+        {
+          "Date": "2024-07-31T00:00:00",
+          "YTD Storage TB": 472647
+        },
+        {
+          "Date": "2024-08-01T00:00:00",
+          "YTD Storage TB": 475114
+        },
+        {
+          "Date": "2024-08-02T00:00:00",
+          "YTD Storage TB": 477611
+        },
+        {
+          "Date": "2024-08-03T00:00:00",
+          "YTD Storage TB": 479388
+        },
+        {
+          "Date": "2024-08-04T00:00:00",
+          "YTD Storage TB": 481494
+        },
+        {
+          "Date": "2024-08-05T00:00:00",
+          "YTD Storage TB": 483554
+        },
+        {
+          "Date": "2024-08-06T00:00:00",
+          "YTD Storage TB": 485385
+        },
+        {
+          "Date": "2024-08-07T00:00:00",
+          "YTD Storage TB": 487572
+        },
+        {
+          "Date": "2024-08-08T00:00:00",
+          "YTD Storage TB": 489863
+        },
+        {
+          "Date": "2024-08-09T00:00:00",
+          "YTD Storage TB": 492078
+        },
+        {
+          "Date": "2024-08-10T00:00:00",
+          "YTD Storage TB": 494135
+        },
+        {
+          "Date": "2024-08-11T00:00:00",
+          "YTD Storage TB": 496510
+        },
+        {
+          "Date": "2024-08-12T00:00:00",
+          "YTD Storage TB": 497785
+        },
+        {
+          "Date": "2024-08-13T00:00:00",
+          "YTD Storage TB": 499524
+        },
+        {
+          "Date": "2024-08-14T00:00:00",
+          "YTD Storage TB": 502711
+        },
+        {
+          "Date": "2024-08-15T00:00:00",
+          "YTD Storage TB": 504317
+        },
+        {
+          "Date": "2024-08-16T00:00:00",
+          "YTD Storage TB": 506339
+        },
+        {
+          "Date": "2024-08-17T00:00:00",
+          "YTD Storage TB": 509168
+        },
+        {
+          "Date": "2024-08-18T00:00:00",
+          "YTD Storage TB": 511732
+        },
+        {
+          "Date": "2024-08-19T00:00:00",
+          "YTD Storage TB": 513569
+        },
+        {
+          "Date": "2024-08-20T00:00:00",
+          "YTD Storage TB": 515476
+        },
+        {
+          "Date": "2024-08-21T00:00:00",
+          "YTD Storage TB": 517379
+        },
+        {
+          "Date": "2024-08-22T00:00:00",
+          "YTD Storage TB": 519234
+        },
+        {
+          "Date": "2024-08-23T00:00:00",
+          "YTD Storage TB": 520993
+        },
+        {
+          "Date": "2024-08-24T00:00:00",
+          "YTD Storage TB": 522846
+        },
+        {
+          "Date": "2024-08-25T00:00:00",
+          "YTD Storage TB": 525196
+        },
+        {
+          "Date": "2024-08-26T00:00:00",
+          "YTD Storage TB": 527653
+        },
+        {
+          "Date": "2024-08-27T00:00:00",
+          "YTD Storage TB": 530795
+        },
+        {
+          "Date": "2024-08-28T00:00:00",
+          "YTD Storage TB": 532749
+        },
+        {
+          "Date": "2024-08-29T00:00:00",
+          "YTD Storage TB": 534477
+        },
+        {
+          "Date": "2024-08-30T00:00:00",
+          "YTD Storage TB": 535975
+        },
+        {
+          "Date": "2024-08-31T00:00:00",
+          "YTD Storage TB": 537998
+        },
+        {
+          "Date": "2024-09-01T00:00:00",
+          "YTD Storage TB": 540594
+        },
+        {
+          "Date": "2024-09-02T00:00:00",
+          "YTD Storage TB": 542965
+        },
+        {
+          "Date": "2024-09-03T00:00:00",
+          "YTD Storage TB": 545234
+        },
+        {
+          "Date": "2024-09-04T00:00:00",
+          "YTD Storage TB": 547700
+        },
+        {
+          "Date": "2024-09-05T00:00:00",
+          "YTD Storage TB": 549802
+        },
+        {
+          "Date": "2024-09-06T00:00:00",
+          "YTD Storage TB": 551862
+        },
+        {
+          "Date": "2024-09-07T00:00:00",
+          "YTD Storage TB": 554701
+        },
+        {
+          "Date": "2024-09-08T00:00:00",
+          "YTD Storage TB": 557435
+        },
+        {
+          "Date": "2024-09-09T00:00:00",
+          "YTD Storage TB": 559617
+        },
+        {
+          "Date": "2024-09-10T00:00:00",
+          "YTD Storage TB": 561862
+        },
+        {
+          "Date": "2024-09-11T00:00:00",
+          "YTD Storage TB": 564168
+        },
+        {
+          "Date": "2024-09-12T00:00:00",
+          "YTD Storage TB": 565703
+        },
+        {
+          "Date": "2024-09-13T00:00:00",
+          "YTD Storage TB": 568153
+        },
+        {
+          "Date": "2024-09-14T00:00:00",
+          "YTD Storage TB": 570349
+        },
+        {
+          "Date": "2024-09-15T00:00:00",
+          "YTD Storage TB": 572877
+        },
+        {
+          "Date": "2024-09-16T00:00:00",
+          "YTD Storage TB": 574793
+        },
+        {
+          "Date": "2024-09-17T00:00:00",
+          "YTD Storage TB": 577401
+        },
+        {
+          "Date": "2024-09-18T00:00:00",
+          "YTD Storage TB": 580130
+        },
+        {
+          "Date": "2024-09-19T00:00:00",
+          "YTD Storage TB": 581956
+        },
+        {
+          "Date": "2024-09-20T00:00:00",
+          "YTD Storage TB": 584198
+        },
+        {
+          "Date": "2024-09-21T00:00:00",
+          "YTD Storage TB": 586402
+        },
+        {
+          "Date": "2024-09-22T00:00:00",
+          "YTD Storage TB": 588127
+        },
+        {
+          "Date": "2024-09-23T00:00:00",
+          "YTD Storage TB": 590579
+        },
+        {
+          "Date": "2024-09-24T00:00:00",
+          "YTD Storage TB": 592599
+        },
+        {
+          "Date": "2024-09-25T00:00:00",
+          "YTD Storage TB": 594292
+        },
+        {
+          "Date": "2024-09-26T00:00:00",
+          "YTD Storage TB": 595897
+        },
+        {
+          "Date": "2024-09-27T00:00:00",
+          "YTD Storage TB": 597883
+        },
+        {
+          "Date": "2024-09-28T00:00:00",
+          "YTD Storage TB": 601281
+        },
+        {
+          "Date": "2024-09-29T00:00:00",
+          "YTD Storage TB": 603039
+        },
+        {
+          "Date": "2024-09-30T00:00:00",
+          "YTD Storage TB": 605438
+        },
+        {
+          "Date": "2024-10-01T00:00:00",
+          "YTD Storage TB": 607405
+        },
+        {
+          "Date": "2024-10-02T00:00:00",
+          "YTD Storage TB": 609931
+        },
+        {
+          "Date": "2024-10-03T00:00:00",
+          "YTD Storage TB": 611993
+        },
+        {
+          "Date": "2024-10-04T00:00:00",
+          "YTD Storage TB": 614623
+        },
+        {
+          "Date": "2024-10-05T00:00:00",
+          "YTD Storage TB": 616728
+        },
+        {
+          "Date": "2024-10-06T00:00:00",
+          "YTD Storage TB": 619427
+        },
+        {
+          "Date": "2024-10-07T00:00:00",
+          "YTD Storage TB": 621122
+        },
+        {
+          "Date": "2024-10-08T00:00:00",
+          "YTD Storage TB": 623311
+        },
+        {
+          "Date": "2024-10-09T00:00:00",
+          "YTD Storage TB": 624553
+        },
+        {
+          "Date": "2024-10-10T00:00:00",
+          "YTD Storage TB": 625924
+        },
+        {
+          "Date": "2024-10-11T00:00:00",
+          "YTD Storage TB": 628309
+        },
+        {
+          "Date": "2024-10-12T00:00:00",
+          "YTD Storage TB": 630616
+        },
+        {
+          "Date": "2024-10-13T00:00:00",
+          "YTD Storage TB": 632381
+        },
+        {
+          "Date": "2024-10-14T00:00:00",
+          "YTD Storage TB": 635008
+        },
+        {
+          "Date": "2024-10-15T00:00:00",
+          "YTD Storage TB": 637610
+        },
+        {
+          "Date": "2024-10-16T00:00:00",
+          "YTD Storage TB": 640402
+        },
+        {
+          "Date": "2024-10-17T00:00:00",
+          "YTD Storage TB": 643055
+        },
+        {
+          "Date": "2024-10-18T00:00:00",
+          "YTD Storage TB": 644570
+        },
+        {
+          "Date": "2024-10-19T00:00:00",
+          "YTD Storage TB": 647732
+        },
+        {
+          "Date": "2024-10-20T00:00:00",
+          "YTD Storage TB": 650116
+        },
+        {
+          "Date": "2024-10-21T00:00:00",
+          "YTD Storage TB": 652593
+        },
+        {
+          "Date": "2024-10-22T00:00:00",
+          "YTD Storage TB": 655257
+        },
+        {
+          "Date": "2024-10-23T00:00:00",
+          "YTD Storage TB": 657465
+        },
+        {
+          "Date": "2024-10-24T00:00:00",
+          "YTD Storage TB": 660112
+        },
+        {
+          "Date": "2024-10-25T00:00:00",
+          "YTD Storage TB": 662642
+        },
+        {
+          "Date": "2024-10-26T00:00:00",
+          "YTD Storage TB": 665171
+        },
+        {
+          "Date": "2024-10-27T00:00:00",
+          "YTD Storage TB": 667566
+        },
+        {
+          "Date": "2024-10-28T00:00:00",
+          "YTD Storage TB": 670190
+        },
+        {
+          "Date": "2024-10-29T00:00:00",
+          "YTD Storage TB": 671205
+        },
+        {
+          "Date": "2024-10-30T00:00:00",
+          "YTD Storage TB": 673630
+        },
+        {
+          "Date": "2024-10-31T00:00:00",
+          "YTD Storage TB": 676171
+        },
+        {
+          "Date": "2024-11-01T00:00:00",
+          "YTD Storage TB": 677654
+        },
+        {
+          "Date": "2024-11-02T00:00:00",
+          "YTD Storage TB": 680577
+        },
+        {
+          "Date": "2024-11-03T00:00:00",
+          "YTD Storage TB": 682607
+        },
+        {
+          "Date": "2024-11-04T00:00:00",
+          "YTD Storage TB": 685157
+        },
+        {
+          "Date": "2024-11-05T00:00:00",
+          "YTD Storage TB": 686851
+        },
+        {
+          "Date": "2024-11-06T00:00:00",
+          "YTD Storage TB": 688074
+        },
+        {
+          "Date": "2024-11-07T00:00:00",
+          "YTD Storage TB": 690774
+        },
+        {
+          "Date": "2024-11-08T00:00:00",
+          "YTD Storage TB": 693283
+        },
+        {
+          "Date": "2024-11-09T00:00:00",
+          "YTD Storage TB": 695467
+        },
+        {
+          "Date": "2024-11-10T00:00:00",
+          "YTD Storage TB": 697136
+        },
+        {
+          "Date": "2024-11-11T00:00:00",
+          "YTD Storage TB": 699028
+        },
+        {
+          "Date": "2024-11-12T00:00:00",
+          "YTD Storage TB": 700969
+        },
+        {
+          "Date": "2024-11-13T00:00:00",
+          "YTD Storage TB": 703919
+        },
+        {
+          "Date": "2024-11-14T00:00:00",
+          "YTD Storage TB": 706182
+        },
+        {
+          "Date": "2024-11-15T00:00:00",
+          "YTD Storage TB": 709155
+        },
+        {
+          "Date": "2024-11-16T00:00:00",
+          "YTD Storage TB": 711059
+        },
+        {
+          "Date": "2024-11-17T00:00:00",
+          "YTD Storage TB": 713850
+        },
+        {
+          "Date": "2024-11-18T00:00:00",
+          "YTD Storage TB": 716154
+        },
+        {
+          "Date": "2024-11-19T00:00:00",
+          "YTD Storage TB": 718212
+        },
+        {
+          "Date": "2024-11-20T00:00:00",
+          "YTD Storage TB": 720496
+        },
+        {
+          "Date": "2024-11-21T00:00:00",
+          "YTD Storage TB": 723016
+        },
+        {
+          "Date": "2024-11-22T00:00:00",
+          "YTD Storage TB": 725305
+        },
+        {
+          "Date": "2024-11-23T00:00:00",
+          "YTD Storage TB": 726932
+        },
+        {
+          "Date": "2024-11-24T00:00:00",
+          "YTD Storage TB": 729551
+        },
+        {
+          "Date": "2024-11-25T00:00:00",
+          "YTD Storage TB": 732035
+        },
+        {
+          "Date": "2024-11-26T00:00:00",
+          "YTD Storage TB": 734004
+        },
+        {
+          "Date": "2024-11-27T00:00:00",
+          "YTD Storage TB": 736743
+        },
+        {
+          "Date": "2024-11-28T00:00:00",
+          "YTD Storage TB": 738703
+        },
+        {
+          "Date": "2024-11-29T00:00:00",
+          "YTD Storage TB": 741005
+        },
+        {
+          "Date": "2024-11-30T00:00:00",
+          "YTD Storage TB": 743138
+        },
+        {
+          "Date": "2024-12-01T00:00:00",
+          "YTD Storage TB": 744781
+        },
+        {
+          "Date": "2024-12-02T00:00:00",
+          "YTD Storage TB": 748018
+        },
+        {
+          "Date": "2024-12-03T00:00:00",
+          "YTD Storage TB": 750188
+        },
+        {
+          "Date": "2024-12-04T00:00:00",
+          "YTD Storage TB": 752421
+        },
+        {
+          "Date": "2024-12-05T00:00:00",
+          "YTD Storage TB": 754360
+        },
+        {
+          "Date": "2024-12-06T00:00:00",
+          "YTD Storage TB": 756422
+        },
+        {
+          "Date": "2024-12-07T00:00:00",
+          "YTD Storage TB": 758479
+        },
+        {
+          "Date": "2024-12-08T00:00:00",
+          "YTD Storage TB": 760526
+        },
+        {
+          "Date": "2024-12-09T00:00:00",
+          "YTD Storage TB": 763211
+        },
+        {
+          "Date": "2024-12-10T00:00:00",
+          "YTD Storage TB": 765016
+        },
+        {
+          "Date": "2024-12-11T00:00:00",
+          "YTD Storage TB": 768176
+        },
+        {
+          "Date": "2024-12-12T00:00:00",
+          "YTD Storage TB": 769918
+        },
+        {
+          "Date": "2024-12-13T00:00:00",
+          "YTD Storage TB": 771656
+        },
+        {
+          "Date": "2024-12-14T00:00:00",
+          "YTD Storage TB": 774331
+        },
+        {
+          "Date": "2024-12-15T00:00:00",
+          "YTD Storage TB": 776146
+        },
+        {
+          "Date": "2024-12-16T00:00:00",
+          "YTD Storage TB": 778484
+        },
+        {
+          "Date": "2024-12-17T00:00:00",
+          "YTD Storage TB": 780899
+        },
+        {
+          "Date": "2024-12-18T00:00:00",
+          "YTD Storage TB": 782842
+        },
+        {
+          "Date": "2024-12-19T00:00:00",
+          "YTD Storage TB": 784703
+        },
+        {
+          "Date": "2024-12-20T00:00:00",
+          "YTD Storage TB": 786963
+        },
+        {
+          "Date": "2024-12-21T00:00:00",
+          "YTD Storage TB": 789365
+        },
+        {
+          "Date": "2024-12-22T00:00:00",
+          "YTD Storage TB": 791136
+        },
+        {
+          "Date": "2024-12-23T00:00:00",
+          "YTD Storage TB": 793251
+        },
+        {
+          "Date": "2024-12-24T00:00:00",
+          "YTD Storage TB": 795593
+        },
+        {
+          "Date": "2024-12-25T00:00:00",
+          "YTD Storage TB": 796651
+        },
+        {
+          "Date": "2024-12-26T00:00:00",
+          "YTD Storage TB": 799777
+        },
+        {
+          "Date": "2024-12-27T00:00:00",
+          "YTD Storage TB": 802219
+        },
+        {
+          "Date": "2024-12-28T00:00:00",
+          "YTD Storage TB": 804294
+        },
+        {
+          "Date": "2024-12-29T00:00:00",
+          "YTD Storage TB": 806772
+        },
+        {
+          "Date": "2024-12-30T00:00:00",
+          "YTD Storage TB": 810095
+        },
+        {
+          "Date": "2024-12-31T00:00:00",
+          "YTD Storage TB": 812245
+        }
+      ],
+      "expectedResult": {
+        "StorageTB_YTD_2024": 812245
+      },
+      "semanticMatch": true,
+      "comparisonDetail": "All expected value(s) [812245] matched",
+      "failureCategory": null,
+      "failureDiagnosis": null
+    },
+    {
+      "id": "P4_009",
+      "category": "date_intelligence",
+      "question": "Compare 2024 Storage_Gold storage_tb with the same period last year using DateTable.",
+      "runnerStatus": "EXECUTION_BLOCKED",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9601,
+        "completionTokens": 270,
+        "totalTokens": 9871
+      },
+      "generatedDax": "EVALUATE\nADDCOLUMNS(\n    VALUES('DateTable'[Date]),\n    \"Storage 2024\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", 'DateTable'[Date] >= DATE(2024, 1, 1), 'DateTable'[Date] <= DATE(2024, 12, 31)),\n    \"Storage Same Period Last Year\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", SAMEPERIODLASTYEAR('DateTable'[Date]))\n)",
+      "dateInspection": {
+        "usesDateTable": true,
+        "usesExpectedTimeIntelFn": true,
+        "connectedToStorageGold": true
+      },
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": false,
+        "status": "invalid",
+        "uncertain": false,
+        "issues": [
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          },
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          }
+        ]
+      },
+      "executionGateDecision": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "executionBlocked": true,
+      "executionStatus": "BLOCKED_BY_GATE",
+      "actualRows": null,
+      "expectedResult": {
+        "StorageTB_2024": 812245,
+        "StorageTB_PriorYear_2023": 818598
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.",
+      "failureCategory": "intent_grounding_failure",
+      "failureDiagnosis": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    },
+    {
+      "id": "P4_010",
+      "category": "date_intelligence",
+      "question": "What was the previous month Storage_Gold storage_tb for February 2024 using DateTable?",
+      "runnerStatus": "EXECUTION_BLOCKED",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 9601,
+        "completionTokens": 200,
+        "totalTokens": 9801
+      },
+      "generatedDax": "EVALUATE\nVAR PrevMonthStorage = \n    CALCULATE(\n        SUM('Storage_Gold'[storage_tb]),\n        PREVIOUSMONTH('DateTable'[Date]),\n        'Storage_Gold'[service] = \"Storage\"\n    )\nRETURN\n    ROW(\"PreviousMonthStorageTB\", PrevMonthStorage)",
+      "dateInspection": {
+        "usesDateTable": true,
+        "usesExpectedTimeIntelFn": true,
+        "connectedToStorageGold": true
+      },
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": false,
+        "status": "invalid",
+        "uncertain": false,
+        "issues": [
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          }
+        ]
+      },
+      "executionGateDecision": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "executionBlocked": true,
+      "executionStatus": "BLOCKED_BY_GATE",
+      "actualRows": null,
+      "expectedResult": {
+        "StorageTB_PrevMonth_Jan2024": 68459
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.",
+      "failureCategory": "intent_grounding_failure",
+      "failureDiagnosis": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "timestampUtc": "2026-12-27T21:03:33.185Z",
+  "connection": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163",
+    "readinessStatus": "ready"
+  },
+  "schemaSummary": {
+    "totalTablesReturned": 23,
+    "visibleUserTables": [
+      "Gold_final",
+      "storage_model_comparison",
+      "storage_12m_forecast",
+      "compute_forecast_single",
+      "model_comparison_all_models",
+      "model_comparison_rf_xgb",
+      "ModelList",
+      "DateTable",
+      "Storage_Gold",
+      "YearMonth",
+      "RegionTable",
+      "Storage_Actual_2024",
+      "Storage_Combined",
+      "Storage_Forecast_Raw"
+    ],
+    "hiddenOrInternalTables": [
+      {
+        "name": "DateTableTemplate_4ef39fed-cc38-43ac-b196-be93ad3abdcf",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_3745bbf0-4d0a-4308-ab77-f2045623ec7f",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_17c23e19-1616-4dad-a2ad-d6d7e4e76422",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_32b958be-1fb3-4e5a-9f4d-9684b29deeb0",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_fd32b58e-0db3-48eb-bf53-b57b03b7a2ae",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_cd648270-5c2a-4135-bd0c-b83e0a786c57",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_0b32971d-3162-449f-87e4-5275b723c47e",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_b000982e-5ba0-4998-83b8-cfcf67080d08",
+        "isHidden": true
+      },
+      {
+        "name": "LocalDateTable_540c1bb6-f9e9-466a-b13c-a12421e7fd20",
+        "isHidden": true
+      }
+    ]
+  },
+  "askHttpStatus": 200,
+  "askResponse": {
+    "requestId": "43ea215f-a78c-4515-afee-5ab216955aa0",
+    "connectionType": "local-desktop",
+    "executionMode": "live",
+    "modelIdentity": "PBIDesktop-demandforecastingazure-55163",
+    "dataSource": "localhost:55163",
+    "status": "supported",
+    "clarificationNeeded": false,
+    "unsupportedConcepts": [],
+    "dax": "EVALUATE ROW(\"RecordCount\", COUNTROWS('Gold_final'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('storage_model_comparison'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('storage_12m_forecast'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('compute_forecast_single'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('model_comparison_all_models'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('model_comparison_rf_xgb'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('ModelList'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('DateTable'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('Storage_Gold'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('YearMonth'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('RegionTable'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('Storage_Actual_2024'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('Storage_Combined'))\n\nEVALUATE ROW(\"RecordCount\", COUNTROWS('Storage_Forecast_Raw'))",
+    "explanation": "No single table is designated as the \"main table\" for \"How many records are in the main table?\". Discovered 14 visible user table(s) and executed individual COUNTROWS queries for each. Excluded 9 hidden/system table(s): DateTableTemplate_4ef39fed-cc38-43ac-b196-be93ad3abdcf, LocalDateTable_3745bbf0-4d0a-4308-ab77-f2045623ec7f, LocalDateTable_17c23e19-1616-4dad-a2ad-d6d7e4e76422, LocalDateTable_32b958be-1fb3-4e5a-9f4d-9684b29deeb0, LocalDateTable_fd32b58e-0db3-48eb-bf53-b57b03b7a2ae, LocalDateTable_cd648270-5c2a-4135-bd0c-b83e0a786c57, LocalDateTable_0b32971d-3162-449f-87e4-5275b723c47e, LocalDateTable_b000982e-5ba0-4998-83b8-cfcf67080d08, LocalDateTable_540c1bb6-f9e9-466a-b13c-a12421e7fd20. Note: Record counts reflect row volume per table and do not by themselves establish which table is the primary business table.",
+    "suggestions": [
+      "Show summary metrics for 'Gold_final'",
+      "Show summary metrics for 'storage_model_comparison'",
+      "Show summary metrics for 'storage_12m_forecast'"
+    ],
+    "columns": [
+      "TableName",
+      "RecordCount",
+      "ExecutionStatus",
+      "Error"
+    ],
+    "rows": [
+      {
+        "TableName": "Gold_final",
+        "RecordCount": 10962,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "storage_model_comparison",
+        "RecordCount": 15,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "storage_12m_forecast",
+        "RecordCount": 36,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "compute_forecast_single",
+        "RecordCount": 90,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "model_comparison_all_models",
+        "RecordCount": 3,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "model_comparison_rf_xgb",
+        "RecordCount": 3,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "ModelList",
+        "RecordCount": 5,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "DateTable",
+        "RecordCount": 2557,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "Storage_Gold",
+        "RecordCount": 5481,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "YearMonth",
+        "RecordCount": 0,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "RegionTable",
+        "RecordCount": 3,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "Storage_Actual_2024",
+        "RecordCount": 1098,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "Storage_Combined",
+        "RecordCount": 1134,
+        "ExecutionStatus": "success",
+        "Error": null
+      },
+      {
+        "TableName": "Storage_Forecast_Raw",
+        "RecordCount": 36,
+        "ExecutionStatus": "success",
+        "Error": null
+      }
+    ],
+    "rowCount": 14,
+    "executionTimeMs": 29332
+  },
+  "geminiCallsMade": 0,
+  "budgetBefore": 47,
+  "budgetAfter": 47
+}

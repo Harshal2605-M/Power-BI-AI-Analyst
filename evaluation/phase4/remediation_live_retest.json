@@ -1,0 +1,253 @@
+{
+  "stage": "Phase 4 - Remediation Live Retest (GD008, P4_009, P4_010)",
+  "timestamp": "2026-12-27T19:52:01.150Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "v5",
+  "connectedModel": {
+    "activeConnection": "PBIDesktop-demandforecastingazure-55163",
+    "connectedDataSource": "localhost:55163"
+  },
+  "budget": {
+    "before": 24,
+    "after": 27,
+    "dispatchedInRun": 3,
+    "pilotCap": 28,
+    "projectCap": 30,
+    "halted": false,
+    "haltedReason": null
+  },
+  "cachePrecheck": [
+    {
+      "id": "GD008",
+      "cached": false
+    },
+    {
+      "id": "P4_009",
+      "cached": false
+    },
+    {
+      "id": "P4_010",
+      "cached": false
+    }
+  ],
+  "cacheHits": 0,
+  "mcpExecutionCount": 1,
+  "http429Occurred": false,
+  "stage5Executed": false,
+  "scores": {
+    "daxGenerationSuccess": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1
+    },
+    "schemaGroundingAccuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1
+    },
+    "intentToSchemaGroundingAccuracy": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "executionSuccess": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333
+    },
+    "semanticResultAccuracy": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0
+    },
+    "measureReuseAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "relationshipAccuracy": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "dateIntelligenceAccuracy": {
+      "numerator": 0,
+      "denominator": 2,
+      "rate": 0
+    },
+    "refusalAccuracyDeterministic": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "refusalAccuracyGemini": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "failureBreakdown": {
+      "generation_failure": 0,
+      "object_validation_failure": 0,
+      "intent_grounding_failure": 2,
+      "execution_blocked_by_validation": 2,
+      "execution_failure": 0,
+      "semantic_mismatch": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "GD008",
+      "category": "basic_dax_and_aggregation",
+      "question": "What is the total downtime in minutes?",
+      "runnerStatus": "EXECUTION_BLOCKED",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 10442,
+        "completionTokens": 132,
+        "totalTokens": 10574
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"Total Downtime Minutes\", CALCULATE(SUM(Gold_final[downtime_min]), Gold_final[service] = \"Storage\")\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": false,
+        "status": "invalid",
+        "uncertain": false,
+        "issues": [
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          }
+        ]
+      },
+      "executionGateDecision": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "executionBlocked": true,
+      "executionStatus": "BLOCKED_BY_GATE",
+      "actualRows": null,
+      "expectedResult": {
+        "TotalDowntime": 10975
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.",
+      "failureCategory": "intent_grounding_failure",
+      "failureDiagnosis": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    },
+    {
+      "id": "P4_009",
+      "category": "date_intelligence",
+      "question": "Compare 2024 Storage_Gold storage_tb with the same period last year using DateTable.",
+      "runnerStatus": "EXECUTION_BLOCKED",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 10451,
+        "completionTokens": 265,
+        "totalTokens": 10716
+      },
+      "generatedDax": "EVALUATE\nADDCOLUMNS(\n    VALUES('DateTable'[Date]),\n    \"Storage TB 2024\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", 'DateTable'[Date] >= DATE(2024, 1, 1) && 'DateTable'[Date] <= DATE(2024, 12, 31)),\n    \"Storage TB Same Period Last Year\", CALCULATE(SUM('Storage_Gold'[storage_tb]), 'Storage_Gold'[service] = \"Storage\", SAMEPERIODLASTYEAR('DateTable'[Date]))\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": false,
+        "status": "invalid",
+        "uncertain": false,
+        "issues": [
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          },
+          {
+            "type": "inherited_unrequested_measure_filter",
+            "column": "service",
+            "filterValue": "Storage",
+            "inheritedFromMeasure": "Total Storage TB",
+            "message": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+          }
+        ]
+      },
+      "executionGateDecision": {
+        "allowed": false,
+        "blockStatus": "blocked_intent_grounding",
+        "failureCategory": "intent_grounding_failure",
+        "reason": "Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+      },
+      "executionBlocked": true,
+      "executionStatus": "BLOCKED_BY_GATE",
+      "actualRows": null,
+      "expectedResult": {
+        "StorageTB_2024": 812245,
+        "StorageTB_PriorYear_2023": 818598
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.",
+      "failureCategory": "intent_grounding_failure",
+      "failureDiagnosis": "Execution blocked: Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question.; Inline filter [service] = \"Storage\" appears inherited from measure [Total Storage TB] and was not requested in the question."
+    },
+    {
+      "id": "P4_010",
+      "category": "date_intelligence",
+      "question": "What was the previous month Storage_Gold storage_tb for February 2024 using DateTable?",
+      "runnerStatus": "EVALUATED_LIVE",
+      "outcome": "FAIL",
+      "geminiCalled": true,
+      "fromCache": false,
+      "tokenUsage": {
+        "promptTokens": 10451,
+        "completionTokens": 226,
+        "totalTokens": 10677
+      },
+      "generatedDax": "EVALUATE\nROW(\n    \"PreviousMonthStorageTB\",\n    CALCULATE(\n        SUM('Storage_Gold'[storage_tb]),\n        PREVIOUSMONTH('DateTable'[Date]),\n        'DateTable'[Date] >= DATE(2024, 2, 1) && 'DateTable'[Date] <= DATE(2024, 2, 29)\n    )\n)",
+      "objectValidity": {
+        "valid": true,
+        "status": "supported",
+        "reason": null
+      },
+      "intentToSchemaGrounding": {
+        "valid": true,
+        "status": "valid",
+        "uncertain": false,
+        "issues": []
+      },
+      "executionGateDecision": {
+        "allowed": true,
+        "blockStatus": "allowed",
+        "failureCategory": null,
+        "reason": null
+      },
+      "executionBlocked": false,
+      "executionStatus": "SUCCESS",
+      "actualRows": [
+        {
+          "PreviousMonthStorageTB": null
+        }
+      ],
+      "expectedResult": {
+        "StorageTB_PrevMonth_Jan2024": 68459
+      },
+      "semanticMatch": false,
+      "comparisonDetail": "Missing expected value(s) [68459] in actual rows [{\"PreviousMonthStorageTB\":null}]",
+      "failureCategory": "semantic_mismatch",
+      "failureDiagnosis": "Missing expected value(s) [68459] in actual rows [{\"PreviousMonthStorageTB\":null}]"
+    }
+  ]
+}

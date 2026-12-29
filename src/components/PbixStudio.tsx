@@ -17,7 +17,34 @@ import {
 } from 'lucide-react';
 import { parsePbixFile } from '../services/pbixParser';
 import type { PbixParsedData } from '../services/pbixParser';
-import { getApiBaseUrl } from '../config';
+import { getApiBaseUrl, getBridgeHeaders } from '../config';
+
+export type PbixConnectionLifecycleState =
+  | 'idle'
+  | 'uploaded'
+  | 'metadata_extracted'
+  | 'waiting_desktop'
+  | 'connecting'
+  | 'verifying_identity'
+  | 'connected_ready'
+  | 'identity_mismatch'
+  | 'connection_failed';
+
+export interface PbixConnectionInfo {
+  status: PbixConnectionLifecycleState;
+  modelIdentity?: string;
+  dataSource?: string;
+  message?: string;
+  matchedTables?: string[];
+  missingTables?: string[];
+  tableOverlapRatio?: number;
+}
+
+interface LocalInstanceInfo {
+  port: number;
+  name: string;
+  parentWindowTitle?: string;
+}
 
 interface PbixStudioProps {
   pbixData: PbixParsedData | null;
@@ -25,6 +52,9 @@ interface PbixStudioProps {
   onAskQuestion: (question: string) => void;
   isBridgeConnected: boolean;
   onRefreshBridge: () => void;
+  pbixConnection: PbixConnectionInfo;
+  onPbixConnectionChange: (info: PbixConnectionInfo) => void;
+  localInstances: LocalInstanceInfo[];
 }
 
 export const PbixStudio: React.FC<PbixStudioProps> = ({
@@ -32,11 +62,15 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
   onPbixLoaded,
   onAskQuestion,
   isBridgeConnected,
-  onRefreshBridge
+  onRefreshBridge,
+  pbixConnection,
+  onPbixConnectionChange,
+  localInstances
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [activeSubTab, setActiveSubTab] = useState<'measures' | 'pages' | 'tables' | 'relationships'>('measures');
   const [measureSearch, setMeasureSearch] = useState('');
   const [tableSearch, setTableSearch] = useState('');
@@ -48,26 +82,148 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const getExpectedTableNames = (data: PbixParsedData | null): string[] => {
+    if (!data) return [];
+    return data.tables.filter(t => !t.isHidden).map(t => t.name);
+  };
+
+  const applyVerificationResponse = (data: any) => {
+    if (data?.identity?.identityStatus === 'verified' || data?.identityStatus === 'verified') {
+      const idObj = data.identity || data;
+      onPbixConnectionChange({
+        status: 'connected_ready',
+        modelIdentity: idObj.connectedModel || data.activeConnection,
+        dataSource: idObj.connectedDataSource || data.dataSource,
+        message: idObj.reason,
+        matchedTables: idObj.matchedTables,
+        missingTables: idObj.missingTables,
+        tableOverlapRatio: idObj.tableOverlapRatio
+      });
+      onRefreshBridge();
+    } else if (data?.identity?.identityStatus === 'mismatch' || data?.identityStatus === 'mismatch') {
+      const idObj = data.identity || data;
+      onPbixConnectionChange({
+        status: 'identity_mismatch',
+        modelIdentity: idObj.connectedModel,
+        dataSource: idObj.connectedDataSource,
+        message: idObj.reason,
+        matchedTables: idObj.matchedTables,
+        missingTables: idObj.missingTables,
+        tableOverlapRatio: idObj.tableOverlapRatio
+      });
+    } else {
+      onPbixConnectionChange({
+        status: 'connection_failed',
+        message: data?.error || data?.identity?.reason || data?.reason || 'Model identity could not be verified.'
+      });
+    }
+  };
+
   const handleFileProcess = async (file: File) => {
     if (!file.name.toLowerCase().endsWith('.pbix') && !file.name.toLowerCase().endsWith('.pbit')) {
-      setErrorMsg('Please select a valid Power BI report file (.pbix or .pbit).');
+      setErrorMsg('Unsupported file type. Please select a valid Power BI report file (.pbix or .pbit).');
       return;
     }
 
     setErrorMsg(null);
     setIsLoading(true);
+    setUploadedFile(file);
+    onPbixConnectionChange({ status: 'uploaded', message: `Uploaded "${file.name}". Extracting metadata...` });
 
     try {
       const parsed = await parsePbixFile(file, file.name);
       onPbixLoaded(parsed);
+      onPbixConnectionChange({
+        status: 'metadata_extracted',
+        message: `Extracted ${parsed.tables.filter(t => !t.isHidden).length} tables & ${parsed.measures.length} measures. Open in Power BI Desktop to enable live querying.`
+      });
       if (parsed.pages.length > 0) {
         setSelectedPage(parsed.pages[0].name);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error parsing .pbix:', err);
-      setErrorMsg(`Failed to extract .pbix file: ${err.message || 'File may be corrupted or encrypted.'}`);
+      const msg = err instanceof Error ? err.message : 'File may be corrupted or encrypted.';
+      setErrorMsg(`Failed to extract .pbix file: ${msg}`);
+      onPbixConnectionChange({ status: 'connection_failed', message: msg });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleOpenUploadedInDesktop = async () => {
+    if (!uploadedFile || !pbixData) return;
+    setIsOpeningLocal(true);
+    setErrorMsg(null);
+    onPbixConnectionChange({ status: 'waiting_desktop', message: `Uploading "${pbixData.fileName}" to local bridge & launching Power BI Desktop...` });
+
+    try {
+      const baseUrl = getApiBaseUrl();
+      const buffer = await uploadedFile.arrayBuffer();
+      onPbixConnectionChange({ status: 'connecting', message: 'Waiting for Power BI Desktop to initialize semantic model...' });
+
+      const res = await fetch(`${baseUrl}/api/pbix/upload-and-open`, {
+        method: 'POST',
+        headers: getBridgeHeaders({
+          'Content-Type': 'application/octet-stream',
+          'x-pbix-filename': pbixData.fileName,
+          'x-pbix-tables': JSON.stringify(getExpectedTableNames(pbixData))
+        }),
+        body: buffer
+      });
+
+      const data = await res.json();
+      if (!res.ok && res.status !== 200) {
+        onPbixConnectionChange({
+          status: 'connection_failed',
+          message: data?.error || `Failed to open & connect PBIX (HTTP ${res.status})`
+        });
+        return;
+      }
+
+      onPbixConnectionChange({ status: 'verifying_identity', message: 'Verifying connected semantic model identity...' });
+      applyVerificationResponse(data);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Backend unreachable';
+      onPbixConnectionChange({ status: 'connection_failed', message: `Connection error: ${msg}` });
+    } finally {
+      setIsOpeningLocal(false);
+    }
+  };
+
+  const handleConnectAndVerifyInstance = async (port: number) => {
+    if (!pbixData) return;
+    setIsOpeningLocal(true);
+    onPbixConnectionChange({ status: 'connecting', message: `Connecting to Power BI Desktop on port ${port}...` });
+
+    try {
+      const baseUrl = getApiBaseUrl();
+      const connRes = await fetch(`${baseUrl}/api/connect`, {
+        method: 'POST',
+        headers: getBridgeHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ dataSource: `localhost:${port}`, port })
+      });
+      const connData = await connRes.json();
+      if (!connRes.ok) {
+        onPbixConnectionChange({ status: 'connection_failed', message: connData?.error || 'Failed to connect to port.' });
+        return;
+      }
+
+      onPbixConnectionChange({ status: 'verifying_identity', message: 'Verifying connected model identity...' });
+      const verRes = await fetch(`${baseUrl}/api/pbix/verify-identity`, {
+        method: 'POST',
+        headers: getBridgeHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          expectedFileName: pbixData.fileName,
+          expectedTables: getExpectedTableNames(pbixData)
+        })
+      });
+      const verData = await verRes.json();
+      applyVerificationResponse(verData);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Backend unreachable';
+      onPbixConnectionChange({ status: 'connection_failed', message: msg });
+    } finally {
+      setIsOpeningLocal(false);
     }
   };
 
@@ -95,28 +251,31 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
     if (!localFilePath.trim()) return;
     setIsOpeningLocal(true);
     setLocalOpenMessage(null);
+    onPbixConnectionChange({ status: 'waiting_desktop', message: 'Launching Power BI Desktop...' });
 
     try {
       const baseUrl = getApiBaseUrl();
       const res = await fetch(`${baseUrl}/api/open-pbix`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Bypass-Tunnel-Reminder': 'true',
-          'ngrok-skip-browser-warning': 'true'
-        },
-        body: JSON.stringify({ filePath: localFilePath.trim() })
+        headers: getBridgeHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          filePath: localFilePath.trim(),
+          expectedTables: getExpectedTableNames(pbixData)
+        })
       });
 
       const data = await res.json();
-      if (res.ok) {
-        setLocalOpenMessage(`✅ ${data.message || 'Power BI Desktop launched successfully!'}`);
-        setTimeout(() => onRefreshBridge(), 3000);
+      if (res.ok && data.success) {
+        setLocalOpenMessage(`✅ ${data.message || 'Power BI Desktop launched & verified!'}`);
+        applyVerificationResponse(data);
       } else {
-        setLocalOpenMessage(`⚠️ ${data.error || 'Failed to launch file.'}`);
+        setLocalOpenMessage(`⚠️ ${data.error || data.message || 'Failed to launch or verify file.'}`);
+        applyVerificationResponse(data);
       }
-    } catch (err: any) {
-      setLocalOpenMessage(`❌ Connection error: ${err.message}`);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Failed to fetch';
+      setLocalOpenMessage(`❌ Connection error: ${msg}`);
+      onPbixConnectionChange({ status: 'connection_failed', message: msg });
     } finally {
       setIsOpeningLocal(false);
     }
@@ -158,7 +317,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem' }}>
-              <span className="pbi-badge" style={{ background: '#6366f1', color: 'white' }}>
+              <span className="pbi-badge" style={{ background: 'var(--bg-dark-forest)', color: 'var(--lime-accent)' }}>
                 <FileSpreadsheet size={12} style={{ marginRight: '4px', display: 'inline' }} />
                 PBIX FILE STUDIO
               </span>
@@ -180,6 +339,91 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             </button>
           )}
         </div>
+      </div>
+
+      {/* 4-Step PBIX Lifecycle Stepper */}
+      <div className="pbix-lifecycle-stepper">
+        {[
+          {
+            num: 1,
+            title: 'Upload .pbix',
+            desc: pbixData ? pbixData.fileName : 'Select archive',
+            state: pbixData || pbixConnection.status !== 'idle' ? 'done' : 'active'
+          },
+          {
+            num: 2,
+            title: 'Extract Metadata',
+            desc: pbixData ? `${pbixData.tables.length} tables parsed` : isLoading ? 'Parsing...' : 'Tables & DAX',
+            state: pbixData ? 'done' : isLoading ? 'active' : 'pending'
+          },
+          {
+            num: 3,
+            title: 'Open in Desktop',
+            desc:
+              pbixConnection.status === 'connected_ready'
+                ? 'Instance connected'
+                : pbixConnection.status === 'waiting_desktop' ||
+                    pbixConnection.status === 'connecting' ||
+                    pbixConnection.status === 'verifying_identity'
+                  ? 'Connecting...'
+                  : 'Launch or attach',
+            state:
+              pbixConnection.status === 'connected_ready'
+                ? 'done'
+                : pbixData
+                  ? 'active'
+                  : 'pending'
+          },
+          {
+            num: 4,
+            title: 'Verified Live Ready',
+            desc:
+              pbixConnection.status === 'connected_ready'
+                ? 'Identity verified'
+                : pbixConnection.status === 'identity_mismatch'
+                  ? 'Identity mismatch'
+                  : 'MCP execution',
+            state: pbixConnection.status === 'connected_ready' ? 'done' : 'pending'
+          }
+        ].map((step) => (
+          <div key={step.num} className={`pbix-lifecycle-step ${step.state}`}>
+            <div
+              style={{
+                width: '26px',
+                height: '26px',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '0.74rem',
+                fontWeight: 700,
+                flexShrink: 0,
+                background:
+                  step.state === 'done'
+                    ? 'rgba(16, 185, 129, 0.2)'
+                    : step.state === 'active'
+                      ? 'rgba(34, 211, 238, 0.2)'
+                      : 'var(--bg-elevated)',
+                color:
+                  step.state === 'done'
+                    ? '#34D399'
+                    : step.state === 'active'
+                      ? 'var(--primary)'
+                      : 'var(--text-muted)'
+              }}
+            >
+              {step.state === 'done' ? <Check size={13} /> : step.num}
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                {step.title}
+              </div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {step.desc}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Upload Dropzone (shown if no file or always available) */}
@@ -247,7 +491,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
       )}
 
       {errorMsg && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171', padding: '0.75rem 1rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem' }}>
+        <div style={{ background: 'var(--danger-glow)', border: '1px solid rgba(220, 38, 38, 0.28)', color: 'var(--danger)', padding: '0.75rem 1rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem' }}>
           <AlertCircle size={16} />
           <span>{errorMsg}</span>
         </div>
@@ -257,8 +501,8 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
       <div 
         className="card" 
         style={{ 
-          background: 'rgba(255, 255, 255, 0.02)', 
-          border: '1px solid rgba(255, 255, 255, 0.07)', 
+          background: 'var(--bg-secondary)', 
+          border: '1px solid var(--glass-border)', 
           padding: '1.25rem', 
           borderRadius: '12px' 
         }}
@@ -272,8 +516,8 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             className="badge" 
             style={{ 
               fontSize: '0.7rem', 
-              background: isBridgeConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-              color: isBridgeConnected ? '#34d399' : 'var(--text-muted)' 
+              background: isBridgeConnected ? 'var(--success-glow)' : 'var(--bg-elevated)',
+              color: isBridgeConnected ? 'var(--success)' : 'var(--text-muted)' 
             }}
           >
             {isBridgeConnected ? '● Gateway Bridge Online' : '○ Gateway Bridge Offline'}
@@ -304,7 +548,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
         </div>
 
         {localOpenMessage && (
-          <div style={{ marginTop: '0.6rem', fontSize: '0.8rem', color: localOpenMessage.startsWith('✅') ? '#34d399' : '#fbbf24' }}>
+          <div style={{ marginTop: '0.6rem', fontSize: '0.8rem', color: localOpenMessage.startsWith('✅') ? 'var(--success)' : 'var(--warning)' }}>
             {localOpenMessage}
           </div>
         )}
@@ -331,9 +575,9 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             <div className="card" style={{ padding: '1rem 1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                 <span>DAX Measures</span>
-                <Code2 size={14} style={{ color: '#a855f7' }} />
+                <Code2 size={14} style={{ color: 'var(--secondary)' }} />
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#a855f7' }}>
+              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>
                 {pbixData.measures.length}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
@@ -344,9 +588,9 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             <div className="card" style={{ padding: '1rem 1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                 <span>Model Tables</span>
-                <Layers size={14} style={{ color: '#3b82f6' }} />
+                <Layers size={14} style={{ color: 'var(--primary)' }} />
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#3b82f6' }}>
+              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>
                 {pbixData.tables.filter(t => !t.isHidden).length}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
@@ -357,9 +601,9 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             <div className="card" style={{ padding: '1rem 1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                 <span>Report Pages</span>
-                <BarChart2 size={14} style={{ color: '#10b981' }} />
+                <BarChart2 size={14} style={{ color: 'var(--success)' }} />
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#10b981' }}>
+              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--success)' }}>
                 {pbixData.pages.length}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
@@ -368,42 +612,99 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
             </div>
           </div>
 
-          {/* Quick AI Action Banner */}
+          {/* PBIX Live Execution & Connection Lifecycle Banner */}
           <div 
             className="card" 
             style={{ 
-              background: 'linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.08) 100%)',
-              border: '1px solid rgba(16, 185, 129, 0.25)',
+              background: pbixConnection.status === 'connected_ready'
+                ? 'var(--sage-surface)'
+                : (pbixConnection.status === 'identity_mismatch' || pbixConnection.status === 'connection_failed'
+                    ? 'var(--danger-glow)'
+                    : 'var(--warning-glow)'),
+              border: pbixConnection.status === 'connected_ready'
+                ? '1px solid rgba(21, 128, 61, 0.3)'
+                : (pbixConnection.status === 'identity_mismatch' || pbixConnection.status === 'connection_failed'
+                    ? '1px solid rgba(220, 38, 38, 0.28)'
+                    : '1px solid rgba(180, 83, 9, 0.28)'),
               padding: '1rem 1.25rem',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem'
+              flexDirection: 'column',
+              gap: '0.85rem'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Sparkles size={18} style={{ color: '#10b981' }} />
-              <div>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700 }}>
-                  Ready for AI Analysis & Grounded DAX
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Sparkles size={18} style={{ color: pbixConnection.status === 'connected_ready' ? 'var(--success)' : 'var(--warning)' }} />
+                <div>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span>
+                      {pbixConnection.status === 'connected_ready' && `Connected & Verified: ${pbixConnection.modelIdentity}`}
+                      {pbixConnection.status === 'metadata_extracted' && 'Metadata Extracted — Not Yet Connected to Power BI Desktop'}
+                      {pbixConnection.status === 'uploaded' && 'File Uploaded — Extracting Metadata...'}
+                      {pbixConnection.status === 'waiting_desktop' && 'Waiting for Power BI Desktop to Launch...'}
+                      {pbixConnection.status === 'connecting' && 'Connecting & Waiting for Model Initialization...'}
+                      {pbixConnection.status === 'verifying_identity' && 'Verifying Connected Model Identity...'}
+                      {pbixConnection.status === 'identity_mismatch' && `Model Identity Mismatch (${pbixConnection.modelIdentity || 'Unknown'})`}
+                      {pbixConnection.status === 'connection_failed' && 'Power BI Desktop Connection Failed'}
+                      {pbixConnection.status === 'idle' && 'Metadata Ready'}
+                    </span>
+                    <span className="badge" style={{ fontSize: '0.68rem', background: 'rgba(255,255,255,0.08)', textTransform: 'uppercase' }}>
+                      {pbixConnection.status.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                    {pbixConnection.message || 'Open this PBIX in Power BI Desktop to run genuine DAX queries against actual data.'}
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  This .pbix data model is synchronized with your Senior AI Analyst. You can ask business questions directly in the Copilot chat.
-                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                {uploadedFile && pbixConnection.status !== 'connected_ready' && (
+                  <button
+                    className="btn btn-primary"
+                    disabled={isOpeningLocal}
+                    onClick={handleOpenUploadedInDesktop}
+                    style={{ fontSize: '0.8rem', padding: '0.45rem 0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    {isOpeningLocal ? <RefreshCw size={13} className="spin" /> : <Play size={13} />}
+                    Open in Power BI Desktop & Connect
+                  </button>
+                )}
+
+                {pbixConnection.status === 'connected_ready' && (
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => onAskQuestion(`Summarize the key metrics and tables in ${pbixData.fileName}.`)}
+                    style={{ fontSize: '0.8rem', padding: '0.45rem 0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <Sparkles size={13} />
+                    Ask Copilot (Live Power BI Data)
+                  </button>
+                )}
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                className="btn btn-primary"
-                onClick={() => onAskQuestion(`Summarize the entire ${pbixData.fileName} data model, key measures, and report pages.`)}
-                style={{ fontSize: '0.8rem', padding: '0.45rem 0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
-              >
-                <Sparkles size={13} />
-                Ask Copilot to Summarize Model
-              </button>
-            </div>
+            {localInstances.length > 0 && pbixConnection.status !== 'connected_ready' && (
+              <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  Or select an open Power BI Desktop instance to connect & verify against &quot;{pbixData.fileName}&quot;:
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {localInstances.map((inst) => (
+                    <button
+                      key={inst.port}
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={isOpeningLocal}
+                      onClick={() => handleConnectAndVerifyInstance(inst.port)}
+                      style={{ fontSize: '0.75rem', padding: '0.3rem 0.7rem' }}
+                    >
+                      Connect & Verify: {inst.name || `Port ${inst.port}`} (localhost:{inst.port})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Sub-tab Navigation */}
@@ -532,11 +833,11 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.6rem' }}>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#c084fc' }}>
+                            <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--primary)' }}>
                               [{m.name}]
                             </span>
                             {m.tableName && (
-                              <span className="badge" style={{ fontSize: '0.7rem', background: 'rgba(255, 255, 255, 0.05)' }}>
+                              <span className="badge" style={{ fontSize: '0.7rem', background: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
                                 Table: {m.tableName}
                               </span>
                             )}
@@ -555,7 +856,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                             style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem', height: '28px' }}
                             title="Copy DAX Expression"
                           >
-                            {copiedMeasure === m.name ? <Check size={12} style={{ color: '#10b981' }} /> : <Copy size={12} />}
+                            {copiedMeasure === m.name ? <Check size={12} style={{ color: 'var(--success)' }} /> : <Copy size={12} />}
                             <span style={{ marginLeft: '4px' }}>{copiedMeasure === m.name ? 'Copied' : 'Copy'}</span>
                           </button>
 
@@ -581,13 +882,13 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                       {/* Code Block for DAX */}
                       <pre 
                         style={{ 
-                          background: 'rgba(0, 0, 0, 0.35)', 
-                          border: '1px solid rgba(255, 255, 255, 0.05)',
+                          background: 'var(--bg-dark-forest)', 
+                          border: '1px solid var(--bg-dark-forest)',
                           borderRadius: '8px', 
                           padding: '0.75rem 1rem', 
                           fontSize: '0.8rem', 
-                          fontFamily: 'monospace', 
-                          color: '#e2e8f0', 
+                          fontFamily: 'var(--font-mono)', 
+                          color: '#E7F5DC', 
                           overflowX: 'auto',
                           margin: 0,
                           lineHeight: 1.5
@@ -642,12 +943,12 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                         className="card" 
                         style={{ 
                           padding: '1rem', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(255, 255, 255, 0.02)'
+                          border: '1px solid var(--glass-border)',
+                          background: 'var(--bg-secondary)'
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                          <span className="badge" style={{ fontSize: '0.7rem', background: 'rgba(99, 102, 241, 0.15)', color: '#a5b4fc' }}>
+                          <span className="badge" style={{ fontSize: '0.7rem', background: 'var(--lime-accent-soft)', color: 'var(--bg-dark-forest)' }}>
                             {v.type}
                           </span>
                         </div>
@@ -663,10 +964,10 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                                   key={fIdx} 
                                   style={{ 
                                     fontSize: '0.7rem', 
-                                    background: 'rgba(255, 255, 255, 0.05)', 
+                                    background: 'var(--bg-elevated)', 
                                     padding: '2px 6px', 
                                     borderRadius: '4px',
-                                    color: '#cbd5e1'
+                                    color: 'var(--text-secondary)'
                                   }}
                                 >
                                   {f}
@@ -707,8 +1008,8 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                     className="card" 
                     style={{ 
                       padding: '1.2rem', 
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      background: 'rgba(255, 255, 255, 0.02)'
+                      border: '1px solid var(--glass-border)',
+                      background: 'var(--bg-secondary)'
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
@@ -716,7 +1017,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                         <Layers size={16} style={{ color: 'var(--primary)' }} />
                         <span style={{ fontSize: '1rem', fontWeight: 700 }}>{tbl.name}</span>
                       </div>
-                      <span className="badge" style={{ fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ fontSize: '0.7rem', background: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
                         {tbl.columns.length} columns
                       </span>
                     </div>
@@ -730,11 +1031,11 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                             justifyContent: 'space-between', 
                             fontSize: '0.78rem',
                             padding: '3px 6px',
-                            background: 'rgba(255, 255, 255, 0.03)',
+                            background: 'var(--bg-elevated)',
                             borderRadius: '4px'
                           }}
                         >
-                          <span style={{ color: '#e2e8f0' }}>[{c.name}]</span>
+                          <span style={{ color: 'var(--text-primary)' }}>[{c.name}]</span>
                           <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>{c.dataType}</span>
                         </div>
                       ))}
@@ -778,7 +1079,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                         justifyContent: 'space-between',
                         flexWrap: 'wrap',
                         gap: '0.75rem',
-                        border: '1px solid rgba(255, 255, 255, 0.08)'
+                        border: '1px solid var(--glass-border)'
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.85rem' }}>
@@ -788,7 +1089,7 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                         <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
                           ── ({rel.crossFilteringBehavior || '1:many'}) ──▶
                         </span>
-                        <span style={{ fontWeight: 700, color: '#38bdf8' }}>
+                        <span style={{ fontWeight: 700, color: 'var(--secondary)' }}>
                           '{rel.toTable}'[{rel.toColumn}]
                         </span>
                       </div>
@@ -797,8 +1098,8 @@ export const PbixStudio: React.FC<PbixStudioProps> = ({
                         className="badge" 
                         style={{ 
                           fontSize: '0.7rem', 
-                          background: rel.isActive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                          color: rel.isActive ? '#34d399' : 'var(--text-muted)'
+                          background: rel.isActive ? 'var(--success-glow)' : 'var(--bg-elevated)',
+                          color: rel.isActive ? 'var(--success)' : 'var(--text-muted)'
                         }}
                       >
                         {rel.isActive ? 'Active Relationship' : 'Inactive'}

@@ -1,0 +1,77 @@
+{
+  "auditDate": "2026-12-27",
+  "purpose": "Phase 4 Preparation - Golden Dataset Suitability Audit (Read-Only)",
+  "datasetIntegrity": {
+    "golden_dataset.jsonl": {
+      "cases": 45,
+      "sha256": "0d6add4053dcf38356c4188663c072278585c2ebc0e37d386457f8c1905b91e8"
+    },
+    "golden_dataset.csv": {
+      "rows": 45,
+      "sha256": "f667f77ec3777fd73304618fc238943e5be729e6c94c54d06b69336f0d418967"
+    },
+    "golden_dataset_v2.jsonl": {
+      "cases": 95,
+      "sha256": "f0ae829f47ca7e8d2a42fa569e263ed3e633f880c8f0de49024ef1489d095d08"
+    },
+    "golden_dataset_v2.csv": {
+      "rows": 95,
+      "sha256": "3ff88541b262aeb59112e423c73e6945153a3aa5d310fb937ab08d69d8a6cb80"
+    }
+  },
+  "summaryCounts": {
+    "totalCases": 95,
+    "suitableForPhase4": 90,
+    "suitableDaxGeneration": 78,
+    "suitableRefusalOrGrounding": 12,
+    "unsuitableForPhase4": 5,
+    "casesRequiringAdditionalExpectedResults": 0,
+    "recommendedNewCases": 10
+  },
+  "phase4CategoryMapping": {
+    "basic_dax_and_aggregation": [
+      "GD001", "GD002", "GD003", "GD004", "GD005", "GD006", "GD007", "GD008", "GD009",
+      "GD031", "GD032", "GD033",
+      "GD046", "GD047", "GD048", "GD049", "GD050", "GD051", "GD052",
+      "GD092"
+    ],
+    "filtering_and_grouping": [
+      "GD011", "GD012", "GD013", "GD014", "GD015", "GD016", "GD017", "GD018", "GD020",
+      "GD025", "GD026", "GD030", "GD035",
+      "GD053", "GD054", "GD055", "GD056", "GD057", "GD058", "GD059", "GD060", "GD061", "GD062",
+      "GD064", "GD065", "GD066",
+      "GD079", "GD081",
+      "GD091", "GD093", "GD095"
+    ],
+    "existing_measure_reuse": [],
+    "relationship_aware_dax": [],
+    "date_intelligence": [
+      "GD010", "GD019", "GD029", "GD063",
+      "GD073", "GD074", "GD075", "GD076", "GD077", "GD078",
+      "GD080", "GD082", "GD083", "GD094"
+    ],
+    "ranking_and_complex_dax": [
+      "GD021", "GD022", "GD023", "GD024", "GD027", "GD028", "GD034",
+      "GD067", "GD068", "GD069", "GD070", "GD071", "GD072"
+    ],
+    "unsupported_and_ambiguous": [
+      "GD036", "GD037", "GD038", "GD039", "GD040",
+      "GD084", "GD085", "GD086", "GD087", "GD088", "GD089", "GD090"
+    ],
+    "conversational_questions_unsuitable": [
+      "GD041", "GD042", "GD043", "GD044", "GD045"
+    ]
+  },
+  "recommendedNewCases": [
+    { "id": "P4_001", "category": "existing_measure_reuse", "capability": "Single explicit measure reuse ([Total Compute Usage])" },
+    { "id": "P4_002", "category": "existing_measure_reuse", "capability": "Explicit measure grouped by dimension ([Total Storage TB] by region)" },
+    { "id": "P4_003", "category": "existing_measure_reuse", "capability": "Compound/ratio explicit measure ([Storage %] or [Economic Impact Score])" },
+    { "id": "P4_004", "category": "relationship_aware_dax", "capability": "1-to-Many Single relationship (Storage_Gold -> RegionTable)" },
+    { "id": "P4_005", "category": "relationship_aware_dax", "capability": "1-to-Many Single forecast relationship (storage_12m_forecast -> RegionTable)" },
+    { "id": "P4_006", "category": "relationship_aware_dax", "capability": "Many-to-Many Both relationship (Gold_final <-> compute_forecast_single)" },
+    { "id": "P4_007", "category": "relationship_aware_dax", "capability": "Disconnected table boundary (Gold_final not filtered by DateTable)" },
+    { "id": "P4_008", "category": "date_intelligence", "capability": "Connected calendar TOTALYTD on Storage_Gold via DateTable[Date]" },
+    { "id": "P4_009", "category": "date_intelligence", "capability": "Connected calendar SAMEPERIODLASTYEAR on Storage_Gold via DateTable[Date]" },
+    { "id": "P4_010", "category": "date_intelligence", "capability": "Connected calendar PREVIOUSMONTH on Storage_Gold via DateTable[Date]" }
+  ]
+}
