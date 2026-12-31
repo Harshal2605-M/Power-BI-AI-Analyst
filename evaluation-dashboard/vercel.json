@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!evaluation/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
